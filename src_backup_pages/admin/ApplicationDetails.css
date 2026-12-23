@@ -1,0 +1,890 @@
+/* =========================================================
+   APPLICATION DETAILS PAGE
+========================================================= */
+
+.application-details-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 32px 40px;
+  background: #f5f8f7;
+  color: #263a33;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.application-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #063d32;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 7px 0;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+.application-back-btn:hover {
+  color: #0b6654;
+  transform: translateX(-2px);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.application-details-header {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5ece9;
+  border-radius: 16px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 18px rgba(6, 61, 50, 0.04);
+}
+
+.candidate-main-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.candidate-large-avatar {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 16px;
+  background: #063d32;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.candidate-header-text {
+  min-width: 0;
+}
+
+.details-eyebrow {
+  margin: 0 0 5px;
+  color: #7b8b85;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.candidate-header-text h1 {
+  margin: 0;
+  color: #18352d;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.candidate-applied-job {
+  margin: 6px 0 0;
+  color: #71817b;
+  font-size: 13px;
+}
+
+.candidate-applied-job strong {
+  color: #063d32;
+  font-weight: 650;
+}
+
+.candidate-applied-company {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: #71817b;
+  font-size: 12px;
+}
+
+.candidate-applied-company svg {
+  color: #063d32;
+  flex-shrink: 0;
+}
+
+.candidate-applied-company strong {
+  color: #263a33;
+  font-weight: 650;
+}
+
+/* =========================================================
+   STATUS CONTROL
+========================================================= */
+
+.application-status-control {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.application-status-control label {
+  color: #75857f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.application-status-select-wrapper {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #dce7e3;
+  border-radius: 9px;
+  background: #f8fbfa;
+  color: #063d32;
+  box-sizing: border-box;
+}
+
+.application-status-select-wrapper svg {
+  flex-shrink: 0;
+}
+
+.application-status-select-wrapper select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263a33;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-status-select-wrapper select:disabled {
+  cursor: not-allowed;
+}
+
+.status-loader {
+  animation: applicationSpin 1s linear infinite;
+}
+
+/* =========================================================
+   CONTACT ACTIONS
+========================================================= */
+
+.candidate-contact-actions {
+  width: 100%;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-action {
+  min-width: 0;
+  min-height: 70px;
+  padding: 13px 14px;
+  border: 1px solid #e3ebe8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #263a33;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.contact-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(6, 61, 50, 0.08);
+  border-color: #cbdcd6;
+}
+
+.contact-action > svg:first-child {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+}
+
+.contact-action > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contact-action strong {
+  color: #263a33;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-action small {
+  color: #87958f;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-action > svg:first-child {
+  color: #063d32;
+}
+
+.call-action > svg:first-child {
+  color: #315f55;
+}
+
+.whatsapp-action > svg:first-child {
+  color: #198754;
+}
+
+.resume-action > svg:first-child {
+  color: #8b6a25;
+}
+
+.contact-action-external {
+  margin-left: auto;
+  color: #87958f !important;
+  min-width: 15px;
+}
+
+.contact-action-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.contact-action-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.application-details-grid {
+  width: 100%;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================================
+   DETAILS CARD
+========================================================= */
+
+.details-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 14px;
+  padding: 21px;
+  box-sizing: border-box;
+  box-shadow: 0 3px 15px rgba(6, 61, 50, 0.035);
+}
+
+.details-card-full {
+  grid-column: 1 / -1;
+}
+
+.details-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #edf2f0;
+}
+
+.details-section-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 9px;
+  background: #eaf3f0;
+  color: #063d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.details-card-header h2 {
+  margin: 0;
+  color: #263a33;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   INFO GRID
+========================================================= */
+
+.details-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 18px;
+}
+
+.details-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.details-field.full-field {
+  grid-column: 1 / -1;
+}
+
+.details-field > span {
+  color: #8a9893;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+}
+
+.details-field > strong {
+  color: #263a33;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.company-detail-field {
+  min-width: 0;
+}
+
+.company-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #063d32 !important;
+}
+
+.company-value svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESUME
+========================================================= */
+
+.resume-details-box {
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid #e4ece9;
+  border-radius: 11px;
+  background: #f8fbfa;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.resume-file-icon {
+  width: 43px;
+  height: 48px;
+  min-width: 43px;
+  border-radius: 7px;
+  background: #eaf3f0;
+  color: #063d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.resume-file-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-file-info strong {
+  color: #263a33;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resume-file-info span {
+  color: #899790;
+  font-size: 10px;
+}
+
+.resume-open-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: #063d32;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.resume-open-btn:hover {
+  background: #095545;
+}
+
+.no-resume {
+  min-height: 70px;
+  padding: 14px;
+  border: 1px dashed #d8e4df;
+  border-radius: 10px;
+  background: #fafcfb;
+  color: #8a9893;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.no-resume svg {
+  color: #9aaba5;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   COVER LETTER
+========================================================= */
+
+.cover-letter-content {
+  min-height: 100px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f8fbfa;
+  border: 1px solid #e6eeeb;
+  box-sizing: border-box;
+}
+
+.cover-letter-content p {
+  margin: 0;
+  color: #4c5e57;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cover-letter-content > span {
+  color: #929f9a;
+  font-size: 12px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.application-details-footer {
+  width: 100%;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid #dfeae6;
+  border-radius: 13px;
+  background: #edf5f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.application-footer-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.application-footer-text strong {
+  color: #263a33;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.application-footer-text span {
+  color: #778780;
+  font-size: 11px;
+}
+
+.footer-contact-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer-contact-buttons a {
+  min-height: 35px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.footer-email-btn {
+  background: #ffffff;
+  color: #063d32;
+  border: 1px solid #d5e3de;
+}
+
+.footer-email-btn:hover {
+  background: #f6faf8;
+}
+
+.footer-call-btn {
+  background: #063d32;
+  color: #ffffff;
+}
+
+.footer-call-btn:hover {
+  background: #095545;
+}
+
+.footer-whatsapp-btn {
+  background: #198754;
+  color: #ffffff;
+}
+
+.footer-whatsapp-btn:hover {
+  background: #157347;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.application-details-loading {
+  min-height: 70vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.application-details-loading h3 {
+  margin: 14px 0 5px;
+  color: #263a33;
+  font-size: 17px;
+}
+
+.application-details-loading p {
+  margin: 0;
+  color: #8a9893;
+  font-size: 12px;
+}
+
+.application-details-loader-icon {
+  color: #063d32;
+  animation: applicationSpin 1s linear infinite;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.application-details-error {
+  min-height: 70vh;
+  width: 100%;
+  padding: 40px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.application-details-error-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  background: #edf4f1;
+  color: #063d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.application-details-error h2 {
+  margin: 0 0 7px;
+  color: #263a33;
+  font-size: 19px;
+}
+
+.application-details-error p {
+  max-width: 500px;
+  margin: 0;
+  color: #84928d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.application-details-error-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.application-retry-btn,
+.application-back-error-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.application-retry-btn {
+  border: none;
+  background: #063d32;
+  color: #ffffff;
+}
+
+.application-retry-btn:hover {
+  background: #095545;
+}
+
+.application-back-error-btn {
+  border: 1px solid #d7e3df;
+  background: #ffffff;
+  color: #063d32;
+}
+
+.application-back-error-btn:hover {
+  background: #f6faf8;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes applicationSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .application-details-page {
+    padding: 24px;
+  }
+
+  .candidate-contact-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .application-details-header {
+    align-items: flex-start;
+  }
+
+  .application-status-control {
+    min-width: 180px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+  .application-details-page {
+    padding: 20px 16px 30px;
+  }
+
+  .application-details-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .application-status-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .application-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-card-full {
+    grid-column: auto;
+  }
+
+  .application-details-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-contact-buttons {
+    width: 100%;
+  }
+
+  .footer-contact-buttons a {
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+  .application-details-page {
+    padding: 16px 12px 25px;
+  }
+
+  .application-details-header {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .candidate-main-info {
+    gap: 12px;
+  }
+
+  .candidate-large-avatar {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 13px;
+    font-size: 22px;
+  }
+
+  .candidate-header-text h1 {
+    font-size: 19px;
+  }
+
+  .candidate-applied-job {
+    font-size: 11px;
+  }
+
+  .candidate-applied-company {
+    font-size: 11px;
+  }
+
+  .candidate-contact-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-action {
+    min-height: 62px;
+  }
+
+  .application-details-grid {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .details-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .details-info-grid {
+    grid-template-columns: 1fr;
+    row-gap: 15px;
+  }
+
+  .details-field.full-field {
+    grid-column: auto;
+  }
+
+  .resume-details-box {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .resume-file-info {
+    width: calc(100% - 58px);
+  }
+
+  .resume-open-btn {
+    width: 100%;
+    margin-top: 3px;
+  }
+
+  .application-details-footer {
+    padding: 16px;
+  }
+
+  .footer-contact-buttons {
+    flex-direction: column;
+  }
+
+  .footer-contact-buttons a {
+    width: 100%;
+  }
+
+  .application-details-error-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .application-retry-btn,
+  .application-back-error-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,46 @@
+﻿.deal, .road { box-sizing:border-box; width:min(1180px, calc(100% - 32px)); margin:40px auto; padding:clamp(28px,5vw,64px); border-radius:32px; text-align:center; }
+.deal { background:#09452E; color:#fff; }
+.road { background:#fff; color:#10241c; border:1px solid #dde9e3; }
+.deal h2, .road h2 { font-size:clamp(28px,4vw,48px); margin:8px 0 14px; color:inherit; }
+.deal > p, .road > p { max-width:640px; margin:0 auto 18px; line-height:1.6; }
+.deal .dr-tag { color:#7fd3a8; letter-spacing:2px; font-weight:700; }
+.road .dr-tag { color:#09452E; letter-spacing:2px; font-weight:700; }
+.dr-btn { background:#09452E; color:#fff; border:0; border-radius:999px; padding:14px 28px; font-weight:700; cursor:pointer; }
+.dr-btn.light { background:#fff; color:#09452E; }
+.deal > .dr-small, .road > .dr-small { margin:28px auto 0; font-size:13px; opacity:.75; }
+.deal-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:end; margin-top:28px; text-align:left; }
+.deal-steps article { background:#fff; color:#10241c; border-radius:22px; padding:26px; min-height:170px; transition:transform .25s; }
+.deal-steps article:nth-child(2) { min-height:215px; }
+.deal-steps article:nth-child(3) { min-height:260px; }
+.deal-steps article:hover { transform:translateY(-8px); }
+.deal-steps b { font-size:30px; color:#09452E; }
+.road ol { list-style:none; margin:44px 0 28px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; }
+.road ol::before, .road ol::after { content:""; position:absolute; top:25px; left:16.6%; height:6px; border-radius:6px; }
+.road ol::before { width:66.8%; background:#dde9e3; }
+.road ol::after { width:0; background:#09452E; transition:width 1.6s ease; }
+.road.seen ol::after { width:66.8%; }
+.road li { padding:0 12px; }
+.road li b { position:relative; z-index:1; width:56px; height:56px; margin:0 auto; border-radius:50%; display:grid; place-items:center; background:#09452E; color:#fff; border:6px solid #dcefe5; box-sizing:border-box; }
+.road .dr-badge { display:inline-block; background:#dcefe5; padding:10px 22px; border-radius:999px; font-weight:600; }
+@media (max-width:760px) {
+  .deal-steps, .road ol { grid-template-columns:minmax(0,1fr); }
+  .deal-steps article, .deal-steps article:nth-child(n) { min-height:0; }
+  .road ol { text-align:left; gap:24px; }
+  .road ol::before, .road ol::after { left:25px; width:6px; top:20px; }
+  .road ol::before { height:calc(100% - 80px); }
+  .road ol::after { height:0; transition:height 1.6s ease; }
+  .road.seen ol::after { width:6px; height:calc(100% - 80px); }
+  .road li { padding:0 0 0 76px; position:relative; min-height:56px; }
+  .road li b { position:absolute; left:0; top:0; }
+  .road li h3 { margin:4px 0; }
+}
+
+/* Agent heading */
+body .deal h2 { color:#fff !important; }
+
+/* Selected service card */
+body .home-page .sv-active-service { background:#fff !important; border:1px solid #dde9e3; box-shadow:0 14px 34px rgba(0,0,0,.08); }
+body .home-page .sv-active-service :is(div, h3, p, li, span) { color:#111 !important; }
+body .home-page .sv-active-service .sv-check { color:#09452E !important; }
+body .home-page .sv-active-service .sv-enquire,
+body .home-page .sv-active-service .sv-enquire * { background-color:#09452E !important; color:#fff !important; }

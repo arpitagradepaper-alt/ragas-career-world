@@ -1,0 +1,95 @@
+﻿/* NAVBAR - all screens */
+body .navbar { background:#fff !important; border-bottom:3px solid #ff6b4a; }
+body .navbar .navbar-logo-image { content:url("./assets/ragas-logo-new.png"); width:auto !important; height:40px !important; }
+body .navbar .navbar-cta, body .navbar .mobile-get-started { background:#d94a2b !important; border-color:#d94a2b !important; color:#fff !important; border-radius:999px; }
+
+/* HERO - all screens */
+body .home-page .hero-layout { display:flex !important; flex-direction:column; align-items:center; max-width:1100px; margin:0 auto; }
+body .home-page .hero-visual { display:none !important; }
+body .home-page .home-hero-content { width:100% !important; max-width:1100px !important; display:flex; flex-direction:column; align-items:center; text-align:center; }
+body .home-page .home-hero-content h1 { font-size:clamp(32px,4.2vw,56px); line-height:1.12; color:#111827; max-width:900px; }
+body .home-page .home-hero-content h1 span, body .home-page .hero-eyebrow { color:#d94a2b; }
+body .home-page .hero-eyebrow-line { background:#d94a2b; }
+body .home-page .hero-text { max-width:680px; margin-left:auto; margin-right:auto; }
+body .home-page .hero-actions { justify-content:center; flex-wrap:wrap; }
+body .home-page .hero-primary-action { background:#d94a2b !important; border-color:#d94a2b !important; color:#fff !important; }
+body .home-page .job-search { width:100%; max-width:1040px; box-sizing:border-box; border-radius:999px; padding:12px; }
+body .home-page .hero-stats { justify-content:center; flex-wrap:wrap; width:100%; border-top:1px solid #ddd; padding-top:20px; }
+
+/* SERVICES */
+body .home-page .sv-services-grid { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:18px; }
+body .home-page .sv-service-card { border-radius:24px; }
+body .home-page .sv-service-card:nth-child(1), body .home-page .sv-service-card:nth-child(6) { grid-column:span 2; }
+
+/* LAPTOP + TABLET LANDSCAPE */
+@media (min-width:901px) {
+  body .navbar { top:12px; width:calc(100% - 32px); height:76px; margin:12px auto 0; border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.15); }
+  body .navbar .navbar-links > a, body .navbar .navbar-links > .navbar-dropdown > button { color:#111827; font-size:13px; font-weight:600; }
+  body .navbar .navbar-links > a.active { color:#d94a2b; }
+  body .navbar .navbar-profile { color:#111827; }
+}
+@media (min-width:1251px) {
+  body .navbar .navbar-logo-image { height:46px !important; }
+  body .navbar .navbar-links > a, body .navbar .navbar-links > .navbar-dropdown > button { font-size:15px; }
+}
+
+/* MOBILE + TABLET */
+@media (max-width:900px) {
+  body .navbar .mobile-menu-button { color:#111827; }
+  body .navbar .mobile-menu-button span { background-color:#111827; }
+  body .mobile-menu { background:#fff !important; }
+  body .mobile-menu > a, body .mobile-menu .mobile-dropdown > button, body .mobile-menu .mobile-submenu a { color:#111827 !important; }
+  body .home-page .job-search { display:flex !important; flex-direction:column; border-radius:22px; }
+  body .home-page .job-search > * { width:100%; box-sizing:border-box; }
+  body .home-page .search-button { min-height:48px; justify-content:center; }
+  body .home-page .sv-services-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+
+/* PHONE */
+@media (max-width:600px) {
+  body .navbar .navbar-logo-image { height:36px !important; }
+  body .home-page .sv-services-grid { grid-template-columns:1fr !important; }
+  body .home-page .sv-service-card:nth-child(n) { grid-column:auto; }
+}
+
+/* ===== HOME: REMAINING SECTIONS ===== */
+body .home-page .home-services, body .home-page .domestic-page, body .home-page .job-seekers-page { background:#fff6f3 !important; }
+body .home-page .international-page, body .home-page .emp-page, body .home-page .openings-page { background:#fff !important; }
+
+body .home-page .home-existing-section h1, body .home-page .home-existing-section h2,
+body .home-page .home-existing-section h3, body .home-page .emp-title-green { color:#111827; }
+body .home-page .emp-title-gold, body .home-page .h1-accent, body .home-page .sv-intro h2 em,
+body .home-page .sv-eyebrow, body .home-page .international-eyebrow, body .home-page .domestic-eyebrow,
+body .home-page .openings-eyebrow, body .home-page .emp-kicker, body .home-page .job-seekers-eyebrow { color:#d94a2b; }
+
+/* Cards */
+body .home-page .international-job-card, body .home-page .domestic-job-card, body .home-page .opening-job-card {
+  background:#fff; border:1px solid #f0e4e1; border-top:5px solid #ff6b4a; border-radius:20px;
+  box-shadow:0 10px 28px rgba(17,24,39,.07); transition:transform .25s, box-shadow .25s;
+}
+body .home-page .international-job-card:hover, body .home-page .domestic-job-card:hover,
+body .home-page .opening-job-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(17,24,39,.14); }
+
+body .home-page .international-job-list, body .home-page .domestic-job-list {
+  display:grid !important; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)) !important; gap:20px;
+}
+body .home-page .international-job-list .international-job-card, body .home-page .domestic-job-list .domestic-job-card {
+  display:flex; flex-direction:column; align-items:flex-start; gap:14px; height:auto; padding:22px;
+}
+
+/* Buttons */
+body .home-page .international-job-action, body .home-page .domestic-job-action,
+body .home-page .view-all-jobs, body .home-page .view-all-domestic, body .home-page .emp-btn,
+body .home-page .job-seekers-btn, body .home-page .sv-cta, body .home-page .sv-enquire {
+  background:#d94a2b !important; border-color:#d94a2b !important; color:#fff !important; border-radius:999px;
+}
+body .home-page .job-seekers-btn.secondary { background:#fff !important; color:#111827 !important; border:2px solid #111827 !important; }
+
+/* Panels */
+body .home-page .sv-active-service { background:#111827; border-radius:26px; }
+body .home-page .emp-panel, body .home-page .job-seekers-image-card { border-radius:28px; overflow:hidden; box-shadow:0 24px 50px rgba(17,24,39,.16); }
+body .home-page .job-seekers-bg-orb { display:none; }
+
+/* Footer */
+body .site-footer { background:#111827 !important; border-top:5px solid #ff6b4a; }
+body .site-footer h3, body .site-footer .footer-contact-item svg { color:#ff8a6f; }

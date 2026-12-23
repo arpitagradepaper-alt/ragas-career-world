@@ -1,0 +1,517 @@
+/* =========================================================
+   EMPLOYEES PAGE
+========================================================= */
+
+.employers-page {
+  width: 100%;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.employers-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.employers-heading p {
+  margin: 0 0 7px;
+  color: #a77a2c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.employers-heading h2 {
+  margin: 0;
+  color: #0b2340;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.employers-heading span {
+  display: block;
+  margin-top: 7px;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   ADD EMPLOYEE BUTTON
+========================================================= */
+
+.add-employer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 5px;
+  background: #0d3029;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-employer-btn:hover {
+  background: #17473e;
+}
+
+.add-employer-btn:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.employers-error {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #f1d0d0;
+  border-radius: 8px;
+  background: #fff4f4;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.employer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.employer-stat {
+  min-height: 105px;
+  padding: 19px 20px;
+  border: 1px solid #e4e8ed;
+  border-radius: 8px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.employer-stat span {
+  display: block;
+  margin-bottom: 8px;
+  color: #6f7a88;
+  font-size: 11px;
+}
+
+.employer-stat strong {
+  display: block;
+  color: #0b2340;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.employer-stat small {
+  display: block;
+  margin-top: 8px;
+  color: #8993a0;
+  font-size: 10px;
+}
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.employers-card {
+  overflow: hidden;
+  border: 1px solid #e4e8ed;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.employer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  border-bottom: 1px solid #e8ebef;
+}
+
+.employer-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 38px;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #dce1e7;
+  border-radius: 5px;
+  box-sizing: border-box;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.employer-search:focus-within {
+  border-color: #0d3029;
+  box-shadow: 0 0 0 3px rgba(13, 48, 41, 0.06);
+}
+
+.employer-search span {
+  color: #8b96a3;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.employer-search input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #26384d;
+  font-size: 12px;
+}
+
+.employer-search input::placeholder {
+  color: #9ba4ae;
+}
+
+.employer-filter-btn {
+  height: 38px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 5px;
+  background: #0d3029;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.employer-filter-btn:hover {
+  background: #17473e;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.employers-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employers-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.employers-table th {
+  padding: 13px 17px;
+  text-align: left;
+  border-bottom: 1px solid #e5e8ed;
+  background: #fafbfc;
+  color: #7c8794;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.employers-table td {
+  padding: 14px 17px;
+  border-bottom: 1px solid #edf0f3;
+  color: #536172;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.employers-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.employers-table tbody tr:hover {
+  background: #fcfcfb;
+}
+
+.employers-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   EMPLOYEE
+========================================================= */
+
+.employer-company {
+  display: flex;
+  align-items: center;
+  min-width: 200px;
+  gap: 10px;
+}
+
+.company-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #edf2f0;
+  color: #0d3029;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.employer-company > div:last-child {
+  min-width: 0;
+}
+
+.employer-company strong {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  color: #0b2340;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.employer-company small {
+  display: block;
+  margin-top: 3px;
+  color: #9aa3ad;
+  font-size: 9px;
+}
+
+/* =========================================================
+   EMAIL
+========================================================= */
+
+.employer-email {
+  display: inline-block;
+  max-width: 210px;
+  overflow: hidden;
+  color: #536172;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.employer-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.employer-status.verified {
+  background: #edf6f1;
+  color: #287052;
+}
+
+.employer-status.pending {
+  background: #fff6df;
+  color: #9b741f;
+}
+
+.employer-status.inactive {
+  background: #fff0f0;
+  color: #a94b4b;
+}
+
+/* =========================================================
+   VIEW BUTTON
+========================================================= */
+
+.employer-view-btn {
+  min-width: 48px;
+  padding: 5px 9px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #a77a2c;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.employer-view-btn:hover {
+  background: #f8f2e8;
+  color: #8c641f;
+}
+
+/* =========================================================
+   TABLE LOADING / EMPTY MESSAGE
+========================================================= */
+
+.table-message {
+  height: 130px;
+  padding: 40px !important;
+  text-align: center;
+  color: #8993a0 !important;
+  font-size: 12px !important;
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.employer-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 17px;
+}
+
+.employer-pagination > span {
+  color: #8993a0;
+  font-size: 10px;
+}
+
+.employer-pagination > div {
+  display: flex;
+  gap: 4px;
+}
+
+.employer-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dce1e7;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #687585;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.employer-pagination button:hover:not(:disabled) {
+  border-color: #0d3029;
+}
+
+.employer-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.employer-pagination .employer-page-active {
+  border-color: #0d3029;
+  background: #0d3029;
+  color: #ffffff;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .employer-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .employer-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .employer-search {
+    flex-basis: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .employers-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .employers-heading h2 {
+    font-size: 24px;
+  }
+
+  .employers-heading span {
+    font-size: 12px;
+  }
+
+  .add-employer-btn {
+    width: 100%;
+  }
+
+  .employer-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .employer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .employer-search {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .employer-filter-btn {
+    width: 100%;
+  }
+
+  .employer-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .employers-heading h2 {
+    font-size: 22px;
+  }
+
+  .employer-stat {
+    padding: 16px;
+  }
+
+  .employer-stat strong {
+    font-size: 23px;
+  }
+}

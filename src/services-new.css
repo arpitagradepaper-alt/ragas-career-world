@@ -1,0 +1,49 @@
+﻿body :is(.services-page,.recruitment-process-page,.visa-page) { background:#f5faf7; overflow-x:clip; }
+body :is(.services-page,.recruitment-process-page,.visa-page) :is(h1,h2) { font-size:clamp(30px,4.5vw,56px); line-height:1.12; color:#111; }
+body :is(.services-heading,.recruitment-heading,.visa-heading) { text-align:center; margin-inline:auto; }
+body :is(.services-eyebrow,.recruitment-eyebrow,.visa-eyebrow,.visa-faq-eyebrow) { color:#09452E; letter-spacing:3px; font-weight:700; }
+body :is(.service-card,.services-audience-card,.services-process-item,.recruitment-intro-card,.recruitment-detail-card,.recruitment-audience-card,.visa-intro-card,.visa-card,.visa-destination-card,.visa-process-step,.visa-faq-item) {
+  background:#fff; border:1px solid #d7e8df; border-radius:26px; box-shadow:0 12px 30px rgba(9,69,46,.08); transition:transform .3s, box-shadow .3s;
+}
+body :is(.service-card,.recruitment-detail-card,.visa-card,.visa-destination-card,.visa-process-step):hover { transform:perspective(800px) rotateX(5deg) translateY(-10px); box-shadow:0 26px 50px rgba(9,69,46,.2); }
+
+/* Services: bento */
+body .services-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:20px; counter-reset:s; }
+body .service-card { position:relative; counter-increment:s; display:flex; flex-direction:column; align-items:flex-start; padding:30px; }
+body .service-card::after { content:counter(s,decimal-leading-zero); position:absolute; top:14px; right:22px; font-size:44px; font-weight:800; color:rgba(9,69,46,.12); }
+body .service-card:nth-child(4n+1) { background:#09452E; }
+body .service-card:nth-child(4n+1) :is(h3,p,svg) { color:#fff; }
+body .service-card:nth-child(4n+1)::after { color:rgba(255,255,255,.2); }
+
+/* Process: zigzag journey */
+body .recruitment-timeline { display:flex !important; flex-direction:column; gap:22px; position:relative; max-width:980px; margin-inline:auto; }
+body .recruitment-timeline .timeline-line { display:block; position:absolute; left:calc(50% - 2px); right:auto; top:0; bottom:0; width:4px; height:auto; background:linear-gradient(#09452E,#7fd3a8); }
+body .recruitment-timeline .timeline-step { position:relative; width:calc(50% - 36px); align-self:flex-start; background:#fff; border-radius:24px; padding:24px; box-shadow:0 12px 30px rgba(9,69,46,.1); text-align:left; }
+body .recruitment-timeline .timeline-step:nth-of-type(even) { align-self:flex-end; }
+body .timeline-number { background:#09452E; color:#fff; animation:ring 2s infinite; }
+
+/* Visa */
+body .visa-destination-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:20px; }
+body .visa-destination-card { padding:34px; border-left:10px solid #09452E; }
+body .visa-faq-item { margin-bottom:14px; padding:22px 26px; }
+body :is(.services-cta,.recruitment-cta,.visa-cta) { background:linear-gradient(120deg,#09452E,#146b49,#09452E); background-size:200% 100%; border-radius:32px; animation:flow 7s ease infinite alternate; }
+body :is(.services-cta,.recruitment-cta,.visa-cta) :is(h2,h3,p,span) { color:#fff; }
+
+/* Floating glow */
+body :is(.services-heading,.recruitment-heading,.visa-heading) { position:relative; isolation:isolate; }
+body :is(.services-heading,.recruitment-heading,.visa-heading)::before { content:""; position:absolute; z-index:-1; top:0; left:10%; width:220px; height:220px; border-radius:50%; background:#7fd3a8; opacity:.3; filter:blur(50px); animation:float 8s ease-in-out infinite alternate; }
+
+@media (max-width:900px) { body .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+@media (max-width:700px) {
+  body .services-grid, body .visa-destination-grid { grid-template-columns:minmax(0,1fr) !important; }
+  body .recruitment-timeline .timeline-line { left:6px; }
+  body .recruitment-timeline .timeline-step, body .recruitment-timeline .timeline-step:nth-of-type(even) { width:auto; align-self:stretch; margin-left:28px; }
+}
+@keyframes ring { 0% { box-shadow:0 0 0 0 rgba(9,69,46,.45); } 100% { box-shadow:0 0 0 16px rgba(9,69,46,0); } }
+@keyframes flow { to { background-position:100% 0; } }
+@keyframes float { to { transform:translate(80px,60px) scale(1.3); } }
+@keyframes rise { from { opacity:0; translate:0 60px; scale:.9; } to { opacity:1; translate:0 0; scale:1; } }
+@supports (animation-timeline: view()) {
+  body :is(.service-card,.services-audience-card,.services-process-item,.timeline-step,.recruitment-detail-card,.recruitment-audience-card,.visa-card,.visa-destination-card,.visa-process-step,.visa-faq-item) { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; }
+}
+@media (prefers-reduced-motion:reduce) { body :is(.services-page,.recruitment-process-page,.visa-page) * { animation:none !important; } }

@@ -1,0 +1,812 @@
+/* =========================================================
+   JOB SEEKERS PAGE
+   Class names now match JobSeekers.jsx exactly.
+========================================================= */
+
+.job-seekers-page {
+  --js-green: #174d3f;
+  --js-green-soft: #53645f;
+  --js-gold: #c9a254;
+  --js-gold-dark: #8c753d;
+  --js-cream: #fbfaf5;
+  --js-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(circle at 8% 20%, rgba(201, 162, 84, 0.1), transparent 27%),
+    radial-gradient(circle at 91% 34%, rgba(23, 77, 63, 0.09), transparent 31%),
+    var(--js-cream);
+
+  color: var(--js-green);
+}
+
+.job-seekers-page *,
+.job-seekers-page *::before,
+.job-seekers-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BACKGROUND DECORATION
+========================================================= */
+
+.job-seekers-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.job-seekers-bg-orb.orb-one {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(201, 162, 84, 0.16), transparent 70%);
+}
+
+.job-seekers-bg-orb.orb-two {
+  width: 520px;
+  height: 520px;
+  right: -180px;
+  bottom: -160px;
+  background: radial-gradient(circle, rgba(23, 77, 63, 0.12), transparent 70%);
+}
+
+.job-seekers-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(23, 77, 63, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 77, 63, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+
+  /* fades the grid out toward the edges */
+  -webkit-mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 75%);
+}
+
+
+/* =========================================================
+   MAIN WRAPPER
+========================================================= */
+
+.job-seekers-main {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 80px 0 96px;
+
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.job-seekers-topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.topbar-label {
+  color: var(--js-green);
+  white-space: nowrap;
+}
+
+.topbar-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(23, 77, 63, 0.18);
+}
+
+.topbar-number {
+  color: var(--js-gold-dark);
+}
+
+
+/* =========================================================
+   HERO GRID
+========================================================= */
+
+.job-seekers-hero {
+  flex: 1;
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  column-gap: 56px;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   HERO LEFT
+========================================================= */
+
+.job-seekers-hero-content {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+  z-index: 5;
+}
+
+.job-seekers-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px;
+
+  color: var(--js-gold-dark);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.job-seekers-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: var(--js-gold);
+}
+
+
+/* HEADING */
+
+.job-seekers-hero h1 {
+  margin: 0;
+  color: var(--js-green);
+
+  font-size: clamp(42px, 4.6vw, 70px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+.job-seekers-hero h1 .h1-line {
+  display: block;
+  white-space: nowrap;   /* keeps "Build your career" on one line */
+}
+
+.job-seekers-hero h1 .h1-accent {
+  color: #b98f3e;
+}
+
+
+/* DESCRIPTION */
+
+.job-seekers-description {
+  max-width: 540px;
+  margin: 26px 0 34px;
+
+  color: var(--js-green-soft);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.job-seekers-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.job-seekers-btn {
+  min-width: 232px;
+  height: 56px;
+  padding: 0 26px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    translate 0.3s var(--js-ease),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.job-seekers-btn .btn-icon {
+  font-size: 16px;
+  transition: translate 0.3s var(--js-ease);
+}
+
+.job-seekers-btn:hover {
+  translate: 0 -3px;
+}
+
+.job-seekers-btn:hover .btn-icon {
+  translate: 3px -2px;
+}
+
+.job-seekers-btn:active {
+  translate: 0 0;
+}
+
+.job-seekers-btn:focus-visible {
+  outline: 3px solid rgba(23, 77, 63, 0.35);
+  outline-offset: 3px;
+}
+
+.job-seekers-btn.primary {
+  background: var(--js-gold);
+  color: #111;
+  border: 1px solid var(--js-gold);
+  box-shadow: 0 12px 28px rgba(201, 162, 84, 0.22);
+}
+
+.job-seekers-btn.primary:hover {
+  background: #b99143;
+  border-color: #b99143;
+  box-shadow: 0 16px 34px rgba(201, 162, 84, 0.32);
+}
+
+.job-seekers-btn.secondary {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--js-green);
+  border: 1px solid var(--js-green);
+}
+
+.job-seekers-btn.secondary:hover {
+  background: var(--js-green);
+  color: #fff;
+}
+
+
+/* =========================================================
+   MINI INFO ROW  (Profile / Opportunity / Support)
+========================================================= */
+
+.job-seekers-mini-info {
+  list-style: none;
+  margin: 46px 0 0;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.job-seekers-mini-item {
+  padding-top: 16px;
+  border-top: 1px solid rgba(23, 77, 63, 0.22);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.job-seekers-mini-item .mini-number {
+  flex: 0 0 auto;
+  margin-top: 2px;
+
+  color: var(--js-gold-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.job-seekers-mini-item strong {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--js-green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.job-seekers-mini-item p {
+  margin: 0;
+  color: var(--js-green-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
+.job-seekers-visual {
+  width: 100%;
+  min-height: 520px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* soft glow behind the picture */
+
+.job-seekers-image-glow {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 0;
+
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 84, 0.26),
+    rgba(201, 162, 84, 0.08) 45%,
+    transparent 72%
+  );
+}
+
+/* decorative rings */
+
+.job-seekers-image-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.job-seekers-image-ring.ring-one {
+  width: 76%;
+  border: 1px solid rgba(201, 162, 84, 0.45);
+}
+
+.job-seekers-image-ring.ring-one::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 14%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--js-gold);
+  box-shadow: 0 0 0 5px rgba(201, 162, 84, 0.18);
+}
+
+.job-seekers-image-ring.ring-two {
+  width: 96%;
+  border: 1px dashed rgba(23, 77, 63, 0.22);
+}
+
+/* image — always contained inside its column */
+
+.job-seekers-image-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.job-seekers-image-card .job-seeker-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 24px 34px rgba(23, 77, 63, 0.14));
+}
+
+
+/* =========================================================
+   FLOATING LABEL CARDS
+========================================================= */
+
+.job-seekers-floating-card {
+  position: absolute;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(23, 77, 63, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(23, 77, 63, 0.12);
+}
+
+.job-seekers-floating-card.card-top {
+  top: 9%;
+  left: 0;
+}
+
+.job-seekers-floating-card.card-bottom {
+  bottom: 9%;
+  right: 0;
+}
+
+.job-seekers-floating-card strong {
+  display: block;
+  color: var(--js-green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.job-seekers-floating-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--js-green-soft);
+  font-size: 12.5px;
+}
+
+.floating-number {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+  background: var(--js-gold);
+  color: #111;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.floating-dot {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(23, 77, 63, 0.1);
+}
+
+.floating-dot::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--js-green);
+}
+
+
+/* =========================================================
+   BOTTOM BRAND LINE
+========================================================= */
+
+.job-seekers-bottom {
+  width: 100%;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 77, 63, 0.16);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--js-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.job-seekers-bottom i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--js-gold);
+}
+
+
+/* =========================================================
+   MOTION  (only when the user allows it)
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* hidden until the section scrolls into view */
+  .job-seekers-page:not(.is-in) .reveal {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  .job-seekers-page:not(.is-in) .reveal-visual {
+    opacity: 0;
+    translate: 40px 0;
+  }
+
+  .job-seekers-page.is-in .reveal {
+    animation: jsRise 0.95s var(--js-ease) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+
+  .job-seekers-page.is-in .reveal-visual {
+    animation: jsSlideIn 1.2s var(--js-ease) 0.2s both;
+  }
+
+  @keyframes jsRise {
+    from { opacity: 0; translate: 0 28px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes jsSlideIn {
+    from { opacity: 0; translate: 40px 0; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  /* continuous, slow, and only on the picture */
+
+  .job-seekers-image-card {
+    animation: jsFloat 6s ease-in-out infinite;
+  }
+
+  .job-seekers-image-glow {
+    animation: jsGlow 6s ease-in-out infinite;
+  }
+
+  .job-seekers-image-ring.ring-one {
+    animation: jsSpin 40s linear infinite;
+  }
+
+  .job-seekers-image-ring.ring-two {
+    animation: jsSpin 60s linear infinite reverse;
+  }
+
+  .job-seekers-floating-card.card-top {
+    animation: jsFloat 7s ease-in-out infinite;
+  }
+
+  .job-seekers-floating-card.card-bottom {
+    animation: jsFloat 7s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes jsFloat {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+  }
+
+  @keyframes jsGlow {
+    0%, 100% { scale: 0.96; opacity: 0.7; }
+    50%      { scale: 1.05; opacity: 1; }
+  }
+
+  @keyframes jsSpin {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+  }
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1600px) {
+  .job-seekers-main {
+    max-width: 1560px;
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  .job-seekers-hero h1 {
+    font-size: 76px;
+  }
+
+  .job-seekers-image-card {
+    max-width: 600px;
+  }
+}
+
+
+/* =========================================================
+   LAPTOP / TABLET LANDSCAPE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .job-seekers-main {
+    padding: 32px 40px 40px;
+  }
+
+  .job-seekers-hero {
+    column-gap: 32px;
+  }
+
+  .job-seekers-description {
+    font-size: 16px;
+  }
+
+  .job-seekers-btn {
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .job-seekers-mini-info {
+    gap: 18px;
+  }
+
+  .job-seekers-visual {
+    min-height: 440px;
+  }
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT -> single column
+========================================================= */
+
+@media (max-width: 900px) {
+  .job-seekers-main {
+    min-height: auto;
+    padding: 28px 28px 36px;
+  }
+
+  .job-seekers-hero {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+
+  .job-seekers-hero-content {
+    max-width: 100%;
+  }
+
+  .job-seekers-hero h1 {
+    font-size: clamp(40px, 9vw, 62px);
+  }
+
+  .job-seekers-description {
+    max-width: 620px;
+  }
+
+  .job-seekers-visual {
+    min-height: 0;
+    padding: 20px 0;
+  }
+
+  .job-seekers-image-card {
+    max-width: 480px;
+  }
+
+  .job-seekers-floating-card.card-top {
+    top: 4%;
+  }
+
+  .job-seekers-floating-card.card-bottom {
+    bottom: 4%;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .job-seekers-main {
+    padding: 22px 18px 30px;
+  }
+
+  .job-seekers-topbar {
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .job-seekers-eyebrow {
+    margin-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: 2.4px;
+  }
+
+  .job-seekers-eyebrow::before {
+    width: 26px;
+  }
+
+  .job-seekers-description {
+    margin: 20px 0 26px;
+    font-size: 15px;
+  }
+
+  .job-seekers-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .job-seekers-btn {
+    width: 100%;
+    flex: none;
+  }
+
+  .job-seekers-mini-info {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .job-seekers-floating-card {
+    padding: 9px 13px 9px 9px;
+    gap: 9px;
+  }
+
+  .floating-number,
+  .floating-dot {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .job-seekers-floating-card small {
+    font-size: 11.5px;
+  }
+
+  .job-seekers-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 9.5px;
+    letter-spacing: 1.8px;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+  .job-seekers-hero h1 .h1-line {
+    white-space: normal;
+  }
+
+  .job-seekers-floating-card.card-top {
+    left: -4px;
+  }
+
+  .job-seekers-floating-card.card-bottom {
+    right: -4px;
+  }
+}

@@ -1,0 +1,53 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap');
+
+body .home-page { background:#f8f5ee; font-family:'Inter',sans-serif; }
+body .home-page h1, body .home-page h2, body .home-page h3 { font-family:'Sora',sans-serif; }
+
+/* Hero + flight route */
+body .home-page .home-hero {
+  position:relative;
+  background:radial-gradient(circle at 85% 15%,#fff3d6 0,transparent 40%),#f8f5ee;
+}
+body .home-page .home-hero::before {
+  content:"\2708"; position:absolute; top:7%; left:6%; right:6%; height:40px;
+  border-top:2px dashed #c9a254; color:#c9a254; font-size:28px; line-height:0;
+  text-align:right; padding-top:0; pointer-events:none;
+}
+body .home-page .home-hero-content h1 { color:#0b1f3a; letter-spacing:-1px; }
+body .home-page .home-hero-content h1 span { color:#a77a2c; }
+
+/* Buttons */
+body .home-page .hero-primary-action,
+body .home-page .search-button {
+  background:#ff6b4a; border-color:#ff6b4a; color:#0b1f3a; border-radius:12px; font-weight:600;
+}
+body .home-page .hero-secondary-action {
+  background:transparent; border:2px solid #0b1f3a; color:#0b1f3a; border-radius:12px;
+}
+
+/* Search box = ticket */
+body .home-page .job-search {
+  background:#fff; border:1px solid #e7dcc3; border-top:6px solid #0b1f3a;
+  border-radius:16px; box-shadow:0 18px 40px rgba(11,31,58,.12);
+}
+@media (min-width:1000px) {
+  body .home-page .search-button { outline:2px dashed #c9a254; outline-offset:5px; }
+}
+
+/* Stats = departure board */
+body .home-page .hero-stats { background:#0b1f3a; padding:16px 22px; border-radius:14px; }
+body .home-page .hero-stat strong { color:#ffd479; font-family:'Sora',monospace; letter-spacing:2px; }
+body .home-page .hero-stat span { color:#fff; }
+body .home-page .hero-stat-divider { background:rgba(255,255,255,.25); }
+
+/* Image */
+body .home-page .hero-image-frame { border-radius:28px; box-shadow:0 24px 60px rgba(11,31,58,.22); }
+
+/* Service cards = boarding passes */
+body .home-page .sv-service-card {
+  position:relative; background:#fff; border:1px solid #e7dcc3; border-radius:16px;
+  border-left:8px solid #0b1f3a; transition:transform .25s, box-shadow .25s;
+}
+body .home-page .sv-service-card:hover { transform:translateY(-6px); box-shadow:0 18px 36px rgba(11,31,58,.15); }
+body .home-page .sv-service-card.is-active { border-left-color:#ff6b4a; }
+body .home-page .sv-card-top { border-bottom:2px dashed #e0cfa8; padding-bottom:12px; }

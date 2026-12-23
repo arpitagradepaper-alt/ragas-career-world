@@ -1,0 +1,10 @@
+﻿.jp-bar { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:28px; }
+.jp-bar label { flex:1 1 280px; display:flex; align-items:center; gap:10px; padding:0 18px; border:1px solid #d7e8df; border-radius:999px; color:#09452E; }
+.jp-bar input { flex:1; min-width:0; border:0; outline:0; padding:15px 0; font-size:15px; background:transparent; }
+.jp-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.jp-tabs button { padding:13px 20px; border-radius:999px; border:1px solid #09452E; background:#fff; color:#09452E; font-weight:700; cursor:pointer; }
+.jp-tabs button.on, .jp-card button { background:#09452E; color:#fff; }
+.jp-empty { text-align:center; padding:40px 16px !important; background:#f3f9f6; border-radius:20px; }
+.jp-card { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.jp-card strong { color:#111827; margin-bottom:8px; }
+.jp-card button { display:inline-flex; align-items:center; gap:8px; margin-top:auto; border:0; border-radius:999px; padding:12px 24px; font-weight:700; cursor:pointer; }

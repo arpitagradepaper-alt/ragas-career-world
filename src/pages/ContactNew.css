@@ -1,0 +1,23 @@
+﻿.ct { background:linear-gradient(#e8f4ed,#fff 440px); color:#4b5563; padding:64px 16px 72px; }
+.ct * { box-sizing:border-box; }
+.ct header, .ct-cards, .ct-main { max-width:1100px; margin:0 auto; }
+.ct header { text-align:center; }
+.ct-tag { color:#09452E; font-size:13px; font-weight:700; letter-spacing:3px; margin:0 0 10px; }
+.ct h1 { font-size:clamp(38px,5.5vw,64px); font-weight:800; color:#111827; margin:0 0 12px; line-height:1.15; }
+.ct h1 span { color:#09452E; }
+.ct-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:40px; margin-bottom:28px; }
+.ct-cards a { display:flex; flex-direction:column; align-items:center; gap:8px; padding:26px 14px; background:#fff; border:1px solid #d7e8df; border-radius:20px; color:#09452E; text-decoration:none; text-align:center; overflow-wrap:anywhere; transition:transform .25s, background .25s, color .25s; }
+.ct-cards a:hover { transform:translateY(-6px); background:#09452E; color:#fff; }
+.ct-main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.ct form, .ct-map { background:#fff; border:1px solid #d7e8df; border-radius:28px; box-shadow:0 20px 50px rgba(9,69,46,.08); }
+.ct form { display:flex; flex-direction:column; gap:16px; padding:clamp(22px,4vw,40px); }
+.ct h2 { margin:0; color:#111827; font-weight:800; }
+.ct label { display:flex; flex-direction:column; gap:7px; color:#111827; font-weight:600; font-size:14px; }
+.ct input, .ct textarea { width:100%; padding:13px 14px; border:1px solid #cfe0d7; border-radius:12px; font:inherit; font-weight:400; }
+.ct input:focus, .ct textarea:focus { outline:2px solid #09452E; }
+.ct button { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:15px; border:0; border-radius:999px; background:#09452E; color:#fff; font-weight:700; cursor:pointer; }
+.ct-status { margin:0; text-align:center; color:#09452E; font-weight:600; }
+.ct-map { display:flex; flex-direction:column; overflow:hidden; }
+.ct-map iframe { flex:1; width:100%; min-height:320px; border:0; }
+.ct-map p { display:flex; flex-direction:column; gap:6px; margin:0; padding:24px; background:#09452E; color:#fff; line-height:1.6; }
+@media (max-width:800px) { .ct-cards, .ct-main { grid-template-columns:minmax(0,1fr); } }
