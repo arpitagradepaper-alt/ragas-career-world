@@ -1,0 +1,8 @@
+.openings-main { width:calc(100% - 40px) !important; max-width:1860px !important; margin:28px auto !important; display:grid !important; grid-template-columns:320px minmax(0,1fr) !important; gap:24px !important; align-items:start !important; }
+.openings-filters { width:100% !important; margin:0 !important; }
+.openings-filters h2 { white-space:nowrap; }
+.openings-filters :is(input,select) { width:100% !important; box-sizing:border-box !important; padding:0 12px !important; font-size:14px !important; }
+.openings-results { min-width:0; width:100%; }
+@media (max-width:900px) {
+  .openings-main { width:calc(100% - 24px) !important; grid-template-columns:minmax(0,1fr) !important; }
+}

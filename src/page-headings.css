@@ -1,0 +1,2 @@
+html body #root#root :is(.home-hero-content, .sp-hero, .ab-wrap, .ind-hero, .co-hero, .user-login-left-content, .partner-info, .blog-heading, .testimonials-heading, .ct, .careers-heading, .forgot-password-card, .user-register-left-content, .partner-login-header, .employee-login-info-content) h1,
+html body #root#root :is(.ag-left, .road) h2 { font-size: clamp(32px, 4.5vw, 56px) !important; line-height: 1.15 !important; }

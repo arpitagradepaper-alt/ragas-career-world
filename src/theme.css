@@ -1,0 +1,40 @@
+.upload-resume-page, .application-page, .openings-page, .user-login-page, .user-register-page { background:#f7faf8 !important; color:#111827; }
+
+/* dark hero panels */
+.upload-resume-info, .application-header, .user-login-left, .user-register-left { background:#111827 !important; color:#fff !important; border-radius:32px; }
+.upload-resume-info, .application-header { padding:clamp(24px,4vw,48px) !important; }
+.upload-resume-info :is(h1,h2,h3,p,span,li), .application-header :is(h1,h2,p,span,button), .user-login-left :is(h1,h2,h3,p,span), .user-register-left :is(h1,h2,h3,p) { color:#fff !important; }
+.upload-eyebrow, .user-login-eyebrow, .user-register-eyebrow { color:#7fd3a8 !important; letter-spacing:2px; font-weight:700; }
+.user-login-left, .user-register-left { margin:16px; min-height:calc(100vh - 32px) !important; }
+.application-header { width:min(1200px, calc(100% - 32px)); margin:16px auto !important; }
+
+/* cards */
+.upload-resume-card, .form-section, .openings-filters, .opening-job-card, .user-login-card, .user-register-card {
+  background:#fff !important; border:1px solid #e3ebe6 !important; border-radius:24px !important; box-shadow:0 12px 32px rgba(9,69,46,.08) !important; }
+.opening-job-card { margin-bottom:14px; height:auto !important; padding:18px !important; transition:transform .2s; }
+.opening-job-card:hover { transform:translateY(-3px); border-color:#09452E !important; }
+.opening-job-icon, .user-login-icon, .user-register-icon, .section-heading > span { background:#09452E !important; color:#fff !important; border-radius:12px !important; }
+.opening-type { background:#e6f4ec !important; color:#09452E !important; border-radius:999px !important; padding:6px 12px; }
+
+/* inputs */
+:is(.form-field,.form-group,.openings-filters,.user-login-field,.user-register-field) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select) {
+  height:48px !important; border:1px solid #d5e0da !important; border-radius:12px !important; font-size:16px !important; background-color:#fff; }
+.form-group textarea, .form-field textarea { border-radius:12px !important; font-size:16px !important; }
+:is(.form-field,.form-group,.openings-filters,.user-login-field,.user-register-field) :is(input,select,textarea):focus { border-color:#09452E !important; box-shadow:0 0 0 3px rgba(9,69,46,.15) !important; outline:none; }
+.resume-dropzone { height:auto !important; min-height:120px; border:2px dashed #09452E !important; border-radius:16px !important; background:#f0f8f3 !important; }
+
+/* buttons */
+.submit-resume-btn, .submit-application, .apply-filters, .user-login-btn, .user-register-btn, .upload-button, .opening-job-right button:not(.applied-job-button) {
+  background:#09452E !important; color:#fff !important; border:0 !important; border-radius:999px !important; min-height:48px; padding:0 26px; font-weight:700; }
+.submit-resume-btn:hover, .submit-application:hover, .apply-filters:hover, .user-login-btn:hover, .user-register-btn:hover { background:#0d6041 !important; }
+
+/* mobile */
+@media (max-width:768px) {
+  .upload-resume-main { display:flex !important; flex-direction:column; height:auto !important; padding:16px !important; gap:16px; }
+  .upload-resume-info, .upload-resume-card { width:100% !important; }
+  .user-login-left, .user-register-left { min-height:auto !important; border-radius:24px; }
+  .user-login-page, .user-register-page { flex-direction:column; }
+  .user-login-right, .user-register-right, .user-login-left, .user-register-left { width:auto !important; }
+  .user-login-card, .user-register-card, .form-section { padding:22px !important; }
+  .job-summary, .application-form { width:calc(100% - 32px) !important; }
+}

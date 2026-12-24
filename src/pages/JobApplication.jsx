@@ -306,7 +306,7 @@ function JobApplication() {
         const mongoJob = result.data;
 
         setJob({
-          id: mongoJob._id,
+          raw: mongoJob, id: mongoJob._id,
 
           title:
             mongoJob.jobTitle ||
@@ -643,53 +643,29 @@ function JobApplication() {
 
       {/* JOB SUMMARY */}
 
-      <div className="job-summary">
-
-        <div>
-
-          <span>
-            APPLYING FOR
-          </span>
-
-          <h2>
-            {jobLoading
-              ? "Loading job..."
-              : job.title}
-          </h2>
-
-        </div>
-
-        <div className="job-summary-details">
-
-          <div>
-
-            <small>
-              Location
-            </small>
-
-            <strong>
-              {job.location}
-            </strong>
-
-          </div>
-
-          <div>
-
-            <small>
-              Industry
-            </small>
-
-            <strong>
-              {job.industry}
-            </strong>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* JOB ERROR */}
+      <aside className="job-summary">
+        <span className="jd-tag">JOB DETAILS</span>
+        <h2>{jobLoading ? "Loading job..." : job.title}</h2>
+        {job.raw?.companyName && <p className="jd-company">{job.raw.companyName}</p>}
+        <dl>
+          {[
+            ["Location", job.location],
+            ["Salary", Number(job.raw?.salary) ? "\u20B9" + Number(job.raw.salary).toLocaleString("en-IN") : job.raw?.salary],
+            ["Job type", job.raw?.jobType],
+            ["Work mode", job.raw?.workMode],
+            ["Industry", job.industry],
+            ["Experience", job.raw?.experience],
+            ["Qualification", job.raw?.qualification],
+            ["Openings", job.raw?.openings],
+          ].filter(([, value]) => value).map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        {[["Description", job.raw?.description], ["Responsibilities", job.raw?.responsibilities], ["Requirements", job.raw?.requirements], ["Skills", job.raw?.skills]].map(([label, value]) => {
+          const text = [].concat(value || []).join(", ");
+          return text ? <details key={label} open={text.length < 300}><summary>{label}</summary><p>{text}</p></details> : null;
+        })}
+      </aside>
 
       {jobError && (
         <div className="application-error">

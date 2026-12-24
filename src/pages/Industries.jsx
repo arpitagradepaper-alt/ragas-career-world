@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Laptop,
   Code,
@@ -89,63 +91,47 @@ const industries = [
   ["Executive & Leadership Hiring", UserCheck],
 ];
 
-function Industries() {
+const groups = {
+  "All": [0, 40],
+  "Tech & Finance": [0, 6],
+  "Travel, Health & Energy": [6, 13],
+  "Industry & Trade": [13, 20],
+  "Corporate Roles": [20, 30],
+  "More Sectors": [30, 40],
+};
+
+export default function Industries() {
+  const [query, setQuery] = useState("");
+  const [group, setGroup] = useState("All");
+  const list = industries
+    .slice(...groups[group])
+    .filter(([title]) => title.toLowerCase().includes(query.trim().toLowerCase()));
+
   return (
-    <main className="industries-page">
-
-      <section className="industries-main">
-
-        {/* HEADER */}
-
-        <div className="industries-heading">
-
-          <p className="industries-eyebrow">
-            40+ VERTICALS
-          </p>
-
-          <h1>
-            Industries We Serve
-          </h1>
-
-          <p className="industries-description">
-            Every card carries an accessible text label alongside its icon —
-            filterable by keyword, and each links to industry-specific job
-            listings for faster discovery.
-          </p>
-
-        </div>
-
-        <div className="industries-grid">
-
-          {industries.map(([title, Icon], index) => (
-
-            <div
-              className="industry-service-card"
-              key={index}
-            >
-
-              <div className="industry-service-icon">
-                <Icon size={15} />
-              </div>
-
-              <h3>
-                {title}
-              </h3>
-
-              <a href="#current-openings">
-                View Openings →
-              </a>
-
-            </div>
-
-          ))}
-
-        </div>
-
+    <main className="ind">
+      <section className="ind-hero">
+        <p>40+ VERTICALS</p>
+        <h1>Industries We <span>Serve</span></h1>
+        <p className="ind-sub">Find your sector and explore current openings.</p>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search industry..." aria-label="Search industry" />
       </section>
-
+      <div className="ind-chips">
+        {Object.keys(groups).map((name) => (
+          <button key={name} type="button" className={name === group ? "active" : ""}
+            onClick={() => setGroup(name)}>{name}</button>
+        ))}
+      </div>
+      <div className="ind-grid">
+        {list.map(([title, Icon]) => (
+          <Link to="/current-openings" className="ind-card" key={title}>
+            <span className="ind-icon"><Icon size={24} /></span>
+            <strong>{title}</strong>
+            <small>View openings &rarr;</small>
+          </Link>
+        ))}
+      </div>
+      {list.length === 0 && <p className="ind-empty">No industry found. Try another word or select All.</p>}
     </main>
   );
 }
-
-export default Industries;

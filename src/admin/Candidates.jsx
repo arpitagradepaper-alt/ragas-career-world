@@ -873,64 +873,10 @@ function Candidates() {
             candidates
           </span>
 
-          <div>
-
-            {/* PREVIOUS */}
-
-            <button
-              type="button"
-              onClick={
-                handlePreviousPage
-              }
-              disabled={
-                currentPage === 1
-              }
-              aria-label="Previous page"
-            >
-              ‹
-            </button>
-
-            {/* PAGE NUMBERS */}
-
-            {pageNumbers.map(
-              (page) => (
-
-                <button
-                  key={page}
-                  type="button"
-                  className={
-                    currentPage === page
-                      ? "candidate-page-active"
-                      : ""
-                  }
-                  onClick={() =>
-                    handlePageChange(
-                      page
-                    )
-                  }
-                >
-                  {page}
-                </button>
-
-              )
-            )}
-
-            {/* NEXT */}
-
-            <button
-              type="button"
-              onClick={
-                handleNextPage
-              }
-              disabled={
-                currentPage ===
-                totalPages
-              }
-              aria-label="Next page"
-            >
-              ›
-            </button>
-
+          <div className="pg-simple">
+            <button type="button" disabled={currentPage === 1} onClick={handlePreviousPage}>Previous</button>
+            <span>Page {currentPage} of {totalPages}</span>
+            <button type="button" disabled={currentPage === totalPages} onClick={handleNextPage}>Next</button>
           </div>
 
         </div>

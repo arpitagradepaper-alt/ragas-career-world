@@ -934,3 +934,64 @@
     width: 100%;
   }
 }
+/* new look: job posts */
+.admin-layout .jobs-admin-page { font-size: 13px; color: #10243f; background: #fff; }
+.admin-layout .jobs-admin-page .jobs-admin-heading { flex-wrap: wrap; gap: 14px; padding: 22px; border-radius: 20px; background: linear-gradient(120deg, #063d32, #17805a); box-shadow: 0 16px 36px rgba(9,69,46,.22); }
+.admin-layout .jobs-admin-page .jobs-admin-heading :is(p, h2, span) { color: #fff; }
+.admin-layout .jobs-admin-page .jobs-admin-heading h2 { font-size: 20px; }
+.admin-layout .jobs-admin-page .add-job-btn { border: 0; border-radius: 10px; background: #eaf5ef; color: #09452e; }
+.admin-layout .jobs-admin-page .job-admin-stats > div { border: 1px solid #cfe6da; border-radius: 16px; background: linear-gradient(145deg, #f3fbf7, #e2f2ea); transition: transform .25s; animation: jb-rise .5s ease backwards; }
+.admin-layout .jobs-admin-page .job-admin-stats > div:hover { transform: translateY(-4px); }
+.admin-layout .jobs-admin-page .job-admin-stats strong { font-size: 22px; color: #09452e; }
+.admin-layout .jobs-admin-page .jobs-admin-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.admin-layout .jobs-admin-page .jobs-admin-toolbar { gap: 10px; padding: 0; border: 0; }
+.admin-layout .jobs-admin-page :is(.jobs-admin-search, .jobs-admin-toolbar select, .jobs-filter-btn) { min-height: 42px; border: 1px solid #cfe6da; border-radius: 12px; background: #fff; }
+.admin-layout .jobs-admin-page .jobs-filter-btn { min-width: 80px; color: #09452e; font-size: 13px; }
+.admin-layout .jobs-admin-page .jobs-admin-table { border-collapse: separate; border-spacing: 0 8px; }
+.admin-layout .jobs-admin-page .jobs-admin-table th { border: 0; background: transparent; color: #6b7c75; font-size: 12px; }
+.admin-layout .jobs-admin-page .jobs-admin-table td { padding: 12px 10px; border: 0; background: #eaf5ef; font-size: 12px; }
+.admin-layout .jobs-admin-page .jobs-admin-table td:first-child { border-radius: 14px 0 0 14px; }
+.admin-layout .jobs-admin-page .jobs-admin-table td:last-child { border-radius: 0 14px 14px 0; }
+.admin-layout .jobs-admin-page .jobs-admin-table tbody tr { animation: jb-rise .4s ease backwards; }
+.admin-layout .jobs-admin-page .jobs-admin-table tbody tr:hover td { background: #d9eee3; }
+.admin-layout .jobs-admin-page .job-action-buttons { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.admin-layout .jobs-admin-page .job-action-buttons button { border-radius: 9px; white-space: nowrap; }
+.admin-layout .jobs-admin-page .jobs-pagination button { width: auto; min-width: 36px; padding: 0 12px; }
+.admin-layout .modal-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(6,61,50,.55); }
+.admin-layout .modal-content { width: min(640px, 100%); max-height: 85vh; overflow-y: auto; padding: 20px; border-radius: 18px; background: #fff; color: #10243f; overflow-wrap: anywhere; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+.admin-layout .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.admin-layout .modal-header h3 { font-size: 15px; color: #09452e; }
+.admin-layout .modal-content button { padding: 8px 12px; margin: 4px 4px 0 0; border: 1px solid #cfe6da; border-radius: 9px; background: #eaf5ef; color: #09452e; cursor: pointer; }
+.admin-layout .modal-content ul { padding: 0; list-style: none; }
+.admin-layout .modal-content li { margin-bottom: 8px; padding: 12px; border-radius: 10px; background: #eaf5ef; cursor: pointer; }
+@keyframes jb-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (min-width: 1101px) { .admin-layout .jobs-admin-page .job-admin-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .admin-layout .jobs-admin-page .jobs-table-wrapper { overflow: visible; }
+  .admin-layout .jobs-admin-page .jobs-admin-table { display: block; width: 100%; min-width: 0; }
+  .admin-layout .jobs-admin-page .jobs-admin-table thead { display: none; }
+  .admin-layout .jobs-admin-page .jobs-admin-table tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  .admin-layout .jobs-admin-page .jobs-admin-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; gap: 12px; padding: 14px; border: 1px solid #cfe6da; border-left: 4px solid #09452e; border-radius: 16px; background: #fff; }
+  .admin-layout .jobs-admin-page .jobs-admin-table tbody tr td { display: block; min-width: 0; padding: 0; background: transparent; border-radius: 0; text-align: left; overflow-wrap: anywhere; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td::before { display: block; font-size: 11px; color: #6b7c75; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td:nth-child(2)::before { content: "Company"; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td:nth-child(3)::before { content: "Location"; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td:nth-child(4)::before { content: "Industry"; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td:nth-child(5)::before { content: "Applicants"; }
+  .admin-layout .jobs-admin-page .jobs-admin-table td:nth-child(6)::before { content: "Status"; }
+  .admin-layout .jobs-admin-page .jobs-admin-table tr td:is(:first-child, :last-child, [colspan]) { grid-column: 1 / -1; }
+  .admin-layout .jobs-admin-page .job-action-buttons button { flex: 1; min-height: 40px; }
+}
+@media (max-width: 700px) {
+  .admin-layout .jobs-admin-page .job-admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-layout .jobs-admin-page .job-admin-stats > div:last-child { grid-column: 1 / -1; }
+  .admin-layout .jobs-admin-page .jobs-admin-toolbar { flex-direction: column; align-items: stretch; }
+  .admin-layout .jobs-admin-page .jobs-admin-search { width: 100%; min-width: 0; max-width: none; }
+  .admin-layout .jobs-admin-page .jobs-admin-search input { min-width: 0; }
+  .admin-layout .jobs-admin-page .jobs-pagination { flex-direction: column; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-layout .jobs-admin-page * { animation: none !important; } }
+.pg-simple.pg-simple { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.pg-simple.pg-simple.pg-simple.pg-simple button { width: auto; height: auto; min-width: 0; padding: 10px 16px; border: 0; border-radius: 10px; background: #eaf5ef; color: #09452e; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pg-simple.pg-simple.pg-simple.pg-simple button:disabled { opacity: .45; cursor: not-allowed; }
+.pg-simple span { font-size: 13px; }

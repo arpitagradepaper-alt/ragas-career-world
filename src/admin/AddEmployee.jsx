@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
-import "./AddEmployee.css";
+import "./Applications.css";
+import "./AgentForm.css";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000";
@@ -127,189 +128,48 @@ const AddEmployee = () => {
   };
 
   return (
-    <div className="add-employee-page">
-
-      <div className="add-employee-header">
-        <div>
-          <p>EMPLOYEE MANAGEMENT</p>
-
-          <h2>Add Employee</h2>
-
-          <span>
-            Create login credentials and employee details.
-          </span>
+    <div className="ax af">
+      <header className="ax-hero">
+        <div><h2>Add Agent</h2><p>Create login details for a new agent.</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={() => navigate("/admin/employers")}>&larr; Back to Agents</button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          className="back-btn"
-          onClick={() => navigate("/admin/employers")}
-        >
-          ← Back
-        </button>
-      </div>
-
-      <div className="add-employee-card">
-        <form onSubmit={handleSubmit}>
-
-          {/* EMPLOYEE NAME */}
-          <div className="form-group">
-            <label htmlFor="name">
-              Employee Name
-            </label>
-
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="Enter employee name"
-              value={formData.name}
-              onChange={handleChange}
-              disabled={loading}
-            />
-          </div>
-
-          {/* EMAIL */}
-          <div className="form-group">
-            <label htmlFor="email">
-              Email Address
-            </label>
-
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="Enter employee email"
-              value={formData.email}
-              onChange={handleChange}
-              disabled={loading}
-            />
-          </div>
-
-          {/* PHONE */}
-          <div className="form-group">
-            <label htmlFor="phone">
-              Phone Number
-            </label>
-
-            <input
-              id="phone"
-              type="tel"
-              name="phone"
-              placeholder="Enter phone number"
-              value={formData.phone}
-              onChange={handleChange}
-              disabled={loading}
-            />
-          </div>
-
-          {/* DEPARTMENT */}
-          <div className="form-group">
-            <label htmlFor="department">
-              Department
-            </label>
-
-            <input
-              id="department"
-              type="text"
-              name="department"
-              placeholder="e.g. Recruitment, HR, IT"
-              value={formData.department}
-              onChange={handleChange}
-              disabled={loading}
-            />
-          </div>
-
-          {/* DESIGNATION */}
-          <div className="form-group">
-            <label htmlFor="designation">
-              Designation
-            </label>
-
-            <input
-              id="designation"
-              type="text"
-              name="designation"
-              placeholder="e.g. Recruitment Executive"
-              value={formData.designation}
-              onChange={handleChange}
-              disabled={loading}
-            />
-          </div>
-
-          {/* PASSWORD */}
-          <div className="form-group">
-            <label htmlFor="password">
-              Password
-            </label>
-
-            <div className="password-input-wrapper">
-              <input
-                id="password"
-                type={
-                  showPassword
-                    ? "text"
-                    : "password"
-                }
-                name="password"
-                placeholder="Enter employee password"
-                value={formData.password}
-                onChange={handleChange}
-                disabled={loading}
-              />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() =>
-                  setShowPassword(
-                    (prev) => !prev
-                  )
-                }
-                aria-label={
-                  showPassword
-                    ? "Hide password"
-                    : "Show password"
-                }
-              >
-                {showPassword ? (
-                  <EyeOff size={18} />
-                ) : (
-                  <Eye size={18} />
-                )}
-              </button>
+      <form onSubmit={handleSubmit}>
+        {[
+          ["Personal details", [["name", "Full name", "text", "Enter agent name"], ["email", "Email address", "email", "name@example.com"], ["phone", "Phone number", "tel", "Enter phone number"]]],
+          ["Work and login", [["department", "Department", "text", "e.g. Recruitment, HR, IT"], ["designation", "Designation", "text", "e.g. Recruitment Executive"], ["password", "Password", "password", "At least 6 characters"]]],
+        ].map(([title, fields]) => (
+          <section className="af-card" key={title}>
+            <h3>{title}</h3>
+            <div className="af-grid">
+              {fields.map(([key, label, type, hint]) => (
+                <label key={key}>
+                  <span>{label}</span>
+                  <div className="af-field">
+                    <input name={key} type={key === "password" && showPassword ? "text" : type} placeholder={hint} value={formData[key]} onChange={handleChange} disabled={loading} autoComplete={key === "password" ? "new-password" : "off"} />
+                    {key === "password" && (
+                      <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>
+                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    )}
+                  </div>
+                </label>
+              ))}
             </div>
-          </div>
+          </section>
+        ))}
 
-          {/* ERROR */}
-          {error && (
-            <div className="form-error">
-              {error}
-            </div>
-          )}
+        {error && <div className="ax-error">{error}</div>}
+        {success && <div className="af-ok">{success}</div>}
 
-          {/* SUCCESS */}
-          {success && (
-            <div className="form-success">
-              {success}
-            </div>
-          )}
-
-          {/* SUBMIT */}
-          <button
-            type="submit"
-            className="create-employee-btn"
-            disabled={loading}
-          >
-            {loading
-              ? "Creating Employee..."
-              : "Create Employee"}
-          </button>
-
-        </form>
-      </div>
+        <div className="af-actions">
+          <button type="button" onClick={() => navigate("/admin/employers")} disabled={loading}>Cancel</button>
+          <button type="submit" className="af-main" disabled={loading}>{loading ? "Creating..." : "Create Agent"}</button>
+        </div>
+      </form>
     </div>
   );
 };
-
 export default AddEmployee;

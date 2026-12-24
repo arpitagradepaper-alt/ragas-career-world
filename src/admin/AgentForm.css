@@ -1,0 +1,14 @@
+.ax.af .af-card { margin-top: 16px; padding: 20px; border: 1px solid #cfe6da; border-radius: 16px; background: #fff; }
+.ax.af h3 { margin: 0 0 14px; font-size: 15px; color: #09452e; }
+.ax.af .af-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ax.af label span { display: block; margin-bottom: 6px; font-weight: 600; }
+.ax.af .af-field { display: flex; align-items: center; border: 1px solid #cfe6da; border-radius: 10px; background: #fff; }
+.ax.af .af-field:focus-within { border-color: #17805a; box-shadow: 0 0 0 3px #eaf5ef; }
+.ax.af .af-field input { flex: 1; min-width: 0; width: 100%; margin: 0; padding: 11px 12px; border: 0; outline: 0; box-shadow: none; background: transparent; }
+.ax.af .af-field button { display: flex; padding: 0 12px; border: 0; background: transparent; color: #09452e; }
+.ax.af .af-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.ax.af .af-actions button { padding: 11px 20px; border: 1px solid #cfe6da; border-radius: 10px; background: #fff; color: #09452e; font-weight: 600; }
+.ax.af .af-actions .af-main { border-color: #09452e; background: #09452e; color: #fff; }
+.ax.af .ax-error { margin: 14px 0 0; }
+.ax.af .af-ok { margin-top: 14px; padding: 12px; border-radius: 10px; background: #c9efd8; color: #0b6b39; }
+@media (max-width: 900px) { .ax.af .af-grid { grid-template-columns: 1fr; } }

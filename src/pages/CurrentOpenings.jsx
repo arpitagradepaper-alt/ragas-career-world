@@ -27,6 +27,9 @@ function CurrentOpenings() {
   // =====================================================
 
   const [jobs, setJobs] = useState([]);
+  const [chip, setChip] = useState("All");
+  const [showFilters, setShowFilters] = useState(false);
+  const shown = jobs.filter((job) => chip === "All" || JSON.stringify([job.jobType, job.type, job.employmentType, job.workMode, job.location, job.jobLocation]).toLowerCase().replace(/-/g, " ").includes(chip.toLowerCase()));
 
   const [loading, setLoading] = useState(true);
 
@@ -519,6 +522,14 @@ function CurrentOpenings() {
 
   return (
     <main className="openings-page">
+      <header className="co-hero">
+        <h1>Current <span>Openings</span></h1>
+        <p>{loading ? "Loading jobs..." : jobs.length + " roles available"}</p>
+        <div className="co-search">
+          <input value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleApplyFilters()} placeholder="Job title or keyword" aria-label="Job title or keyword" />
+          <button type="button" onClick={() => handleApplyFilters()}>Search</button>
+        </div>
+      </header>
 
       <section className="openings-main">
 
@@ -526,7 +537,8 @@ function CurrentOpenings() {
             FILTER SIDEBAR
         ================================================== */}
 
-        <aside className="openings-filters">
+        <button type="button" className="co-toggle" onClick={() => setShowFilters(!showFilters)}>{showFilters ? "Hide filters" : "Filters"}</button>
+        <aside className={showFilters ? "openings-filters open" : "openings-filters"}>
 
           <p className="filter-eyebrow">
             FILTER RESULTS
@@ -683,6 +695,12 @@ function CurrentOpenings() {
 
           {/* ERROR */}
 
+          <div className="co-chips">
+            {["All", "Full Time", "Part Time", "Remote"].map((name) => (
+              <button type="button" key={name} className={chip === name ? "active" : ""} onClick={() => setChip(name)}>{name}</button>
+            ))}
+          </div>
+          {!loading && jobs.length > 0 && shown.length === 0 && <div className="jobs-message">No {chip} jobs right now.</div>}
           {error && (
             <div className="jobs-message error">
               {error}
@@ -738,7 +756,7 @@ function CurrentOpenings() {
             jobs.length > 0 && (
               <div className="opening-job-list">
 
-                {jobs.map((job) => {
+                {shown.map((job) => {
 
                   // -----------------------------------------
                   // NORMALIZE JOB ID
@@ -829,13 +847,7 @@ function CurrentOpenings() {
 
                       <div className="opening-job-right">
 
-                        <strong>
-                          {
-                            getJobSalary(
-                              job
-                            )
-                          }
-                        </strong>
+                        <strong>{Number(getJobSalary(job)) ? "\u20B9" + Number(getJobSalary(job)).toLocaleString("en-IN") : getJobSalary(job)}</strong>
 
                         <span className="opening-type">
                           {

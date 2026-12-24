@@ -413,469 +413,71 @@ export function ApplicationStatus() {
      LOADING
   ===================================================== */
 
-  if (loading) {
-    return (
-      <div className="application-status-page">
-        <div className="status-container">
-
-          <div
-            className="status-loading"
-            style={{
-              textAlign: "center",
-              padding: "40px",
-            }}
-          >
-            <Loader2
-              className="spinner"
-              size={32}
-              style={{
-                animation:
-                  "spin 1s linear infinite",
-              }}
-            />
-
-            <p
-              style={{
-                marginTop: "10px",
-              }}
-            >
-              Loading your application statuses...
-            </p>
-
-          </div>
-
-        </div>
-      </div>
-    );
-  }
-
-  /* =====================================================
-     MAIN PAGE
-  ===================================================== */
+  const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
+  const steps = ["Applied", "Shortlisted", "Interview", "Selected"];
+  const stage = (app) => {
+    const s = normalizeStatus(app.status);
+    if (s.includes("reject")) return "Rejected";
+    if (s.includes("select") || s.includes("hired")) return "Selected";
+    if (s.includes("interview")) return "Interview";
+    if (s.includes("shortlist")) return "Shortlisted";
+    return "Applied";
+  };
+  const titleOf = (app) => app.jobTitle || app.job?.jobTitle || app.jobDetails?.jobTitle || "Job Application";
+  const shown = applications.filter((app) =>
+    (filter === "All" || stage(app) === filter) &&
+    (titleOf(app) + " " + getCompanyName(app)).toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <div className="application-status-page">
-
-      <div className="status-container">
-
-        {/* ===============================================
-            BACK BUTTON
-        =============================================== */}
-
-        <button
-          className="back-home-btn"
-          onClick={() => navigate("/")}
-        >
-          <ArrowLeft size={16} />
-          Back to Home
-        </button>
-
-        {/* ===============================================
-            HEADER
-        =============================================== */}
-
-        <div className="status-header">
-
-          <h1>
-            My Job Application Status
-          </h1>
-
-          <p>
-            Track the live progress of your job
-            applications submitted through RAGAS.
-          </p>
-
-        </div>
-
-        {/* ===============================================
-            ERROR
-        =============================================== */}
-
-        {error ? (
-
-          <div
-            className="status-error-box"
-            style={{
-              padding: "20px",
-              color: "red",
-              textAlign: "center",
-            }}
-          >
-            <p>{error}</p>
+    <main className="ta">
+      <header className="ta-hero">
+        <h1>Track Your <span>Applications</span></h1>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search job title or company" aria-label="Search applications" />
+      </header>
+      {loading && <p className="ta-empty">Loading your applications...</p>}
+      {!loading && error && <p className="ta-empty ta-error">{String(error)}</p>}
+      {!loading && !error && (
+        <>
+          <div className="ta-stats">
+            {["All", ...steps, "Rejected"].map((name) => (
+              <button type="button" key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>
+                <strong>{name === "All" ? applications.length : applications.filter((app) => stage(app) === name).length}</strong>
+                {name === "All" ? "Total" : name}
+              </button>
+            ))}
           </div>
-
-        ) : applications.length === 0 ? (
-
-          /* =============================================
-             NO APPLICATIONS
-          ============================================= */
-
-          <div
-            className="no-applications-box"
-            style={{
-              textAlign: "center",
-              padding: "40px",
-            }}
-          >
-
-            <Briefcase
-              size={48}
-              style={{
-                opacity: 0.5,
-                marginBottom: "15px",
-              }}
-            />
-
-            <h3>
-              No Applications Found
-            </h3>
-
-            <p>
-              You haven't applied to any jobs yet.
-              Check out current openings to apply!
-            </p>
-
-            <button
-              className="browse-jobs-btn"
-              onClick={() =>
-                navigate("/current-openings")
-              }
-              style={{
-                marginTop: "15px",
-                padding: "10px 20px",
-                cursor: "pointer",
-              }}
-            >
-              Browse Openings
-            </button>
-
-          </div>
-
-        ) : (
-
-          /* =============================================
-             APPLICATION LIST
-          ============================================= */
-
-          <div className="applications-list">
-
-            {applications.map((app) => {
-
-              /* =========================================
-                 STATUS
-              ========================================= */
-
-              const stages =
-                getStageFlags(app.status);
-
-              const rawStatus =
-                String(
-                  app.status || "Applied"
-                ).trim();
-
-              const normalizedStatus =
-                normalizeStatus(
-                  app.status
-                );
-
-              const isRejected =
-                normalizedStatus ===
-                "rejected";
-
-              /* =========================================
-                 COMPANY
-              ========================================= */
-
-              const companyName =
-                getCompanyName(app);
-
-              /* =========================================
-                 LOCATION
-              ========================================= */
-
-              const jobLocation =
-                getJobLocation(app);
-
-              /* =========================================
-                 DEBUG
-              ========================================= */
-
-              console.log(
-                "RENDERING APPLICATION:",
-                {
-                  id: app?._id,
-
-                  jobTitle:
-                    app?.jobTitle,
-
-                  status:
-                    rawStatus,
-
-                  companyName:
-                    companyName,
-
-                  jobLocation:
-                    jobLocation,
-
-                  currentCompany:
-                    app?.currentCompany,
-                }
-              );
-
-              return (
-                <div
-                  key={app._id}
-                  className="application-card"
-                >
-
-                  {/* ===================================
-                      CARD TOP
-                  =================================== */}
-
-                  <div className="app-card-top">
-
-                    <div className="job-meta">
-
-                      <span className="job-icon-box">
-                        <Briefcase size={20} />
-                      </span>
-
-                      <div>
-
-                        {/* JOB TITLE */}
-
-                        <h2>
-                          {app.jobTitle ||
-                            app.job?.jobTitle ||
-                            app.job?.title ||
-                            app.jobDetails?.jobTitle ||
-                            app.jobDetails?.title ||
-                            "Job Application"}
-                        </h2>
-
-                        {/* =================================
-                            CORRECT COMPANY
-                        ================================= */}
-
-                        <p className="app-company">
-
-                          {companyName ||
-                            "Company information unavailable"}
-
-                          {jobLocation
-                            ? ` • ${jobLocation}`
-                            : ""}
-
-                        </p>
-
-                        {/* DATE */}
-
-                        <span className="app-date">
-
-                          Applied on:{" "}
-
-                          {app.createdAt
-                            ? new Date(
-                                app.createdAt
-                              ).toLocaleDateString()
-                            : "Date unavailable"}
-
-                        </span>
-
-                      </div>
-
-                    </div>
-
-                    {/* =================================
-                        STATUS
-                    ================================= */}
-
-                    <span
-                      className={`status-pill ${normalizedStatus.replace(
-                        /\s+/g,
-                        "-"
-                      )}`}
-                    >
-                      {rawStatus}
-                    </span>
-
+          {shown.map((app, index) => {
+            const current = stage(app);
+            return (
+              <article className="ta-card" key={app._id || index}>
+                <div className="ta-top">
+                  <div>
+                    <h2>{titleOf(app)}</h2>
+                    <p>{[getCompanyName(app), getJobLocation(app)].filter(Boolean).join(" \u2022 ")}</p>
+                    {app.createdAt && <small>Applied on {new Date(app.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</small>}
                   </div>
-
-                  {/* ===================================
-                      TRACKER
-                  =================================== */}
-
-                  <div className="tracker-steps">
-
-                    {/* APPLIED */}
-
-                    <div
-                      className={`tracker-step ${
-                        stages.applied
-                          ? "completed"
-                          : ""
-                      }`}
-                    >
-                      <div className="step-circle">
-                        <CheckCircle2 size={16} />
-                      </div>
-
-                      <span>
-                        Applied
-                      </span>
-                    </div>
-
-                    {/* LINE */}
-
-                    <div
-                      className={`tracker-line ${
-                        stages.viewed
-                          ? "completed"
-                          : ""
-                      }`}
-                    />
-
-                    {/* UNDER REVIEW */}
-
-                    <div
-                      className={`tracker-step ${
-                        stages.viewed
-                          ? "completed"
-                          : "pending"
-                      }`}
-                    >
-                      <div className="step-circle">
-                        <Eye size={16} />
-                      </div>
-
-                      <span>
-                        Under Review
-                      </span>
-                    </div>
-
-                    {/* LINE */}
-
-                    <div
-                      className={`tracker-line ${
-                        stages.shortlisted
-                          ? "completed"
-                          : ""
-                      }`}
-                    />
-
-                    {/* SHORTLISTED */}
-
-                    <div
-                      className={`tracker-step ${
-                        stages.shortlisted
-                          ? "completed"
-                          : "pending"
-                      }`}
-                    >
-                      <div className="step-circle">
-                        <Award size={16} />
-                      </div>
-
-                      <span>
-                        Shortlisted
-                      </span>
-                    </div>
-
-                    {/* LINE */}
-
-                    <div
-                      className={`tracker-line ${
-                        stages.interview
-                          ? "completed"
-                          : ""
-                      }`}
-                    />
-
-                    {/* INTERVIEW */}
-
-                    <div
-                      className={`tracker-step ${
-                        stages.interview
-                          ? "completed"
-                          : "pending"
-                      }`}
-                    >
-                      <div className="step-circle">
-                        <Calendar size={16} />
-                      </div>
-
-                      <span>
-                        Interview
-                      </span>
-                    </div>
-
-                    {/* LINE */}
-
-                    <div
-                      className={`tracker-line ${
-                        stages.selected ||
-                        stages.rejected
-                          ? "completed"
-                          : ""
-                      }`}
-                    />
-
-                    {/* FINAL STATUS */}
-
-                    <div
-                      className={`tracker-step ${
-                        stages.selected
-                          ? "completed"
-                          : stages.rejected
-                          ? "rejected"
-                          : "pending"
-                      }`}
-                    >
-
-                      <div className="step-circle">
-
-                        {stages.selected ? (
-
-                          <CheckCircle
-                            size={16}
-                          />
-
-                        ) : stages.rejected ? (
-
-                          <XCircle
-                            size={16}
-                          />
-
-                        ) : (
-
-                          <Calendar
-                            size={16}
-                          />
-
-                        )}
-
-                      </div>
-
-                      <span>
-                        {isRejected
-                          ? "Rejected"
-                          : "Selected"}
-                      </span>
-
-                    </div>
-
-                  </div>
-
+                  <span className={"ta-badge " + current.toLowerCase()}>{app.status || "Applied"}</span>
                 </div>
-              );
-            })}
-
-          </div>
-        )}
-
-      </div>
-
-    </div>
+                {current === "Rejected" ? (
+                  <p className="ta-rejected">This application was not selected. Keep exploring other openings.</p>
+                ) : (
+                  <ol className="ta-steps">
+                    {steps.map((step, i) => <li key={step} className={i <= steps.indexOf(current) ? "done" : ""}>{step}</li>)}
+                  </ol>
+                )}
+              </article>
+            );
+          })}
+          {shown.length === 0 && (
+            <div className="ta-empty">
+              <p>{applications.length ? "No matching applications." : "You have no applications yet."}</p>
+              <button type="button" onClick={() => navigate("/current-openings")}>Browse Jobs</button>
+            </div>
+          )}
+        </>
+      )}
+    </main>
   );
 }
 

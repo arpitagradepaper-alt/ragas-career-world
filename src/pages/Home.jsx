@@ -158,8 +158,8 @@ export function Home() {
               </div>
 
               <h1>
-                Connecting employers with{" "}
-                <span>qualified talent, worldwide.</span>
+                Your next big move{" "}
+                <span>starts here.</span>
               </h1>
 
               <p className="hero-text">

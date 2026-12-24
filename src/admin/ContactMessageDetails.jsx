@@ -1,181 +1,77 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Mail, Phone, Building2, User, Calendar, MessageSquare } from "lucide-react";
-import "./ContactMessageDetails.css";
+import { ArrowLeft, Mail, Phone, MessageCircle, Copy } from "lucide-react";
+import "./Applications.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/contact`;
+const card = { marginTop: 16, padding: 20, border: "1px solid #cfe6da", borderRadius: 16, background: "#fff" };
+const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 };
+const box = { padding: "12px 14px", borderRadius: 12, background: "#eaf5ef", overflowWrap: "anywhere" };
 
-const API_URL = API_BASE_URL;
-
-const ContactMessageDetails = () => {
+export default function ContactMessageDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  const [message, setMessage] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const back = () => navigate("/admin/contact-messages");
 
   useEffect(() => {
-    const fetchMessage = async () => {
+    const load = async () => {
       try {
-        setLoading(true);
-
-        const response = await fetch(`${API_URL}/api/contact/${id}`, {
-          headers: {
-            Authorization: `Bearer ${
-              localStorage.getItem("ragasAdminToken") || ""
-            }`,
-          },
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message || "Unable to fetch contact details."
-          );
-        }
-
-        setMessage(data.data);
-      } catch (err) {
-        console.error("Contact details error:", err);
-        setError(err.message || "Something went wrong.");
-      } finally {
-        setLoading(false);
+        const res = await fetch(`${API}/${id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` } });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || "Unable to fetch contact details.");
+        setData(json.data);
+      } catch (e) {
+        setError(e.message);
       }
     };
-
-    fetchMessage();
+    load();
   }, [id]);
 
-  if (loading) {
-    return (
-      <div className="contact-details-page">
-        <div className="details-loading">
-          Loading contact details...
-        </div>
-      </div>
-    );
-  }
+  if (error) return <div className="ax"><div className="ax-error">{error}</div><div className="ax-pages"><button type="button" onClick={back}>Back to Messages</button></div></div>;
+  if (!data) return <div className="ax">{[1, 2, 3].map((i) => <div key={i} className="ax-skeleton" />)}</div>;
 
-  if (error) {
-    return (
-      <div className="contact-details-page">
-        <div className="details-error">
-          <h2>Unable to load contact</h2>
-          <p>{error}</p>
-
-          <button onClick={() => navigate("/admin/contact-messages")}>
-            <ArrowLeft size={18} />
-            Back to Contact Messages
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!message) return null;
+  const digits = String(data.phone || "").replace(/\D/g, "");
+  const whatsapp = digits.length === 10 ? `91${digits}` : digits;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(data.email);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="contact-details-page">
-
-      <div className="contact-details-header">
-        <button
-          className="back-button"
-          onClick={() => navigate("/admin/contact-messages")}
-        >
-          <ArrowLeft size={18} />
-          Back to Contact Messages
-        </button>
-
-        <div>
-          <h1>Contact Details</h1>
-          <p>View complete information submitted through the contact form.</p>
+    <div className="ax">
+      <header className="ax-hero">
+        <div><h2>{data.name || "Visitor"}</h2><p>Received {data.createdAt ? new Date(data.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "-"}</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={back}><ArrowLeft size={16} /> Back to Messages</button>
         </div>
+      </header>
+
+      <section style={card}>
+        <div style={grid}>
+          {[["Email", data.email], ["Phone", data.phone], ["Company", data.company]].map(([label, value]) => (
+            <div key={label} style={box}><small style={{ color: "#6b7c75" }}>{label}</small><div><b>{value || "-"}</b></div></div>
+          ))}
+        </div>
+      </section>
+
+      <section style={card}>
+        <b>Message</b>
+        <div style={{ ...box, marginTop: 10, minHeight: 120, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>{data.message || "No message provided."}</div>
+      </section>
+
+      <div className="ax-actions" style={{ justifyContent: "flex-end", marginTop: 16 }}>
+        {data.email && <button type="button" onClick={copy}><Copy size={16} /> {copied ? "Copied" : "Copy Email"}</button>}
+        {digits && <button type="button" onClick={() => { window.location.href = `tel:${data.phone}`; }}><Phone size={16} /> Call</button>}
+        {digits && <button type="button" onClick={() => window.open(`https://wa.me/${whatsapp}`, "_blank", "noopener")}><MessageCircle size={16} /> WhatsApp</button>}
+        {data.email && <button type="button" style={{ background: "#09452e", color: "#fff" }} onClick={() => { window.location.href = `mailto:${data.email}`; }}><Mail size={16} /> Reply by Email</button>}
       </div>
-
-      <div className="contact-details-card">
-
-        <div className="contact-profile">
-          <div className="contact-avatar">
-            <User size={30} />
-          </div>
-
-          <div>
-            <h2>{message.name || "N/A"}</h2>
-            <span>Contact Enquiry</span>
-          </div>
-        </div>
-
-        <div className="contact-info-grid">
-
-          <div className="contact-info-item">
-            <div className="info-icon">
-              <Mail size={20} />
-            </div>
-
-            <div>
-              <label>Email</label>
-              <p>{message.email || "N/A"}</p>
-            </div>
-          </div>
-
-          <div className="contact-info-item">
-            <div className="info-icon">
-              <Phone size={20} />
-            </div>
-
-            <div>
-              <label>Phone</label>
-              <p>{message.phone || "N/A"}</p>
-            </div>
-          </div>
-
-          <div className="contact-info-item">
-            <div className="info-icon">
-              <Building2 size={20} />
-            </div>
-
-            <div>
-              <label>Company</label>
-              <p>{message.company || "N/A"}</p>
-            </div>
-          </div>
-
-          <div className="contact-info-item">
-            <div className="info-icon">
-              <Calendar size={20} />
-            </div>
-
-            <div>
-              <label>Submitted</label>
-              <p>
-                {message.createdAt
-                  ? new Date(message.createdAt).toLocaleString()
-                  : "N/A"}
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <div className="message-section">
-
-          <div className="message-title">
-            <MessageSquare size={20} />
-            <h3>Message</h3>
-          </div>
-
-          <div className="message-box">
-            {message.message || "No message provided."}
-          </div>
-
-        </div>
-
-      </div>
-
     </div>
   );
-};
-
-export default ContactMessageDetails;
+}

@@ -1,621 +1,124 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import {
-  Search,
-  Building2,
-  RefreshCw,
-  Eye,
-  Loader2,
-} from "lucide-react";
-
+import { Search, RefreshCw, Eye, Download } from "lucide-react";
 import "./Applications.css";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/applications`;
+const STATUSES = ["Applied", "Under Review", "Shortlisted", "Interview", "Selected", "Rejected"];
+const PER_PAGE = 10;
+const company = (a) => a.companyName || a.company || a.employerName || a.jobCompanyName || a.job?.companyName || a.job?.company || a.job?.employerName || "RAGAS CAREER WORLD";
+const statusOf = (a) => a.status || "Applied";
+const date = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-";
+const monthOf = (d) => d ? new Date(d).toLocaleString("en", { month: "long", year: "numeric" }) : "";
 
-const API_URL = `${API_BASE_URL}/api/applications`;
-
-const STATUSES = [
-  "Applied",
-  "Under Review",
-  "Shortlisted",
-  "Interview",
-  "Selected",
-  "Rejected",
-];
-
-function Applications() {
-  const [applications, setApplications] = useState([]);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All Status");
+export default function Applications() {
+  const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("All");
+  const [month, setMonth] = useState("All");
+  const [sort, setSort] = useState("new");
+  const [page, setPage] = useState(1);
 
-  /* =====================================================
-     FETCH APPLICATIONS
-  ===================================================== */
-
-  const fetchApplications = async () => {
+  const load = async () => {
     try {
       setLoading(true);
       setError("");
-
-      const token =
-        localStorage.getItem("ragasAdminToken") || "";
-
-      const response = await fetch(API_URL, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const contentType =
-        response.headers.get("content-type") || "";
-
-      if (!contentType.includes("application/json")) {
-        throw new Error(
-          "Server returned an invalid response."
-        );
-      }
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data?.message ||
-            "Unable to fetch applications."
-        );
-      }
-
-      setApplications(data.data || []);
-    } catch (err) {
-      console.error(
-        "Applications fetch error:",
-        err
-      );
-
-      setError(
-        err.message ||
-          "Unable to connect to server."
-      );
+      const res = await fetch(API, { headers: { Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` } });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) throw new Error(json?.message || "Unable to fetch applications.");
+      setRows(json.data || []);
+    } catch (e) {
+      setError(e.message);
     } finally {
       setLoading(false);
     }
   };
+  useEffect(() => { load(); }, []);
 
-  useEffect(() => {
-    fetchApplications();
-  }, []);
+  const months = [...new Set([...rows].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).map((a) => monthOf(a.createdAt)).filter(Boolean))];
+  const text = q.toLowerCase().trim();
+  const base = rows.filter((a) => (month === "All" || monthOf(a.createdAt) === month) && (!text || [a.fullName, a.email, a.phone, a.jobTitle, a.jobId, company(a)].some((v) => String(v || "").toLowerCase().includes(text))));
+  const count = (s) => s === "All" ? base.length : base.filter((a) => statusOf(a) === s).length;
+  const list = base.filter((a) => status === "All" || statusOf(a) === status).sort((a, b) => (sort === "new" ? -1 : 1) * (new Date(a.createdAt || 0) - new Date(b.createdAt || 0)));
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const current = Math.min(page, pages);
+  const set = (fn) => (value) => { fn(value); setPage(1); };
 
-  /* =====================================================
-     COMPANY NAME
-  ===================================================== */
-
-  const getCompanyName = (application) => {
-    return (
-      application?.companyName ||
-      application?.company ||
-      application?.employerName ||
-      application?.jobCompanyName ||
-      application?.job?.companyName ||
-      application?.job?.company ||
-      application?.job?.employerName ||
-      "RAGAS CAREER WORLD"
-    );
+  const exportCsv = () => {
+    const cell = (v) => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const lines = [["Name", "Email", "Phone", "Job", "Job ID", "Company", "Location", "Experience", "Applied On", "Status"], ...list.map((a) => [a.fullName, a.email, a.phone, a.jobTitle, a.jobId, company(a), a.currentLocation, a.totalExperience, date(a.createdAt), statusOf(a)])];
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map((l) => l.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    link.download = "applications.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
   };
-
-  /* =====================================================
-     FILTER APPLICATIONS
-  ===================================================== */
-
-  const filteredApplications = useMemo(() => {
-    return applications.filter((application) => {
-      const searchText =
-        search.toLowerCase().trim();
-
-      const companyName =
-        getCompanyName(application);
-
-      const matchesSearch =
-        !searchText ||
-        application.fullName
-          ?.toLowerCase()
-          .includes(searchText) ||
-        application.email
-          ?.toLowerCase()
-          .includes(searchText) ||
-        application.phone
-          ?.toLowerCase()
-          .includes(searchText) ||
-        application.jobTitle
-          ?.toLowerCase()
-          .includes(searchText) ||
-        application.jobId
-          ?.toLowerCase()
-          .includes(searchText) ||
-        companyName
-          ?.toLowerCase()
-          .includes(searchText);
-
-      const matchesStatus =
-        statusFilter === "All Status" ||
-        application.status === statusFilter;
-
-      return (
-        matchesSearch &&
-        matchesStatus
-      );
-    });
-  }, [
-    applications,
-    search,
-    statusFilter,
-  ]);
-
-  /* =====================================================
-     STATISTICS
-  ===================================================== */
-
-  const totalApplications =
-    applications.length;
-
-  const newApplications =
-    applications.filter(
-      (application) =>
-        application.status === "Applied"
-    ).length;
-
-  const shortlistedApplications =
-    applications.filter(
-      (application) =>
-        application.status === "Shortlisted"
-    ).length;
-
-  const selectedApplications =
-    applications.filter(
-      (application) =>
-        application.status === "Selected"
-    ).length;
-
-  /* =====================================================
-     DATE
-  ===================================================== */
-
-  const formatDate = (date) => {
-    if (!date) return "—";
-
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) {
-      return "—";
-    }
-
-    return parsedDate.toLocaleDateString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }
-    );
-  };
-
-  /* =====================================================
-     PAGE
-  ===================================================== */
 
   return (
-    <div className="applications-page">
-
-      {/* =================================================
-          HEADER
-      ================================================= */}
-
-      <div className="applications-header">
-
-        <div>
-          <p className="applications-eyebrow">
-            CANDIDATE MANAGEMENT
-          </p>
-
-          <h1>
-            Applications
-          </h1>
-
-          <p>
-            Manage and review all job
-            applications submitted by
-            candidates.
-          </p>
+    <div className="ax">
+      <header className="ax-hero">
+        <div><h2>Applications</h2><p>Review and manage every job application.</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "ax-spin" : ""} /> Refresh</button>
+          <button type="button" onClick={exportCsv} disabled={!list.length}><Download size={16} /> Export CSV</button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          className="applications-refresh"
-          onClick={fetchApplications}
-          disabled={loading}
-        >
-          {loading ? (
-            <Loader2
-              size={15}
-              className="applications-spin"
-            />
-          ) : (
-            <RefreshCw size={15} />
-          )}
-
-          {loading
-            ? "Refreshing..."
-            : "Refresh"}
-        </button>
-
+      <div className="ax-stats">
+        {[["Total", "All"], ["New", "Applied"], ["Shortlisted", "Shortlisted"], ["Selected", "Selected"]].map(([label, s], i) => (
+          <button type="button" key={s} className="ax-stat" style={{ "--i": i }} onClick={() => set(setStatus)(s)}>
+            <strong>{count(s)}</strong><span>{label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* =================================================
-          STATS
-      ================================================= */}
-
-      <div className="applications-stats">
-
-        <div className="application-stat-card">
-          <span>
-            Total Applications
-          </span>
-
-          <strong>
-            {totalApplications}
-          </strong>
-        </div>
-
-        <div className="application-stat-card">
-          <span>
-            New / Applied
-          </span>
-
-          <strong>
-            {newApplications}
-          </strong>
-        </div>
-
-        <div className="application-stat-card">
-          <span>
-            Shortlisted
-          </span>
-
-          <strong>
-            {shortlistedApplications}
-          </strong>
-        </div>
-
-        <div className="application-stat-card">
-          <span>
-            Selected
-          </span>
-
-          <strong>
-            {selectedApplications}
-          </strong>
-        </div>
-
-      </div>
-
-      {/* =================================================
-          FILTERS
-      ================================================= */}
-
-      <div className="applications-toolbar">
-
-        <div className="application-search">
-
-          <Search size={17} />
-
-          <input
-            type="text"
-            placeholder="Search candidate, company, email or job..."
-            value={search}
-            onChange={(e) =>
-              setSearch(e.target.value)
-            }
-          />
-
-        </div>
-
-        <select
-          value={statusFilter}
-          onChange={(e) =>
-            setStatusFilter(e.target.value)
-          }
-        >
-          <option>
-            All Status
-          </option>
-
-          {STATUSES.map((status) => (
-            <option
-              key={status}
-              value={status}
-            >
-              {status}
-            </option>
-          ))}
+      <div className="ax-bar">
+        <label><Search size={17} /><input value={q} onChange={(e) => set(setQ)(e.target.value)} placeholder="Search name, email, phone, job or company" /></label>
+        <select value={month} onChange={(e) => set(setMonth)(e.target.value)} aria-label="Month">
+          <option value="All">All months</option>
+          {months.map((m) => <option key={m}>{m}</option>)}
         </select>
-
+        <select value={sort} onChange={(e) => set(setSort)(e.target.value)} aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
       </div>
 
-      {/* =================================================
-          ERROR
-      ================================================= */}
+      <div className="ax-tabs">
+        {["All", ...STATUSES].map((s) => <button type="button" key={s} className={status === s ? "on" : ""} onClick={() => set(setStatus)(s)}>{s} <b>{count(s)}</b></button>)}
+      </div>
 
-      {error && (
-        <div className="applications-error">
-          <strong>
-            Error:
-          </strong>{" "}
-          {error}
-        </div>
-      )}
+      {error && <div className="ax-error">{error}</div>}
 
-      {/* =================================================
-          LOADING
-      ================================================= */}
-
-      {loading ? (
-        <div className="applications-empty">
-
-          <Loader2
-            size={34}
-            className="applications-loader-icon"
-          />
-
-          <p>
-            Loading applications...
-          </p>
-
-        </div>
-      ) : filteredApplications.length === 0 ? (
-        <div className="applications-empty">
-
-          <div className="applications-empty-icon">
-            ◎
-          </div>
-
-          <h3>
-            No applications found
-          </h3>
-
-          <p>
-            {applications.length === 0
-              ? "No candidate applications have been submitted yet."
-              : "No applications match your search or filter."}
-          </p>
-
-        </div>
-      ) : (
-        <div className="applications-table-wrapper">
-
-          <table className="applications-table">
-
-            <thead>
-              <tr>
-                <th>
-                  Candidate
-                </th>
-
-                <th>
-                  Job Position
-                </th>
-
-                <th>
-                  Company
-                </th>
-
-                <th>
-                  Location
-                </th>
-
-                <th>
-                  Experience
-                </th>
-
-                <th>
-                  Applied On
-                </th>
-
-                <th>
-                  Status
-                </th>
-
-                <th>
-                  Action
-                </th>
+      {loading ? [1, 2, 3, 4].map((i) => <div key={i} className="ax-skeleton" />) : !list.length ? <div className="ax-empty">No applications found.</div> : (
+        <table className="ax-table">
+          <thead><tr>{["Candidate", "Job", "Company", "Location", "Experience", "Applied on", "Status", ""].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody key={`${status}${month}${sort}${current}`}>
+            {list.slice((current - 1) * PER_PAGE, current * PER_PAGE).map((a, i) => (
+              <tr key={a._id} style={{ "--i": i }}>
+                <td data-label="Candidate"><div className="ax-person"><i>{(a.fullName || "?")[0].toUpperCase()}</i><div><b>{a.fullName || "-"}</b><small>{a.email || "-"}</small></div></div></td>
+                <td data-label="Job"><div><b>{a.jobTitle || "-"}</b><small>{a.jobId || "-"}</small></div></td>
+                <td data-label="Company">{company(a)}</td>
+                <td data-label="Location">{a.currentLocation || "-"}</td>
+                <td data-label="Experience">{a.totalExperience || "-"}</td>
+                <td data-label="Applied on">{date(a.createdAt)}</td>
+                <td data-label="Status"><span className={`ax-badge ${statusOf(a).toLowerCase().replace(/\s+/g, "-")}`}>{statusOf(a)}</span></td>
+                <td><NavLink to={`/admin/applications/${a._id}`}><Eye size={15} /> View</NavLink></td>
               </tr>
-            </thead>
-
-            <tbody>
-
-              {filteredApplications.map(
-                (application) => {
-
-                  const companyName =
-                    getCompanyName(
-                      application
-                    );
-
-                  return (
-                    <tr
-                      key={
-                        application._id
-                      }
-                    >
-
-                      {/* ==========================
-                          CANDIDATE
-                      =========================== */}
-
-                      <td>
-
-                        <div className="application-candidate">
-
-                          <div className="application-avatar">
-                            {application.fullName
-                              ? application.fullName
-                                  .charAt(0)
-                                  .toUpperCase()
-                              : "C"}
-                          </div>
-
-                          <div>
-
-                            <strong>
-                              {application.fullName ||
-                                "Unknown Candidate"}
-                            </strong>
-
-                            <span>
-                              {application.email ||
-                                "No email"}
-                            </span>
-
-                          </div>
-
-                        </div>
-
-                      </td>
-
-                      {/* ==========================
-                          JOB
-                      =========================== */}
-
-                      <td>
-
-                        <div className="application-job">
-
-                          <strong>
-                            {application.jobTitle ||
-                              "Job Position"}
-                          </strong>
-
-                          <span>
-                            {application.jobId ||
-                              "—"}
-                          </span>
-
-                        </div>
-
-                      </td>
-
-                      {/* ==========================
-                          COMPANY
-                      =========================== */}
-
-                      <td>
-
-                        <div className="application-company">
-
-                          <div className="application-company-icon">
-                            <Building2
-                              size={16}
-                            />
-                          </div>
-
-                          <div className="application-company-info">
-
-                            <strong>
-                              {companyName}
-                            </strong>
-
-                            <span>
-                              Hiring Company
-                            </span>
-
-                          </div>
-
-                        </div>
-
-                      </td>
-
-                      {/* ==========================
-                          LOCATION
-                      =========================== */}
-
-                      <td>
-                        {application.currentLocation ||
-                          "—"}
-                      </td>
-
-                      {/* ==========================
-                          EXPERIENCE
-                      =========================== */}
-
-                      <td>
-                        {application.totalExperience ||
-                          "—"}
-                      </td>
-
-                      {/* ==========================
-                          DATE
-                      =========================== */}
-
-                      <td>
-                        {formatDate(
-                          application.createdAt
-                        )}
-                      </td>
-
-                      {/* ==========================
-                          STATUS
-                      =========================== */}
-
-                      <td>
-
-                        <span
-                          className={`application-status status-${(
-                            application.status ||
-                            "Applied"
-                          )
-                            .toLowerCase()
-                            .replace(
-                              /\s+/g,
-                              "-"
-                            )}`}
-                        >
-                          {application.status ||
-                            "Applied"}
-                        </span>
-
-                      </td>
-
-                      {/* ==========================
-                          ACTION
-                      =========================== */}
-
-                      <td>
-
-                        <NavLink
-                          to={`/admin/applications/${application._id}`}
-                          className="application-view-btn"
-                        >
-                          <Eye size={14} />
-                          View
-                        </NavLink>
-
-                      </td>
-
-                    </tr>
-                  );
-                }
-              )}
-
-            </tbody>
-
-          </table>
-
-        </div>
+            ))}
+          </tbody>
+        </table>
       )}
 
+      {pages > 1 && !loading && (
+        <div className="ax-pages">
+          <button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
+          <span>Page {current} of {pages}</span>
+          <button type="button" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
+        </div>
+      )}
     </div>
   );
 }
-
-export default Applications;

@@ -888,3 +888,30 @@
     width: 100%;
   }
 }
+/* new look: application details */
+.admin-layout .application-details-page { font-size: 13px; color: #10243f; background: #ffffff; }
+.admin-layout .application-back-btn { padding: 10px 14px; border: 1px solid #cfe6da; border-radius: 10px; background: #fff; color: #09452e; }
+.admin-layout .application-details-header { padding: 22px; border: 0; border-radius: 20px; background: linear-gradient(120deg, #063d32, #17805a); box-shadow: 0 16px 36px rgba(9,69,46,.22); }
+.admin-layout .candidate-header-text h1, .admin-layout .candidate-header-text h1 ~ *, .admin-layout .candidate-header-text strong, .admin-layout .candidate-header-text svg, .admin-layout .details-eyebrow, .admin-layout .application-status-control label { color: #fff; }
+.admin-layout .candidate-header-text h1 { font-size: 20px; }
+.admin-layout .candidate-large-avatar { background: #eaf5ef; color: #09452e; border-radius: 50%; }
+.admin-layout .application-status-select-wrapper select { border: 0; border-radius: 10px; background: #fff; color: #09452e; font-size: 13px; }
+.admin-layout .contact-action { border: 1px solid #cfe6da; border-radius: 14px; background: #eaf5ef; transition: transform .25s, box-shadow .25s; }
+.admin-layout .contact-action:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(9,69,46,.14); }
+.admin-layout .details-card { border: 1px solid #cfe6da; border-radius: 18px; background: linear-gradient(145deg, #f3fbf7, #e2f2ea); box-shadow: 0 8px 24px rgba(9,69,46,.07); animation: ad-rise .5s ease backwards; }
+.admin-layout .details-card:nth-child(2) { animation-delay: .08s; }
+.admin-layout .details-card:nth-child(3) { animation-delay: .16s; }
+.admin-layout .details-card:nth-child(n+4) { animation-delay: .24s; }
+.admin-layout .details-card-header h2 { font-size: 15px; color: #09452e; }
+.admin-layout .details-section-icon { border-radius: 12px; background: #09452e; color: #fff; }
+.admin-layout .details-field { padding: 10px 12px; border: 0; border-radius: 10px; background: #fff; min-width: 0; overflow-wrap: anywhere; }
+.admin-layout .details-field > strong { font-size: 13px; }
+.admin-layout .resume-details-box, .admin-layout .cover-letter-content, .admin-layout .application-details-footer { border: 1px solid #cfe6da; border-radius: 14px; background: #fff; }
+.admin-layout .resume-open-btn { border-radius: 10px; background: #09452e; color: #fff; }
+@keyframes ad-rise { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 700px) {
+  .admin-layout .application-details-header { flex-direction: column; align-items: stretch; padding: 16px; }
+  .admin-layout .candidate-contact-actions, .admin-layout .application-details-grid, .admin-layout .details-info-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-layout .footer-contact-buttons { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-layout .details-card { animation: none; } }

@@ -371,3 +371,27 @@
     text-align: center;
   }
 }
+/* new look: candidate details */
+.admin-layout .candidate-details-page { font-size: 13px; color: #10243f; background: #fff; }
+.admin-layout .candidate-details-page .candidate-back-btn { padding: 10px 14px; border: 1px solid #cfe6da; border-radius: 10px; background: #fff; color: #09452e; cursor: pointer; }
+.admin-layout .candidate-details-page .candidate-profile-header { flex-wrap: wrap; gap: 16px; padding: 22px; border: 0; border-radius: 20px; background: linear-gradient(120deg, #063d32, #17805a); box-shadow: 0 16px 36px rgba(9,69,46,.22); }
+.admin-layout .candidate-details-page .candidate-profile-main :is(h1, p) { color: #fff; overflow-wrap: anywhere; }
+.admin-layout .candidate-details-page .candidate-profile-main h1 { font-size: 20px; }
+.admin-layout .candidate-details-page .candidate-large-avatar { flex: none; border-radius: 50%; background: #eaf5ef; color: #09452e; }
+.admin-layout .candidate-details-page .candidate-active-badge { background: #c9efd8; color: #0b6b39; }
+.admin-layout .candidate-details-page .candidate-contact-actions { flex-wrap: wrap; gap: 10px; }
+.admin-layout .candidate-details-page .candidate-action-btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: #eaf5ef; color: #09452e; font-size: 13px; text-decoration: none; transition: transform .2s; }
+.admin-layout .candidate-details-page .candidate-action-btn:hover { transform: translateY(-3px); }
+.admin-layout .candidate-details-page .candidate-info-card { border: 1px solid #cfe6da; border-radius: 18px; background: linear-gradient(145deg, #f3fbf7, #e2f2ea); box-shadow: 0 8px 24px rgba(9,69,46,.07); animation: cp-rise .5s ease backwards; }
+.admin-layout .candidate-details-page .candidate-info-card:nth-child(2) { animation-delay: .1s; }
+.admin-layout .candidate-details-page .candidate-info-card:nth-child(n+3) { animation-delay: .2s; }
+.admin-layout .candidate-details-page .candidate-section-title h2 { font-size: 15px; color: #09452e; }
+.admin-layout .candidate-details-page .candidate-info-grid > div { min-width: 0; padding: 10px 12px; border: 0; border-radius: 10px; background: #fff; overflow-wrap: anywhere; }
+.admin-layout .candidate-details-page .candidate-info-grid strong { font-size: 13px; }
+@keyframes cp-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 700px) {
+  .admin-layout .candidate-details-page .candidate-profile-header { flex-direction: column; align-items: stretch; padding: 16px; }
+  .admin-layout .candidate-details-page .candidate-action-btn { flex: 1; min-height: 40px; }
+  .admin-layout .candidate-details-page :is(.candidate-details-grid, .candidate-info-grid) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .admin-layout .candidate-details-page * { animation: none !important; } }

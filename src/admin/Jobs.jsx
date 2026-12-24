@@ -500,12 +500,10 @@ function Jobs() {
         {filteredJobs.length > 0 && (
           <div className="jobs-pagination">
             <span>Showing {showingStart} to {showingEnd} of {filteredJobs.length} jobs</span>
-            <div className="pagination-buttons">
-              <button disabled={safeCurrentPage === 1} onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}>Previous</button>
-              {pageNumbers.map((p) => (
-                <button key={p} className={safeCurrentPage === p ? "active" : ""} onClick={() => setCurrentPage(p)}>{p}</button>
-              ))}
-              <button disabled={safeCurrentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}>Next</button>
+            <div className="pagination-buttons pg-simple">
+              <button type="button" disabled={safeCurrentPage === 1} onClick={() => setCurrentPage(safeCurrentPage - 1)}>Previous</button>
+              <span>Page {safeCurrentPage} of {totalPages}</span>
+              <button type="button" disabled={safeCurrentPage === totalPages} onClick={() => setCurrentPage(safeCurrentPage + 1)}>Next</button>
             </div>
           </div>
         )}

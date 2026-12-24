@@ -1,0 +1,21 @@
+/* RAGAS admin new look - sirf .admin-layout ke andar */
+.admin-layout, .admin-layout .admin-main, .admin-layout .admin-page-content, .admin-layout .dashboard-page { background: #ffffff; }
+.admin-layout .admin-sidebar { background: #09452e; }
+.admin-layout .admin-brand { background: transparent; }
+.admin-layout .admin-user strong { color: #ffffff; }
+.admin-layout .admin-user span { color: #b9d9ca; }
+.admin-layout .admin-avatar { background: #eaf5ef; color: #09452e; }
+.admin-layout .admin-nav a { color: #d7eadf; border-radius: 10px; }
+.admin-layout .admin-nav a span { display: inline-flex; align-items: center; color: inherit; }
+.admin-layout .admin-nav a:hover { background: rgba(255,255,255,.1); color: #ffffff; }
+.admin-layout .admin-nav a.active { background: #eaf5ef; color: #09452e; }
+.admin-layout .admin-nav a.active span { color: #09452e; }
+.admin-layout .admin-website-link, .admin-layout .admin-logout { color: #d7eadf; }
+.admin-layout .admin-topbar { background: #ffffff; border-bottom: 1px solid #dcece3; }
+.admin-layout .admin-topbar h1, .admin-layout .dashboard-heading h2 { color: #09452e; }
+.admin-layout .dashboard-stat, .admin-layout .dashboard-card { background: #eaf5ef; border: 1px solid #cfe6da; border-radius: 16px; box-shadow: none; }
+.admin-layout .dashboard-stat-button:hover { border-color: #09452e; box-shadow: 0 8px 20px rgba(9,69,46,.12); }
+.admin-layout .dashboard-stat > strong { color: #09452e; }
+.admin-layout .dashboard-table-wrapper { background: #ffffff; border-radius: 12px; }
+.admin-layout .summary-button:hover, .admin-layout .conversation-row:hover { background: #ffffff; }
+.admin-layout .ra-bar i { display: inline-flex; }

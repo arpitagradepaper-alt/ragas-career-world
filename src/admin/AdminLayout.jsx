@@ -2,6 +2,9 @@ import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import ragasLogo from "../assets/ragas-logo.png";
 import "./AdminLayout.css";
+import "./admin-theme.css";
+import { LayoutDashboard, MessageSquare, FileText, Users, Briefcase, Building2, Mail, Handshake } from "lucide-react";
+import AdminApp from "./AdminApp";
 
 function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -32,6 +35,7 @@ function AdminLayout() {
 
   return (
     <div className="admin-layout">
+      <AdminApp onLogout={handleLogout} />
 
       {/* =================================================
           MOBILE OVERLAY
@@ -112,7 +116,7 @@ function AdminLayout() {
             end
             onClick={closeSidebar}
           >
-            <span>▦</span>
+            <span><LayoutDashboard size={18} /></span>
             Dashboard
           </NavLink>
 
@@ -123,7 +127,7 @@ function AdminLayout() {
             to="/admin/chatbot-logs"
             onClick={closeSidebar}
           >
-            <span>◫</span>
+            <span><MessageSquare size={18} /></span>
             Chatbot Logs
           </NavLink>
 
@@ -134,7 +138,7 @@ function AdminLayout() {
             to="/admin/applications"
             onClick={closeSidebar}
           >
-            <span>▤</span>
+            <span><FileText size={18} /></span>
             Applications
           </NavLink>
 
@@ -145,7 +149,7 @@ function AdminLayout() {
             to="/admin/candidates"
             onClick={closeSidebar}
           >
-            <span>♙</span>
+            <span><Users size={18} /></span>
             Candidates
           </NavLink>
 
@@ -156,7 +160,7 @@ function AdminLayout() {
             to="/admin/jobs"
             onClick={closeSidebar}
           >
-            <span>▣</span>
+            <span><Briefcase size={18} /></span>
             Job Posts
           </NavLink>
 
@@ -169,7 +173,7 @@ function AdminLayout() {
             to="/admin/employers"
             onClick={closeSidebar}
           >
-            <span>▥</span>
+            <span><Building2 size={18} /></span>
             Agents
           </NavLink>
 
@@ -180,7 +184,7 @@ function AdminLayout() {
             to="/admin/contact-messages"
             onClick={closeSidebar}
           >
-            <span>✉</span>
+            <span><Mail size={18} /></span>
             Contact Messages
           </NavLink>
 
@@ -191,7 +195,7 @@ function AdminLayout() {
             to="/admin/partners"
             onClick={closeSidebar}
           >
-            <span>◎</span>
+            <span><Handshake size={18} /></span>
             Partners
           </NavLink>
 

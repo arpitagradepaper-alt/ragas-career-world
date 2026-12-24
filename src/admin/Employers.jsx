@@ -1,494 +1,128 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./Employers.css";
+import { useEffect, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { Search, RefreshCw, Eye, Download, Plus } from "lucide-react";
+import "./Applications.css";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/employees`;
+const PER_PAGE = 10;
+const statusOf = (a) => a.status || "Active";
+const agentId = (a) => `EMP-${String(a._id || "").slice(-4).toUpperCase()}`;
+const isNew = (a) => new Date(a.createdAt).toDateString().slice(4, 7) + new Date(a.createdAt).getFullYear() === new Date().toDateString().slice(4, 7) + new Date().getFullYear();
+const match = (a, v) => v === "All" || (v === "New" ? isNew(a) : statusOf(a) === v);
 
-const API_URL = API_BASE_URL;
-
-function Employers() {
+export default function Employers() {
   const navigate = useNavigate();
-
-  const [employees, setEmployees] = useState([]);
-
-  const [search, setSearch] = useState("");
-
+  const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [q, setQ] = useState("");
+  const [view, setView] = useState("All");
+  const [dept, setDept] = useState("All");
+  const [role, setRole] = useState("All");
+  const [sort, setSort] = useState("new");
+  const [page, setPage] = useState(1);
 
-  // =========================================
-  // FETCH EMPLOYEES
-  // =========================================
-
-  const fetchEmployees = async () => {
+  const load = async () => {
     try {
       setLoading(true);
       setError("");
-
-      const token = localStorage.getItem("ragasAdminToken");
-
-      const response = await fetch(
-        `${API_URL}/api/employees`,
-        {
-          headers: {
-            Authorization: `Bearer ${token || ""}`,
-          },
-        }
-      );
-
-      const contentType =
-        response.headers.get("content-type") || "";
-
-      const data = contentType.includes("application/json")
-        ? await response.json()
-        : null;
-
-      if (!response.ok || !data?.success) {
-        throw new Error(
-          data?.message || "Unable to load employees."
-        );
-      }
-
-      setEmployees(data.data || []);
-    } catch (err) {
-      console.error("Employees error:", err);
-
-      setError(
-        err.message || "Unable to load employees."
-      );
+      const res = await fetch(API, { headers: { Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` } });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) throw new Error(json?.message || "Unable to load agents.");
+      setRows(json.data || []);
+    } catch (e) {
+      setError(e.message);
     } finally {
       setLoading(false);
     }
   };
+  useEffect(() => { load(); }, []);
 
-  useEffect(() => {
-    fetchEmployees();
-  }, []);
+  const set = (fn) => (value) => { fn(value); setPage(1); };
+  const options = (key) => [...new Set(rows.map((a) => a[key]).filter(Boolean))].sort();
+  const text = q.toLowerCase().trim();
+  const base = rows.filter((a) => (dept === "All" || a.department === dept) && (role === "All" || a.designation === role) && (!text || [a.name, a.email, a.phone, agentId(a)].some((v) => String(v || "").toLowerCase().includes(text))));
+  const count = (v) => base.filter((a) => match(a, v)).length;
+  const list = base.filter((a) => match(a, view)).sort((a, b) => (sort === "new" ? -1 : 1) * (new Date(a.createdAt || 0) - new Date(b.createdAt || 0)));
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const current = Math.min(page, pages);
 
-  // =========================================
-  // FILTER EMPLOYEES
-  // =========================================
-
-  const filteredEmployees = useMemo(() => {
-    const searchValue = search.toLowerCase().trim();
-
-    if (!searchValue) {
-      return employees;
-    }
-
-    return employees.filter((employee) => {
-      return (
-        employee.name
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        employee.email
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        employee.phone
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        employee.department
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        employee.designation
-          ?.toLowerCase()
-          .includes(searchValue)
-      );
-    });
-  }, [employees, search]);
-
-  // =========================================
-  // EMPLOYEE ID
-  // =========================================
-
-  const getEmployeeId = (employee, index) => {
-    if (employee._id) {
-      return `EMP-${employee._id
-        .slice(-4)
-        .toUpperCase()}`;
-    }
-
-    return `EMP-${String(index + 1).padStart(4, "0")}`;
+  const exportCsv = () => {
+    const cell = (v) => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const lines = [["ID", "Name", "Email", "Phone", "Department", "Designation", "Status"], ...list.map((a) => [agentId(a), a.name, a.email, a.phone, a.department, a.designation, statusOf(a)])];
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map((l) => l.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    link.download = "agents.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
   };
-
-  // =========================================
-  // AVATAR
-  // =========================================
-
-  const getInitials = (name = "Employee") => {
-    return name
-      .trim()
-      .split(/\s+/)
-      .map((word) => word[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
-  };
-
-  // =========================================
-  // VIEW EMPLOYEE
-  // =========================================
-
-  const handleViewEmployee = (employee) => {
-    if (!employee?._id) {
-      return;
-    }
-
-    navigate(`/admin/employees/${employee._id}`);
-  };
-
-  // =========================================
-  // NEW EMPLOYEES THIS MONTH
-  // =========================================
-
-  const newEmployeesThisMonth = employees.filter(
-    (employee) => {
-      if (!employee.createdAt) {
-        return false;
-      }
-
-      const created = new Date(employee.createdAt);
-      const now = new Date();
-
-      return (
-        created.getMonth() === now.getMonth() &&
-        created.getFullYear() === now.getFullYear()
-      );
-    }
-  ).length;
-
-  // =========================================
-  // ACTIVE EMPLOYEES
-  // =========================================
-
-  const activeEmployees = employees.filter(
-    (employee) =>
-      !employee.status ||
-      employee.status === "Active"
-  ).length;
-
-  // =========================================
-  // RENDER
-  // =========================================
 
   return (
-    <div className="employers-page">
-
-      {/* HEADER */}
-
-      <div className="employers-heading">
-        <div>
-          <p>EMPLOYEE MANAGEMENT</p>
-
-          <h2>Employees</h2>
-
-          <span>
-            Create, manage and monitor employee accounts
-            and access.
-          </span>
+    <div className="ax">
+      <header className="ax-hero">
+        <div><h2>Agents</h2><p>Create, manage and monitor agent accounts.</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "ax-spin" : ""} /> Refresh</button>
+          <button type="button" onClick={exportCsv} disabled={!list.length}><Download size={16} /> Export CSV</button>
+          <button type="button" onClick={() => navigate("/admin/employers/add")}><Plus size={16} /> Add Agent</button>
         </div>
+      </header>
 
-        <button
-          className="add-employer-btn"
-          type="button"
-          onClick={() =>
-            navigate("/admin/employers/add")
-          }
-        >
-          + Add Agent
-        </button>
+      <div className="ax-stats">
+        {[["Total", "All"], ["New This Month", "New"], ["Active", "Active"], ["Inactive", "Inactive"]].map(([label, v], i) => (
+          <button type="button" key={v} className="ax-stat" style={{ "--i": i }} onClick={() => set(setView)(v)}>
+            <strong>{count(v)}</strong><span>{label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* ERROR */}
+      <div className="ax-bar">
+        <label><Search size={17} /><input value={q} onChange={(e) => set(setQ)(e.target.value)} placeholder="Search name, email, phone or ID" /></label>
+        <select value={dept} onChange={(e) => set(setDept)(e.target.value)} aria-label="Department">
+          <option value="All">All departments</option>
+          {options("department").map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <select value={role} onChange={(e) => set(setRole)(e.target.value)} aria-label="Designation">
+          <option value="All">All designations</option>
+          {options("designation").map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <select value={sort} onChange={(e) => set(setSort)(e.target.value)} aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+      </div>
 
-      {error && (
-        <div className="employers-error">
-          {error}
-        </div>
+      <div className="ax-tabs">
+        {["All", "Active", "Inactive"].map((v) => <button type="button" key={v} className={view === v ? "on" : ""} onClick={() => set(setView)(v)}>{v} <b>{count(v)}</b></button>)}
+      </div>
+
+      {error && <div className="ax-error">{error}</div>}
+
+      {loading ? [1, 2, 3, 4].map((i) => <div key={i} className="ax-skeleton" />) : !list.length ? <div className="ax-empty">No agents found.</div> : (
+        <table className="ax-table">
+          <thead><tr>{["Agent", "Contact", "Department", "Designation", "Status", ""].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody>
+            {list.slice((current - 1) * PER_PAGE, current * PER_PAGE).map((a, i) => (
+              <tr key={a._id} style={{ "--i": i }}>
+                <td data-label="Agent"><div className="ax-person"><i>{(a.name || "?")[0].toUpperCase()}</i><div><b>{a.name || "-"}</b><small>{agentId(a)}</small></div></div></td>
+                <td data-label="Contact"><div>{a.email || "-"}<small>{a.phone || "-"}</small></div></td>
+                <td data-label="Department">{a.department || "-"}</td>
+                <td data-label="Designation">{a.designation || "-"}</td>
+                <td data-label="Status"><span className={`ax-badge ${statusOf(a) === "Active" ? "selected" : "rejected"}`}>{statusOf(a)}</span></td>
+                <td><NavLink to={`/admin/employees/${a._id}`}><Eye size={15} /> View</NavLink></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
-      {/* STATS */}
-
-      <div className="employer-stats">
-
-        <div className="employer-stat">
-          <span>Total Employees</span>
-
-          <strong>
-            {loading ? "..." : employees.length}
-          </strong>
-
-          <small>
-            Registered employees
-          </small>
+      {!loading && list.length > 0 && (
+        <div className="ax-pages">
+          <button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
+          <span>Page {current} of {pages}</span>
+          <button type="button" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
         </div>
-
-        <div className="employer-stat">
-          <span>New This Month</span>
-
-          <strong>
-            {loading
-              ? "..."
-              : newEmployeesThisMonth}
-          </strong>
-
-          <small>
-            Employees added this month
-          </small>
-        </div>
-
-        <div className="employer-stat">
-          <span>Active Employees</span>
-
-          <strong>
-            {loading ? "..." : activeEmployees}
-          </strong>
-
-          <small>
-            Currently active accounts
-          </small>
-        </div>
-
-        <div className="employer-stat">
-          <span>Inactive Employees</span>
-
-          <strong>
-            {loading
-              ? "..."
-              : employees.filter(
-                  (employee) =>
-                    employee.status === "Disabled" ||
-                    employee.status === "Inactive"
-                ).length}
-          </strong>
-
-          <small>
-            Disabled accounts
-          </small>
-        </div>
-
-      </div>
-
-      {/* TABLE CARD */}
-
-      <section className="employers-card">
-
-        {/* TOOLBAR */}
-
-        <div className="employer-toolbar">
-
-          <div className="employer-search">
-            <span>⌕</span>
-
-            <input
-              type="text"
-              placeholder="Search employee, email or phone..."
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-            />
-          </div>
-
-          <button
-            className="employer-filter-btn"
-            type="button"
-            onClick={() => setSearch("")}
-          >
-            Reset
-          </button>
-
-        </div>
-
-        {/* TABLE */}
-
-        <div className="employers-table-wrapper">
-
-          <table className="employers-table">
-
-            <thead>
-              <tr>
-                <th>Employee</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Department</th>
-                <th>Designation</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              {loading ? (
-                <tr>
-                  <td
-                    colSpan="7"
-                    className="table-message"
-                  >
-                    Loading employees...
-                  </td>
-                </tr>
-              ) : filteredEmployees.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan="7"
-                    className="table-message"
-                  >
-                    {employees.length === 0
-                      ? "No employees found."
-                      : "No employees match your search."}
-                  </td>
-                </tr>
-              ) : (
-                filteredEmployees.map(
-                  (employee, index) => {
-
-                    const employeeId =
-                      getEmployeeId(
-                        employee,
-                        index
-                      );
-
-                    const employeeStatus =
-                      employee.status ||
-                      "Active";
-
-                    const isActive =
-                      employeeStatus === "Active";
-
-                    return (
-                      <tr
-                        key={
-                          employee._id ||
-                          employeeId
-                        }
-                      >
-
-                        {/* EMPLOYEE */}
-
-                        <td>
-                          <div className="employer-company">
-
-                            <div className="company-avatar">
-                              {getInitials(
-                                employee.name
-                              )}
-                            </div>
-
-                            <div>
-                              <strong>
-                                {employee.name ||
-                                  "—"}
-                              </strong>
-
-                              <small>
-                                {employeeId}
-                              </small>
-                            </div>
-
-                          </div>
-                        </td>
-
-                        {/* EMAIL */}
-
-                        <td>
-                          <span className="employer-email">
-                            {employee.email || "—"}
-                          </span>
-                        </td>
-
-                        {/* PHONE */}
-
-                        <td>
-                          {employee.phone || "—"}
-                        </td>
-
-                        {/* DEPARTMENT */}
-
-                        <td>
-                          {employee.department || "—"}
-                        </td>
-
-                        {/* DESIGNATION */}
-
-                        <td>
-                          {employee.designation || "—"}
-                        </td>
-
-                        {/* STATUS */}
-
-                        <td>
-                          <span
-                            className={`employer-status ${
-                              isActive
-                                ? "verified"
-                                : "inactive"
-                            }`}
-                          >
-                            {employeeStatus}
-                          </span>
-                        </td>
-
-                        {/* ACTION */}
-
-                        <td>
-                          <button
-                            className="employer-view-btn"
-                            type="button"
-                            onClick={() =>
-                              handleViewEmployee(
-                                employee
-                              )
-                            }
-                          >
-                            View
-                          </button>
-                        </td>
-
-                      </tr>
-                    );
-                  }
-                )
-              )}
-
-            </tbody>
-
-          </table>
-
-        </div>
-
-        {/* PAGINATION */}
-
-        <div className="employer-pagination">
-
-          <span>
-            Showing{" "}
-            {filteredEmployees.length} of{" "}
-            {employees.length} employees
-          </span>
-
-          <div>
-            <button disabled>
-              ‹
-            </button>
-
-            <button className="employer-page-active">
-              1
-            </button>
-
-            <button disabled>
-              ›
-            </button>
-          </div>
-
-        </div>
-
-      </section>
-
+      )}
     </div>
   );
 }
-
-export default Employers;

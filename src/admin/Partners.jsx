@@ -1,1422 +1,182 @@
-import { useEffect, useMemo, useState } from "react";
-import "./Partners.css";
+import { useEffect, useState } from "react";
+import { Search, RefreshCw, Eye, Download, Plus, ArrowLeft, Check, X } from "lucide-react";
 import AddPartnerModal from "./AddPartnerModal";
+import "./Partners.css";
+import "./Applications.css";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:5000";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/partners`;
+const PER_PAGE = 10;
+const statusOf = (p) => p.status || "Pending";
+const badge = (p) => ({ Verified: "selected", Rejected: "rejected" })[statusOf(p)] || "under-review";
+const date = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-";
+const auth = () => ({ Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` });
+const card = { marginTop: 16, padding: 20, border: "1px solid #cfe6da", borderRadius: 16, background: "#fff" };
+const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginTop: 10 };
+const box = { padding: "12px 14px", borderRadius: 12, background: "#eaf5ef", overflowWrap: "anywhere" };
 
-const API_URL = `${API_BASE_URL}/api/partners`;
-
-function Partners() {
-  const [partners, setPartners] = useState([]);
-  const [search, setSearch] = useState("");
-  const [typeFilter, setTypeFilter] =
-    useState("All Partner Types");
-  const [statusFilter, setStatusFilter] =
-    useState("All Status");
-
+export default function Partners() {
+  const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [q, setQ] = useState("");
+  const [type, setType] = useState("All");
+  const [status, setStatus] = useState("All");
+  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [adding, setAdding] = useState(false);
 
-  const [selectedPartner, setSelectedPartner] =
-    useState(null);
-
-  const [actionLoading, setActionLoading] =
-    useState("");
-
-  const [showAddPartner, setShowAddPartner] =
-    useState(false);
-
-  /* =========================================
-     ADMIN TOKEN
-  ========================================= */
-
-  const getAdminToken = () => {
-    return localStorage.getItem(
-      "ragasAdminToken"
-    );
-  };
-
-  /* =========================================
-     STATUS CLASS
-  ========================================= */
-
-  const getStatusClass = (status) => {
-    if (status === "Verified") {
-      return "verified";
-    }
-
-    if (status === "Pending") {
-      return "pending";
-    }
-
-    return "rejected";
-  };
-
-  /* =========================================
-     FETCH PARTNERS
-  ========================================= */
-
-  const fetchPartners = async () => {
+  const load = async () => {
     try {
       setLoading(true);
       setError("");
-
-      const token = getAdminToken();
-
-      if (!token) {
-        setError(
-          "Admin authentication required. Please login again."
-        );
-        return;
-      }
-
-      const response = await fetch(API_URL, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (
-        response.status === 401 ||
-        response.status === 403
-      ) {
-        setError(
-          data.message ||
-            "Admin authentication failed. Please login again."
-        );
-        return;
-      }
-
-      if (!response.ok) {
-        setError(
-          data.message ||
-            "Unable to fetch partners."
-        );
-        return;
-      }
-
-      if (data.success) {
-        setPartners(
-          data.partners ||
-            data.data ||
-            []
-        );
-      } else {
-        setError(
-          data.message ||
-            "Unable to fetch partners."
-        );
-      }
-    } catch (err) {
-      console.error(
-        "Partners fetch error:",
-        err
-      );
-
-      setError(
-        "Unable to connect to server."
-      );
+      const res = await fetch(API, { headers: auth() });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || "Unable to fetch partners.");
+      setRows(json.partners || json.data || []);
+    } catch (e) {
+      setError(e.message);
     } finally {
       setLoading(false);
     }
   };
+  useEffect(() => { load(); }, []);
 
-  useEffect(() => {
-    fetchPartners();
-  }, []);
-
-  /* =========================================
-     ADD PARTNER
-  ========================================= */
-
-  const handleAddPartner = () => {
-    setError("");
-    setShowAddPartner(true);
-  };
-
-  /* =========================================
-     PARTNER CREATED
-  ========================================= */
-
-  const handlePartnerCreated = (
-    newPartner
-  ) => {
-    if (newPartner) {
-      setPartners(
-        (currentPartners) => [
-          newPartner,
-          ...currentPartners,
-        ]
-      );
-    } else {
-      fetchPartners();
-    }
-
-    setShowAddPartner(false);
-  };
-
-  /* =========================================
-     APPROVE PARTNER
-  ========================================= */
-
-  const handleApprove = async (
-    partner
-  ) => {
-    const confirmed =
-      window.confirm(
-        `Are you sure you want to approve ${partner.companyName}?`
-      );
-
-    if (!confirmed) {
-      return;
-    }
-
+  const change = async (p, action, next) => {
+    if (!window.confirm(`Are you sure you want to ${action} ${p.companyName}?`)) return;
     try {
-      setActionLoading(
-        `approve-${partner._id}`
-      );
-
+      setBusy(p._id);
       setError("");
-
-      const token =
-        getAdminToken();
-
-      if (!token) {
-        setError(
-          "Admin authentication required. Please login again."
-        );
-        return;
-      }
-
-      const response =
-        await fetch(
-          `${API_URL}/${partner._id}/approve`,
-          {
-            method: "PATCH",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-      const data =
-        await response.json();
-
-      if (
-        response.status === 401 ||
-        response.status === 403
-      ) {
-        setError(
-          data.message ||
-            "Admin authentication failed. Please login again."
-        );
-        return;
-      }
-
-      if (
-        !response.ok ||
-        !data.success
-      ) {
-        setError(
-          data.message ||
-            "Unable to approve partner."
-        );
-        return;
-      }
-
-      setPartners(
-        (currentPartners) =>
-          currentPartners.map(
-            (item) =>
-              item._id ===
-              partner._id
-                ? {
-                    ...item,
-                    status:
-                      "Verified",
-                  }
-                : item
-          )
-      );
-
-      if (
-        selectedPartner &&
-        selectedPartner._id ===
-          partner._id
-      ) {
-        setSelectedPartner(
-          (current) => ({
-            ...current,
-            status:
-              "Verified",
-          })
-        );
-      }
-    } catch (err) {
-      console.error(
-        "Approve partner error:",
-        err
-      );
-
-      setError(
-        "Unable to approve partner."
-      );
+      const res = await fetch(`${API}/${p._id}/${action}`, { method: "PATCH", headers: auth() });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || `Unable to ${action} partner.`);
+      setRows((all) => all.map((x) => (x._id === p._id ? { ...x, status: next } : x)));
+      setSelected((x) => (x?._id === p._id ? { ...x, status: next } : x));
+    } catch (e) {
+      setError(e.message);
     } finally {
-      setActionLoading("");
+      setBusy("");
     }
   };
 
-  /* =========================================
-     REJECT PARTNER
-  ========================================= */
+  const actions = (p) => (
+    <>
+      {statusOf(p) !== "Verified" && <button type="button" disabled={busy === p._id} onClick={() => change(p, "approve", "Verified")}><Check size={15} /> Approve</button>}
+      {statusOf(p) !== "Rejected" && <button type="button" disabled={busy === p._id} onClick={() => change(p, "reject", "Rejected")}><X size={15} /> Reject</button>}
+    </>
+  );
 
-  const handleReject = async (
-    partner
-  ) => {
-    const confirmed =
-      window.confirm(
-        `Are you sure you want to reject ${partner.companyName}?`
-      );
+  const set = (fn) => (value) => { fn(value); setPage(1); };
+  const types = [...new Set(rows.map((p) => p.partnerType).filter(Boolean))].sort();
+  const text = q.toLowerCase().trim();
+  const base = rows.filter((p) => (type === "All" || p.partnerType === type) && (!text || [p.companyName, p.contactPerson, p.email].some((v) => String(v || "").toLowerCase().includes(text))));
+  const count = (s) => (s === "All" ? base.length : base.filter((p) => statusOf(p) === s).length);
+  const list = base.filter((p) => status === "All" || statusOf(p) === status);
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const current = Math.min(page, pages);
 
-    if (!confirmed) {
-      return;
-    }
-
-    try {
-      setActionLoading(
-        `reject-${partner._id}`
-      );
-
-      setError("");
-
-      const token =
-        getAdminToken();
-
-      if (!token) {
-        setError(
-          "Admin authentication required. Please login again."
-        );
-        return;
-      }
-
-      const response =
-        await fetch(
-          `${API_URL}/${partner._id}/reject`,
-          {
-            method: "PATCH",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-      const data =
-        await response.json();
-
-      if (
-        response.status === 401 ||
-        response.status === 403
-      ) {
-        setError(
-          data.message ||
-            "Admin authentication failed. Please login again."
-        );
-        return;
-      }
-
-      if (
-        !response.ok ||
-        !data.success
-      ) {
-        setError(
-          data.message ||
-            "Unable to reject partner."
-        );
-        return;
-      }
-
-      setPartners(
-        (currentPartners) =>
-          currentPartners.map(
-            (item) =>
-              item._id ===
-              partner._id
-                ? {
-                    ...item,
-                    status:
-                      "Rejected",
-                  }
-                : item
-          )
-      );
-
-      if (
-        selectedPartner &&
-        selectedPartner._id ===
-          partner._id
-      ) {
-        setSelectedPartner(
-          (current) => ({
-            ...current,
-            status:
-              "Rejected",
-          })
-        );
-      }
-    } catch (err) {
-      console.error(
-        "Reject partner error:",
-        err
-      );
-
-      setError(
-        "Unable to reject partner."
-      );
-    } finally {
-      setActionLoading("");
-    }
+  const exportCsv = () => {
+    const cell = (v) => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const lines = [["Company", "Type", "Contact Person", "Email", "Phone", "Status", "Registered"], ...list.map((p) => [p.companyName, p.partnerType, p.contactPerson, p.email, p.phone || p.contactNumber, statusOf(p), date(p.createdAt)])];
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map((l) => l.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    link.download = "partners.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
   };
 
-  /* =========================================
-     STATS
-  ========================================= */
-
-  const totalPartners =
-    partners.length;
-
-  const verifiedPartners =
-    partners.filter(
-      (partner) =>
-        partner.status ===
-        "Verified"
-    ).length;
-
-  const pendingPartners =
-    partners.filter(
-      (partner) =>
-        partner.status ===
-        "Pending"
-    ).length;
-
-  const activeCollaborations =
-    verifiedPartners;
-
-  const verifiedPercentage =
-    totalPartners > 0
-      ? (
-          (verifiedPartners /
-            totalPartners) *
-          100
-        ).toFixed(1)
-      : "0.0";
-
-  /* =========================================
-     FILTERED PARTNERS
-  ========================================= */
-
-  const filteredPartners =
-    useMemo(() => {
-      return partners.filter(
-        (partner) => {
-          const searchText =
-            search
-              .toLowerCase()
-              .trim();
-
-          const companyName =
-            partner.companyName
-              ?.toLowerCase() ||
-            "";
-
-          const contactPerson =
-            partner.contactPerson
-              ?.toLowerCase() ||
-            "";
-
-          const email =
-            partner.email?.toLowerCase() ||
-            "";
-
-          const matchesSearch =
-            companyName.includes(
-              searchText
-            ) ||
-            contactPerson.includes(
-              searchText
-            ) ||
-            email.includes(
-              searchText
-            );
-
-          const matchesType =
-            typeFilter ===
-              "All Partner Types" ||
-            partner.partnerType ===
-              typeFilter;
-
-          const matchesStatus =
-            statusFilter ===
-              "All Status" ||
-            partner.status ===
-              statusFilter;
-
-          return (
-            matchesSearch &&
-            matchesType &&
-            matchesStatus
-          );
-        }
-      );
-    }, [
-      partners,
-      search,
-      typeFilter,
-      statusFilter,
-    ]);
-
-  /* =========================================
-     VIEW PARTNER
-  ========================================= */
-
-  const handleView = (
-    partner
-  ) => {
-    setSelectedPartner(partner);
-  };
-
-  /* =========================================
-     BACK
-  ========================================= */
-
-  const handleBack = () => {
-    setSelectedPartner(null);
-  };
-
-  /* =========================================
-     PARTNER DETAIL PAGE
-  ========================================= */
-
-  if (selectedPartner) {
-    const company =
-      selectedPartner.companyName ||
-      "Unknown Company";
-
-    const initials =
-      company
-        .charAt(0)
-        .toUpperCase();
-
-    const approveLoading =
-      actionLoading ===
-      `approve-${selectedPartner._id}`;
-
-    const rejectLoading =
-      actionLoading ===
-      `reject-${selectedPartner._id}`;
-
+  if (selected) {
+    const p = selected;
+    const sections = [
+      ["Company", [["Partner Type", p.partnerType], ["Specialization", p.specialization], ["Geography", p.geography], ["Website", p.website], ["Registered", date(p.createdAt)]]],
+      ["Contact", [["Contact Person", p.contactPerson], ["Email", p.email], ["Phone", p.phone || p.contactNumber], ["Alternate Phone", p.alternatePhone]]],
+      ["Address", [["Address", p.address], ["City", p.city], ["State", p.state], ["Country", p.country], ["Pincode", p.pincode || p.postalCode]]],
+      ["About", [["Description", p.description || p.about || p.message]]],
+    ];
     return (
-      <div className="partners-page">
-
-        {/* BACK */}
-
-        <button
-          type="button"
-          className="partner-detail-back"
-          onClick={handleBack}
-        >
-          ← Back to Partners
-        </button>
-
-        {/* HEADER */}
-
-        <div className="partner-detail-header">
-
-          <div className="partner-detail-identity">
-
-            <div className="partner-detail-avatar">
-              {initials}
+      <div className="ax">
+        <header className="ax-hero">
+          <div><h2>{p.companyName || "Unknown Company"}</h2><p>PT-{p._id?.slice(-6).toUpperCase()} <span className={`ax-badge ${badge(p)}`}>{statusOf(p)}</span></p></div>
+          <div className="ax-actions"><button type="button" onClick={() => setSelected(null)}><ArrowLeft size={16} /> Back to Partners</button></div>
+        </header>
+        {error && <div className="ax-error" style={{ marginTop: 12 }}>{error}</div>}
+        {sections.map(([title, fields]) => (
+          <section key={title} style={card}>
+            <b>{title}</b>
+            <div style={grid}>
+              {fields.map(([label, value]) => <div key={label} style={box}><small style={{ color: "#6b7c75" }}>{label}</small><div><b>{value || "-"}</b></div></div>)}
             </div>
-
-            <div>
-
-              <p className="partners-eyebrow">
-                PARTNER DETAILS
-              </p>
-
-              <h2>
-                {company}
-              </h2>
-
-              <span>
-                Partner ID: PT-
-                {selectedPartner._id
-                  ?.slice(-6)
-                  .toUpperCase()}
-              </span>
-
-            </div>
-
-          </div>
-
-          <span
-            className={`partner-status ${getStatusClass(
-              selectedPartner.status
-            )}`}
-          >
-            {selectedPartner.status ||
-              "Pending"}
-          </span>
-
-        </div>
-
-        {/* DETAIL CARD */}
-
-        <div className="partner-detail-card">
-
-          {/* COMPANY INFORMATION */}
-
-          <section className="partner-detail-section">
-
-            <div className="partner-detail-section-title">
-
-              <span>01</span>
-
-              <div>
-                <h3>
-                  Company Information
-                </h3>
-
-                <p>
-                  Basic information
-                  about the
-                  recruitment
-                  partner.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="partner-detail-grid">
-
-              <div>
-                <span>
-                  Company Name
-                </span>
-
-                <strong>
-                  {selectedPartner.companyName ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Partner Type
-                </span>
-
-                <strong>
-                  {selectedPartner.partnerType ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Specialization
-                </span>
-
-                <strong>
-                  {selectedPartner.specialization ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Geography
-                </span>
-
-                <strong>
-                  {selectedPartner.geography ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Website
-                </span>
-
-                <strong>
-                  {selectedPartner.website ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Registration Date
-                </span>
-
-                <strong>
-                  {selectedPartner.createdAt
-                    ? new Date(
-                        selectedPartner.createdAt
-                      ).toLocaleDateString(
-                        "en-IN",
-                        {
-                          day: "2-digit",
-                          month:
-                            "short",
-                          year:
-                            "numeric",
-                        }
-                      )
-                    : "N/A"}
-                </strong>
-              </div>
-
-            </div>
-
           </section>
-
-          {/* CONTACT INFORMATION */}
-
-          <section className="partner-detail-section">
-
-            <div className="partner-detail-section-title">
-
-              <span>02</span>
-
-              <div>
-                <h3>
-                  Contact Information
-                </h3>
-
-                <p>
-                  Primary contact
-                  details for this
-                  partner.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="partner-detail-grid">
-
-              <div>
-                <span>
-                  Contact Person
-                </span>
-
-                <strong>
-                  {selectedPartner.contactPerson ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Email
-                </span>
-
-                <strong>
-                  {selectedPartner.email ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Phone
-                </span>
-
-                <strong>
-                  {selectedPartner.phone ||
-                    selectedPartner.contactNumber ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Alternate Phone
-                </span>
-
-                <strong>
-                  {selectedPartner.alternatePhone ||
-                    "N/A"}
-                </strong>
-              </div>
-
-            </div>
-
-          </section>
-
-          {/* ADDRESS */}
-
-          <section className="partner-detail-section">
-
-            <div className="partner-detail-section-title">
-
-              <span>03</span>
-
-              <div>
-                <h3>
-                  Address & Location
-                </h3>
-
-                <p>
-                  Registered office
-                  and location
-                  information.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="partner-detail-grid">
-
-              <div className="full-detail">
-
-                <span>
-                  Address
-                </span>
-
-                <strong>
-                  {selectedPartner.address ||
-                    "N/A"}
-                </strong>
-
-              </div>
-
-              <div>
-                <span>
-                  City
-                </span>
-
-                <strong>
-                  {selectedPartner.city ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  State
-                </span>
-
-                <strong>
-                  {selectedPartner.state ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Country
-                </span>
-
-                <strong>
-                  {selectedPartner.country ||
-                    "N/A"}
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Postal Code
-                </span>
-
-                <strong>
-                  {selectedPartner.postalCode ||
-                    selectedPartner.pincode ||
-                    "N/A"}
-                </strong>
-              </div>
-
-            </div>
-
-          </section>
-
-          {/* PARTNERSHIP INFORMATION */}
-
-          <section className="partner-detail-section">
-
-            <div className="partner-detail-section-title">
-
-              <span>04</span>
-
-              <div>
-                <h3>
-                  Partnership
-                  Information
-                </h3>
-
-                <p>
-                  Additional
-                  information
-                  submitted by the
-                  partner.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="partner-message-box">
-              {selectedPartner.message ||
-                selectedPartner.about ||
-                selectedPartner.description ||
-                "No additional information provided."}
-            </div>
-
-          </section>
-
-          {/* STATUS */}
-
-          <section className="partner-detail-section">
-
-            <div className="partner-detail-section-title">
-
-              <span>05</span>
-
-              <div>
-                <h3>
-                  Partnership Status
-                </h3>
-
-                <p>
-                  Current
-                  verification
-                  status.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="partner-status-detail">
-
-              <span
-                className={`partner-status ${getStatusClass(
-                  selectedPartner.status
-                )}`}
-              >
-                {selectedPartner.status ||
-                  "Pending"}
-              </span>
-
-            </div>
-
-            {/* ADMIN ACTIONS */}
-
-            {selectedPartner.status ===
-              "Pending" && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginTop:
-                    "20px",
-                  flexWrap:
-                    "wrap",
-                }}
-              >
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleApprove(
-                      selectedPartner
-                    )
-                  }
-                  disabled={
-                    approveLoading
-                  }
-                  style={{
-                    padding:
-                      "10px 18px",
-                    border: "none",
-                    borderRadius:
-                      "8px",
-                    cursor:
-                      approveLoading
-                        ? "not-allowed"
-                        : "pointer",
-                    background:
-                      "#0d3029",
-                    color:
-                      "#ffffff",
-                  }}
-                >
-                  {approveLoading
-                    ? "Approving..."
-                    : "Approve Partner"}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleReject(
-                      selectedPartner
-                    )
-                  }
-                  disabled={
-                    rejectLoading
-                  }
-                  style={{
-                    padding:
-                      "10px 18px",
-                    border: "none",
-                    borderRadius:
-                      "8px",
-                    cursor:
-                      rejectLoading
-                        ? "not-allowed"
-                        : "pointer",
-                    background:
-                      "#8f2d2d",
-                    color:
-                      "#ffffff",
-                  }}
-                >
-                  {rejectLoading
-                    ? "Rejecting..."
-                    : "Reject Partner"}
-                </button>
-
-              </div>
-            )}
-
-          </section>
-
-        </div>
-
+        ))}
+        <div className="ax-actions" style={{ justifyContent: "flex-end", marginTop: 16 }}>{actions(p)}</div>
       </div>
     );
   }
 
-  /* =========================================
-     MAIN PARTNERS PAGE
-  ========================================= */
-
   return (
-    <div className="partners-page">
-
-      {/* PAGE HEADING */}
-
-      <div className="partners-heading">
-
-        <div>
-
-          <p className="partners-eyebrow">
-            PARTNER MANAGEMENT
-          </p>
-
-          <h2>
-            Partners
-          </h2>
-
-          <span>
-            Manage recruitment
-            partners, verification
-            and collaboration
-            details.
-          </span>
-
+    <div className="ax">
+      <header className="ax-hero">
+        <div><h2>Partners</h2><p>Review and manage recruitment partners.</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "ax-spin" : ""} /> Refresh</button>
+          <button type="button" onClick={exportCsv} disabled={!list.length}><Download size={16} /> Export CSV</button>
+          <button type="button" onClick={() => setAdding(true)}><Plus size={16} /> Add Partner</button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          className="partners-add-btn"
-          onClick={
-            handleAddPartner
-          }
-        >
-          + Add Partner
-        </button>
-
+      <div className="ax-stats">
+        {[["Total", "All"], ["Verified", "Verified"], ["Pending", "Pending"], ["Rejected", "Rejected"]].map(([label, s], i) => (
+          <button type="button" key={s} className="ax-stat" style={{ "--i": i, outline: status === s ? "2px solid #17805a" : "none" }} onClick={() => set(setStatus)(s)}>
+            <strong>{count(s)}</strong><span>{label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* ERROR */}
+      <div className="ax-bar">
+        <label><Search size={17} /><input value={q} onChange={(e) => set(setQ)(e.target.value)} placeholder="Search company, contact person or email" /></label>
+        <select value={type} onChange={(e) => set(setType)(e.target.value)} aria-label="Partner type">
+          <option value="All">All partner types</option>
+          {types.map((t) => <option key={t}>{t}</option>)}
+        </select>
+      </div>
 
-      {error && (
-        <div
-          style={{
-            marginBottom:
-              "16px",
-            padding:
-              "12px 16px",
-            borderRadius:
-              "8px",
-            background:
-              "#fff1f1",
-            color:
-              "#b42318",
-            border:
-              "1px solid #f3c2c2",
-          }}
-        >
-          {error}
+      {error && <div className="ax-error" style={{ marginTop: 12 }}>{error}</div>}
+
+      {loading ? [1, 2, 3, 4].map((i) => <div key={i} className="ax-skeleton" />) : !list.length ? <div className="ax-empty">No partners found.</div> : (
+        <table className="ax-table">
+          <thead><tr>{["Company", "Contact", "Type", "Registered", "Status", ""].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody>
+            {list.slice((current - 1) * PER_PAGE, current * PER_PAGE).map((p, i) => (
+              <tr key={p._id} style={{ "--i": i }}>
+                <td data-label="Company"><div className="ax-person"><i>{(p.companyName || "?")[0].toUpperCase()}</i><div><b>{p.companyName || "-"}</b><small>{p.contactPerson || "-"}</small></div></div></td>
+                <td data-label="Contact"><div>{p.email || "-"}<small>{p.phone || p.contactNumber || "-"}</small></div></td>
+                <td data-label="Type">{p.partnerType || "-"}</td>
+                <td data-label="Registered">{date(p.createdAt)}</td>
+                <td data-label="Status"><span className={`ax-badge ${badge(p)}`}>{statusOf(p)}</span></td>
+                <td><div className="ax-actions" style={{ justifyContent: "flex-end", flexWrap: "nowrap" }}><button type="button" onClick={() => setSelected(p)}><Eye size={15} /> View</button>{actions(p)}</div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {!loading && list.length > 0 && (
+        <div className="ax-pages">
+          <button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
+          <span>Page {current} of {pages}</span>
+          <button type="button" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
         </div>
       )}
 
-      {/* STATS */}
-
-      <div className="partners-stats">
-
-        <div className="partner-stat">
-
-          <span>
-            Total Partners
-          </span>
-
-          <strong>
-            {totalPartners}
-          </strong>
-
-          <small>
-            Registered partners
-          </small>
-
-        </div>
-
-        <div className="partner-stat">
-
-          <span>
-            Verified Partners
-          </span>
-
-          <strong>
-            {verifiedPartners}
-          </strong>
-
-          <small>
-            {verifiedPercentage}%
-            verified
-          </small>
-
-        </div>
-
-        <div className="partner-stat">
-
-          <span>
-            Pending Verification
-          </span>
-
-          <strong>
-            {pendingPartners}
-          </strong>
-
-          <small>
-            Requires admin
-            review
-          </small>
-
-        </div>
-
-        <div className="partner-stat">
-
-          <span>
-            Active Collaborations
-          </span>
-
-          <strong>
-            {activeCollaborations}
-          </strong>
-
-          <small>
-            Currently active
-          </small>
-
-        </div>
-
-      </div>
-
-      {/* PARTNERS CARD */}
-
-      <section className="partners-card">
-
-        {/* TOOLBAR */}
-
-        <div className="partners-toolbar">
-
-          <div className="partners-search">
-
-            <span>
-              ⌕
-            </span>
-
-            <input
-              type="text"
-              placeholder="Search company, contact or email..."
-              value={search}
-              onChange={(e) =>
-                setSearch(
-                  e.target.value
-                )
-              }
-            />
-
-          </div>
-
-          <select
-            value={typeFilter}
-            onChange={(e) =>
-              setTypeFilter(
-                e.target.value
-              )
-            }
-          >
-            <option>
-              All Partner Types
-            </option>
-
-            <option>
-              Recruitment Consultancy
-            </option>
-
-            <option>
-              Overseas Recruitment
-            </option>
-
-            <option>
-              Staffing Partner
-            </option>
-          </select>
-
-          <select
-            value={statusFilter}
-            onChange={(e) =>
-              setStatusFilter(
-                e.target.value
-              )
-            }
-          >
-            <option>
-              All Status
-            </option>
-
-            <option>
-              Verified
-            </option>
-
-            <option>
-              Pending
-            </option>
-
-            <option>
-              Rejected
-            </option>
-          </select>
-
-        </div>
-
-        {/* LOADING */}
-
-        {loading && (
-          <div
-            style={{
-              padding:
-                "40px",
-              textAlign:
-                "center",
-              color:
-                "#64748b",
-            }}
-          >
-            Loading partners...
-          </div>
-        )}
-
-        {/* EMPTY */}
-
-        {!loading &&
-          filteredPartners.length ===
-            0 && (
-            <div
-              style={{
-                padding:
-                  "50px 20px",
-                textAlign:
-                  "center",
-                color:
-                  "#64748b",
-              }}
-            >
-              <strong
-                style={{
-                  display:
-                    "block",
-                  marginBottom:
-                    "6px",
-                  color:
-                    "#10243f",
-                }}
-              >
-                No partners found
-              </strong>
-
-              <span>
-                No partners match
-                your current
-                search or filter.
-              </span>
-            </div>
-          )}
-
-        {/* PARTNER LIST */}
-
-        {!loading &&
-          filteredPartners.length >
-            0 && (
-            <div
-              className="partners-list"
-            >
-
-              {filteredPartners.map(
-                (partner) => (
-                  <div
-                    className="partner-row"
-                    key={
-                      partner._id
-                    }
-                  >
-
-                    {/* IDENTITY */}
-
-                    <div
-                      className="partner-row-identity"
-                    >
-
-                      <div className="partner-row-avatar">
-                        {(
-                          partner.companyName ||
-                          "P"
-                        )
-                          .charAt(0)
-                          .toUpperCase()}
-                      </div>
-
-                      <div>
-
-                        <strong>
-                          {
-                            partner.companyName ||
-                            "Unknown Company"
-                          }
-                        </strong>
-
-                        <span>
-                          {
-                            partner.contactPerson ||
-                            "No contact person"
-                          }
-                        </span>
-
-                      </div>
-
-                    </div>
-
-                    {/* CONTACT */}
-
-                    <div className="partner-row-contact">
-
-                      <span>
-                        {
-                          partner.email ||
-                          "N/A"
-                        }
-                      </span>
-
-                      <span>
-                        {
-                          partner.phone ||
-                          partner.contactNumber ||
-                          "N/A"
-                        }
-                      </span>
-
-                    </div>
-
-                    {/* TYPE */}
-
-                    <div className="partner-row-type">
-
-                      <span>
-                        {
-                          partner.partnerType ||
-                          "N/A"
-                        }
-                      </span>
-
-                    </div>
-
-                    {/* STATUS */}
-
-                    <div>
-
-                      <span
-                        className={`partner-status ${getStatusClass(
-                          partner.status
-                        )}`}
-                      >
-                        {
-                          partner.status ||
-                          "Pending"
-                        }
-                      </span>
-
-                    </div>
-
-                    {/* ACTION */}
-
-                    <div className="partner-row-action">
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleView(
-                            partner
-                          )
-                        }
-                      >
-                        View
-                      </button>
-
-                    </div>
-
-                  </div>
-                )
-              )}
-
-            </div>
-          )}
-
-      </section>
-
-      {/* ADD PARTNER MODAL */}
-
       <AddPartnerModal
-        isOpen={
-          showAddPartner
-        }
-        onClose={() =>
-          setShowAddPartner(
-            false
-          )
-        }
-        onPartnerCreated={
-          handlePartnerCreated
-        }
+        isOpen={adding}
+        onClose={() => setAdding(false)}
+        onPartnerCreated={(created) => {
+          if (created) setRows((all) => [created, ...all]);
+          else load();
+          setAdding(false);
+        }}
       />
-
     </div>
   );
 }
-
-export default Partners;
