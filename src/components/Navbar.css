@@ -857,3 +857,13 @@
   margin-top: 8px;
   text-align: center;
 }
+/* Profile button: logo green background, white text */
+body .navbar button.navbar-profile,
+body .navbar button.navbar-profile:hover,
+body .navbar button.navbar-profile:focus,
+body .navbar button.navbar-profile:active,
+body .navbar button.navbar-profile[aria-expanded="true"] {
+  background: #09452E;
+  border-color: #09452E;
+  color: #ffffff;
+}
