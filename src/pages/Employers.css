@@ -1,12 +1,12 @@
 /* =========================================================
    EMPLOYERS PAGE – RAGAS CAREER WORLD
-   Palette: cream #fbfaf5 · green #174d3f / #216653 · gold #c9a254
+   Palette: cream #F5FBFB · green #112F68 / #113069 · gold #0FA1A3
 ========================================================= */
 
 .emp-page {
   width: 100%;
-  background: #fbfaf5;
-  color: #174d3f;
+  background: #F5FBFB;
+  color: #112F68;
   font-family: Arial, Helvetica, sans-serif;
   
   overflow: hidden;
@@ -36,10 +36,10 @@
   margin: 0 0 22px;
   padding: 6px 14px;
 
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 999px;
 
-  color: #8c753d;
+  color: #09767B;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -56,12 +56,12 @@
 
 .emp-title-green {
   display: block;
-  color: #174d3f;
+  color: #112F68;
 }
 
 .emp-title-gold {
   display: block;
-  color: #c9a254;
+  color: #0FA1A3;
 }
 
 .emp-rule {
@@ -69,13 +69,13 @@
   width: 72px;
   height: 4px;
   margin: 28px 0;
-  background: #c9a254;
+  background: #0FA1A3;
 }
 
 .emp-lead {
   margin: 0 0 34px;
   max-width: 420px;
-  color: #394d48;
+  color: #113069;
   font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.55;
 }
@@ -92,9 +92,9 @@
 
   padding: 17px 26px;
 
-  border: 1px solid #c9a254;
-  background: #c9a254;
-  color: #174d3f;
+  border: 1px solid #0FA1A3;
+  background: #0FA1A3;
+  color: #112F68;
 
   font: inherit;
   font-size: 15px;
@@ -109,7 +109,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #174d3f;
+  background: #112F68;
   transform: translateX(-101%);
   transition: transform 0.35s ease;
 }
@@ -122,7 +122,7 @@
 .emp-btn:hover,
 .emp-btn:focus-visible {
   color: #ffffff;
-  box-shadow: 0 12px 28px rgba(23, 77, 63, 0.18);
+  box-shadow: 0 12px 28px rgba(17, 47, 104, 0.18);
 }
 
 .emp-btn:hover::before,
@@ -131,7 +131,7 @@
 }
 
 .emp-btn:focus-visible {
-  outline: 3px solid #174d3f;
+  outline: 3px solid #112F68;
   outline-offset: 3px;
 }
 
@@ -150,10 +150,10 @@
   position: relative;
   padding: 36px 34px 28px;
 
-  background: linear-gradient(145deg, #174d3f, #216653);
+  background: linear-gradient(145deg, #112F68, #113069);
   color: #ffffff;
   border-radius: 6px;
-  box-shadow: 0 30px 60px rgba(23, 77, 63, 0.22);
+  box-shadow: 0 30px 60px rgba(17, 47, 104, 0.22);
 }
 
 /* offset gold frame behind the panel */
@@ -162,7 +162,7 @@
   position: absolute;
   inset: 0;
   transform: translate(14px, 14px);
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 6px;
   z-index: -1;
 }
@@ -174,11 +174,11 @@
   gap: 12px;
 
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(201, 162, 84, 0.45);
+  border-bottom: 1px solid rgba(15, 161, 163, 0.45);
 }
 
 .emp-panel-brand {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 3px;
@@ -214,7 +214,7 @@
   width: 10px;
   height: 10px;
   margin-top: 6px;
-  background: #c9a254;
+  background: #0FA1A3;
   transform: rotate(45deg);
 }
 
@@ -247,7 +247,7 @@
   gap: 12px;
   padding-top: 22px;
 
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -257,7 +257,7 @@
 .emp-panel-foot i {
   width: 18px;
   height: 1px;
-  background: #c9a254;
+  background: #0FA1A3;
 }
 
 /* ---------- Responsive ---------- */

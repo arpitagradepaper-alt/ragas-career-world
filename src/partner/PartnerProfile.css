@@ -57,13 +57,13 @@
 }
 
 .partner-profile-status.verified {
-  background: #e7f7ee;
-  color: #16794c;
+  background: #E7F6F7;
+  color: #113069;
 }
 
 .partner-profile-status.pending {
-  background: #fff6e0;
-  color: #9a6b00;
+  background: #E7F7F8;
+  color: #09767B;
 }
 
 .partner-profile-status.rejected {
@@ -81,15 +81,15 @@
 
 
 .partner-profile-note {
-  background: #fff6e0;
-  border: 1px solid #f2ddab;
-  color: #9a6b00;
+  background: #E7F7F8;
+  border: 1px solid #B4E7E9;
+  color: #09767B;
 }
 
 .partner-profile-success {
-  background: #e7f7ee;
-  border: 1px solid #bfe6cf;
-  color: #16794c;
+  background: #E7F6F7;
+  border: 1px solid #BFE5E6;
+  color: #113069;
 }
 
 .partner-profile-form h2 {

@@ -24,6 +24,7 @@ const initialForm = {
   jobType: "Full-time",
   workMode: "On-site",
   location: "",
+  country: "India",
   experience: "",
   salaryMin: "",
   salaryMax: "",
@@ -220,6 +221,8 @@ export default function EmployeePostJob() {
 
             workMode:
               form.workMode,
+
+            country: form.country.trim(),
 
             location:
               form.location,
@@ -618,6 +621,14 @@ export default function EmployeePostJob() {
 
                 </select>
 
+              </div>
+
+              <div className="employee-form-group">
+                <label htmlFor="country">Country <b>*</b></label>
+                <div className="employee-input-with-icon">
+                  <MapPin size={17} />
+                  <input id="country" name="country" type="text" value={form.country} onChange={handleChange} required />
+                </div>
               </div>
 
               {/* LOCATION */}

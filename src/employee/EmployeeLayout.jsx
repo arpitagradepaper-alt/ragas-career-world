@@ -6,7 +6,7 @@ import "./EmployeeLayout.css";
 const EmployeeLayout = () => {
   return (
     <div className="employee-layout">
-      <EmployeeSidebar />
+      <EmployeeSidebar /><EmployeeApp />
 
       <main className="employee-layout-content">
         <Outlet />
@@ -16,3 +16,4 @@ const EmployeeLayout = () => {
 };
 
 export default EmployeeLayout;
+import EmployeeApp from "./EmployeeApp";

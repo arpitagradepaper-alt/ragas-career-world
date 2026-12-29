@@ -45,7 +45,7 @@
 .jobs-eyebrow {
   margin: 0 0 10px;
 
-  color: #8c753d;
+  color: #09767B;
 
   font-size: 11px;
   line-height: 1;
@@ -139,7 +139,7 @@
   width: 3px;
   height: 100%;
 
-  background: #c9a95e;
+  background: #0FA1A3;
 
   transform: scaleY(0);
 
@@ -151,7 +151,7 @@
 .international-intro-card:hover {
   transform: translateY(-4px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 12px 28px rgba(16, 36, 63, 0.07);
@@ -164,7 +164,7 @@
 .intro-number {
   flex-shrink: 0;
 
-  color: #8c753d;
+  color: #09767B;
 
   font-size: 11px;
 
@@ -271,7 +271,7 @@
 .region-card:hover {
   transform: translateY(-3px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 10px 22px rgba(16, 36, 63, 0.07);
@@ -287,9 +287,9 @@
   align-items: center;
   justify-content: center;
 
-  color: #8c753d;
+  color: #09767B;
 
-  background: #f5f1e7;
+  background: #E7F5F5;
 
   border-radius: 6px;
 }
@@ -307,7 +307,7 @@
 }
 
 .region-card span {
-  color: #8c753d;
+  color: #09767B;
 
   font-size: 10px;
 
@@ -362,7 +362,7 @@
 .international-job-card:hover {
   transform: translateX(3px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 8px 22px rgba(16, 36, 63, 0.06);
@@ -596,7 +596,7 @@
 .international-industry-grid span:hover {
   transform: translateY(-2px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 }
 
 
@@ -642,7 +642,7 @@
 .process-step:hover {
   transform: translateY(-4px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 12px 26px rgba(16, 36, 63, 0.07);
@@ -653,7 +653,7 @@
 
   margin-bottom: 22px;
 
-  color: #8c753d;
+  color: #09767B;
 
   font-size: 11px;
 
@@ -708,7 +708,7 @@
 }
 
 .international-cta .jobs-eyebrow {
-  color: #d7b56d;
+  color: #0FA1A3;
 }
 
 .international-cta h2 {
@@ -750,11 +750,11 @@
 
   padding: 11px 17px;
 
-  border: 1px solid #d7b56d;
+  border: 1px solid #0FA1A3;
 
   border-radius: 5px;
 
-  background: #d7b56d;
+  background: #0FA1A3;
 
   color: #10243f;
 

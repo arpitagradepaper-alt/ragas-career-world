@@ -26,6 +26,7 @@ function PartnerPostJob() {
     description: "",
     companyName: "",
     location: "",
+    country: "India",
     jobType: "Full-time",
     industry: "",
     salary: "",
@@ -127,6 +128,7 @@ function PartnerPostJob() {
           category: formData.industry.trim(),
           industry: formData.industry.trim(),
           location,
+          country: formData.country.trim(),
           salary: formData.salary.trim(),
           experience: formData.experience.trim(),
           skills: formData.skills.trim(),
@@ -175,6 +177,7 @@ function PartnerPostJob() {
         description: "",
         companyName: "",
         location: "",
+        country: "India",
         jobType: "Full-time",
         industry: "",
         salary: "",
@@ -363,6 +366,14 @@ function PartnerPostJob() {
 
               </div>
 
+            </div>
+
+            <div className="partner-form-group">
+              <label htmlFor="country">Country *</label>
+              <div className="partner-input-icon">
+                <MapPin size={16} />
+                <input id="country" name="country" type="text" value={formData.country} onChange={handleChange} required />
+              </div>
             </div>
 
             {/* LOCATION */}

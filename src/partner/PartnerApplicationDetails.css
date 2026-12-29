@@ -7,7 +7,7 @@
   min-height: 100vh;
   padding: 30px 32px 55px;
   box-sizing: border-box;
-  background: #f5f8f7;
+  background: #F5F8F8;
   color: #18324d;
 }
 
@@ -31,7 +31,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #087d74;
+  color: #113069;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -39,12 +39,12 @@
 }
 
 .partner-application-back-btn:hover {
-  color: #055f59;
+  color: #112F68;
 }
 
 .partner-application-eyebrow {
   margin: 0 0 7px;
-  color: #aa741c;
+  color: #09767B;
   font-size: 11px;
   line-height: 1.3;
   font-weight: 500;
@@ -78,7 +78,7 @@
 }
 
 .partner-application-job svg {
-  color: #087d74;
+  color: #113069;
   flex-shrink: 0;
 }
 
@@ -105,21 +105,21 @@
 }
 
 .partner-large-status-applied {
-  color: #8a650e;
-  background: #fff9e8;
-  border-color: #ecdca9;
+  color: #09767B;
+  background: #EDF9FA;
+  border-color: #AEE5E7;
 }
 
 .partner-large-status-under-review {
-  color: #8a650e;
-  background: #fff9e8;
-  border-color: #ecdca9;
+  color: #09767B;
+  background: #EDF9FA;
+  border-color: #AEE5E7;
 }
 
 .partner-large-status-shortlisted {
-  color: #08756d;
-  background: #effaf8;
-  border-color: #c8e7e2;
+  color: #113069;
+  background: #EFFAFA;
+  border-color: #C8E6E7;
 }
 
 .partner-large-status-interview {
@@ -129,9 +129,9 @@
 }
 
 .partner-large-status-selected {
-  color: #2c754a;
-  background: #eff9f2;
-  border-color: #c7e6d0;
+  color: #113069;
+  background: #EFF9F9;
+  border-color: #C7E5E6;
 }
 
 .partner-large-status-rejected {
@@ -190,8 +190,8 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #edf7f5;
-  color: #087d74;
+  background: #EDF7F7;
+  color: #113069;
 }
 
 .partner-application-info-card > div:last-child {
@@ -275,7 +275,7 @@
 .partner-application-card-heading > svg {
   flex: 0 0 auto;
   margin-top: 2px;
-  color: #087d74;
+  color: #113069;
 }
 
 .partner-application-card-heading h3 {
@@ -369,7 +369,7 @@
   padding: 0 19px;
   box-sizing: border-box;
   border-radius: 8px;
-  background: #087d74;
+  background: #113069;
   color: #ffffff;
   text-decoration: none;
   font-size: 13px;
@@ -381,7 +381,7 @@
 }
 
 .partner-resume-btn:hover {
-  background: #06665f;
+  background: #113069;
   transform: translateY(-1px);
 }
 
@@ -445,13 +445,13 @@
 ========================================================= */
 
 .partner-status-action.hired {
-  color: #34754e;
-  background: #f3fbf5;
-  border-color: #c5e4cf;
+  color: #09767B;
+  background: #F3FBFB;
+  border-color: #C5E3E4;
 }
 
 .partner-status-action.hired:hover:not(:disabled) {
-  background: #ecf9ef;
+  background: #ECF9F9;
 }
 
 /* =========================================================
@@ -473,13 +473,13 @@
 ========================================================= */
 
 .partner-status-action.pending {
-  color: #95630d;
-  background: #fffbf2;
-  border-color: #ecd7a8;
+  color: #09767B;
+  background: #F5FCFC;
+  border-color: #ADE5E7;
 }
 
 .partner-status-action.pending:hover:not(:disabled) {
-  background: #fff7e7;
+  background: #ECF9FA;
 }
 
 /* =========================================================
@@ -520,9 +520,9 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid #cde2e0;
-  background: #f1faf8;
-  color: #087d74;
+  border: 1px solid #CDE1E2;
+  background: #F1FAFA;
+  color: #113069;
 }
 
 .partner-timeline-item > div:last-child {
@@ -560,13 +560,13 @@
   min-height: 70vh;
   padding: 40px 20px;
   box-sizing: border-box;
-  background: #f5f8f7;
+  background: #F5F8F8;
   text-align: center;
 }
 
 .partner-application-details-state > svg {
   margin-bottom: 12px;
-  color: #087d74;
+  color: #113069;
 }
 
 .partner-application-details-state h3 {
@@ -594,7 +594,7 @@
   padding: 0 16px;
   border: none;
   border-radius: 8px;
-  background: #087d74;
+  background: #113069;
   color: #ffffff;
   font-size: 13px;
   line-height: 1.3;

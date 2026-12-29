@@ -31,7 +31,7 @@
 .post-job-eyebrow {
   margin: 0 0 11px;
 
-  color: #a77a2c;
+  color: #09767B;
 
   font-size: 12px;
   font-weight: 700;
@@ -153,7 +153,7 @@
 
 .post-field input:focus,
 .post-field textarea:focus {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 /* =========================
@@ -171,10 +171,10 @@
 
   padding: 0 22px;
 
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 5px;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 
   font-size: 12px;
@@ -186,7 +186,7 @@
 }
 
 .post-job-submit:hover {
-  background: #b99143;
+  background: #0FA1A3;
   transform: translateY(-1px);
 }
 
@@ -217,7 +217,7 @@
 }
 
 .post-job-strip strong {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 11px;
 }
 

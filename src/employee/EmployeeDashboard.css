@@ -16,7 +16,7 @@
 .employee-sidebar {
   width: 250px;
   min-height: 100vh;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -39,7 +39,7 @@
   height: 40px;
   border-radius: 10px;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,7 +90,7 @@
   width: 35px;
   height: 35px;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   font-size: 14px;
 }
 
@@ -140,7 +140,7 @@
 
 .employee-nav-item.active {
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   font-weight: 700;
 }
 
@@ -192,7 +192,7 @@
 
 .employee-eyebrow {
   margin: 0 0 7px;
-  color: #063d32;
+  color: #0C224B;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -225,8 +225,8 @@
 .employee-top-avatar {
   width: 38px;
   height: 38px;
-  background: #e7f0ee;
-  color: #063d32;
+  background: #E7F0F0;
+  color: #0C224B;
   font-size: 14px;
 }
 
@@ -288,7 +288,7 @@
 .employee-post-job-banner {
   margin-bottom: 24px;
   padding: 20px 22px;
-  background: #063d32;
+  background: #0C224B;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -338,7 +338,7 @@
 .employee-post-job-banner-button {
   border: 0;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   min-height: 42px;
   padding: 0 16px;
   border-radius: 9px;
@@ -355,7 +355,7 @@
 }
 
 .employee-post-job-banner-button:hover {
-  background: #eef5f2;
+  background: #EEF5F5;
   transform: translateY(-1px);
 }
 
@@ -380,7 +380,7 @@
 }
 
 .employee-stat-card:hover {
-  border-color: #cbd9d5;
+  border-color: #CBD9D9;
   transform: translateY(-1px);
 }
 
@@ -397,8 +397,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
 }
 
 .employee-stat-value {
@@ -437,7 +437,7 @@
 
 .employee-section-heading p {
   margin: 0 0 4px;
-  color: #063d32;
+  color: #0C224B;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -452,7 +452,7 @@
 .employee-view-all {
   border: none;
   background: transparent;
-  color: #063d32;
+  color: #0C224B;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -462,7 +462,7 @@
 }
 
 .employee-view-all:hover {
-  color: #0b5b4b;
+  color: #113069;
 }
 
 /* =====================================================
@@ -493,16 +493,16 @@
 
 .employee-action-card:hover {
   transform: translateY(-2px);
-  border-color: #b9cbc6;
-  box-shadow: 0 8px 24px rgba(6, 61, 50, 0.07);
+  border-color: #B9CACB;
+  box-shadow: 0 8px 24px rgba(12, 34, 75, 0.07);
 }
 
 .employee-action-icon {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -562,8 +562,8 @@
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -623,7 +623,7 @@
 .employee-recent-company svg,
 .employee-recent-date svg {
   flex-shrink: 0;
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-recent-company span,
@@ -652,14 +652,14 @@
 
 .employee-status-badge.approved,
 .employee-status-badge.selected {
-  background: #e7f6ed;
-  color: #217444;
+  background: #E7F6F6;
+  color: #113069;
 }
 
 .employee-status-badge.pending,
 .employee-status-badge.review {
-  background: #fff5df;
-  color: #9a6a18;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .employee-status-badge.draft {
@@ -684,8 +684,8 @@
 }
 
 .employee-status-badge.interview {
-  background: #e7f7f5;
-  color: #147066;
+  background: #E7F6F7;
+  color: #113069;
 }
 
 /* =====================================================
@@ -693,9 +693,9 @@
 ===================================================== */
 
 .employee-recent-view {
-  border: 1px solid #d9e2df;
+  border: 1px solid #D9E2E2;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   min-height: 32px;
   padding: 0 10px;
   border-radius: 8px;
@@ -712,8 +712,8 @@
 }
 
 .employee-recent-view:hover {
-  background: #f0f6f4;
-  border-color: #b9cbc6;
+  background: #F0F6F6;
+  border-color: #B9CACB;
 }
 
 /* =====================================================
@@ -738,8 +738,8 @@
   width: 54px;
   height: 54px;
   border-radius: 14px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -767,7 +767,7 @@
 .employee-dashboard-create-button {
   margin-top: 16px;
   border: none;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   padding: 10px 15px;
   border-radius: 8px;
@@ -783,7 +783,7 @@
 }
 
 .employee-dashboard-create-button:hover {
-  background: #0a5143;
+  background: #102C60;
   transform: translateY(-1px);
 }
 

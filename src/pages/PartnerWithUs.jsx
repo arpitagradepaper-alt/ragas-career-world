@@ -521,8 +521,8 @@ function PartnerWithUs() {
                   marginTop: "10px",
                   padding: "12px 14px",
                   borderRadius: "8px",
-                  background: "#ecfdf3",
-                  color: "#027a48",
+                  background: "#EFFAFA",
+                  color: "#113069",
                   fontSize: "14px",
                 }}
               >

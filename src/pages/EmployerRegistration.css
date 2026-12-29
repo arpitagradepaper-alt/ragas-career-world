@@ -22,7 +22,7 @@
 
 .registration-eyebrow {
   margin: 0 0 10px;
-  color: #927943;
+  color: #09767B;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -73,7 +73,7 @@
 .form-section-title svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #927943;
+  color: #09767B;
 }
 
 .form-section-title h2 {
@@ -137,12 +137,12 @@
 
 .input-wrapper svg {
   flex-shrink: 0;
-  color: #9a7d42;
+  color: #0FA1A3;
 }
 
 .input-wrapper:focus-within {
-  border-color: #c9a24d;
-  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.1);
+  border-color: #0FA1A3;
+  box-shadow: 0 0 0 3px rgba(15, 161, 163, 0.1);
 }
 
 .input-wrapper input,
@@ -198,8 +198,8 @@
 }
 
 .form-group textarea:focus {
-  border-color: #c9a24d;
-  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.1);
+  border-color: #0FA1A3;
+  box-shadow: 0 0 0 3px rgba(15, 161, 163, 0.1);
 }
 
 .form-group textarea::placeholder {
@@ -215,9 +215,9 @@
 
   padding: 15px 17px;
 
-  background: #fbf8f0;
+  background: #F0FAFB;
 
-  border: 1px solid #eee4cb;
+  border: 1px solid #CBEDEE;
   border-radius: 7px;
 
   margin-bottom: 25px;
@@ -226,7 +226,7 @@
 .verification-note svg {
   flex-shrink: 0;
   margin-top: 1px;
-  color: #927943;
+  color: #09767B;
 }
 
 .verification-note strong {
@@ -260,7 +260,7 @@
   border: none;
   border-radius: 6px;
 
-  background: #c9a24d;
+  background: #0FA1A3;
   color: #10243f;
 
   font-family: inherit;
@@ -276,7 +276,7 @@
 }
 
 .registration-submit button:hover {
-  background: #b88f3d;
+  background: #0FA1A3;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(16, 36, 63, 0.12);
 }
@@ -321,8 +321,8 @@
 
   border-radius: 50%;
 
-  background: #f5f0e4;
-  color: #927943;
+  background: #E4F4F5;
+  color: #09767B;
 }
 
 .registration-success h1 {
@@ -356,7 +356,7 @@
   border: none;
   border-radius: 6px;
 
-  background: #c9a24d;
+  background: #0FA1A3;
   color: #10243f;
 
   font-family: inherit;

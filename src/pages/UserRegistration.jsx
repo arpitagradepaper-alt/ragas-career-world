@@ -258,7 +258,7 @@ function UserRegistration() {
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
-                  placeholder="Create a password"
+                  placeholder="Password"
                   value={formData.password}
                   onChange={handleChange}
                 />
@@ -292,7 +292,7 @@ function UserRegistration() {
                       : "password"
                   }
                   name="confirmPassword"
-                  placeholder="Confirm your password"
+                  placeholder="Re-enter"
                   value={formData.confirmPassword}
                   onChange={handleChange}
                 />

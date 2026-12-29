@@ -1,3 +1,4 @@
+import useAppCounts from "./useAppCounts";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -22,6 +23,7 @@ const API_URL = `${API_BASE_URL}/api/partners/jobs`;
 function PartnerJobDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
+  const appCount = useAppCounts();
 
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -529,9 +531,7 @@ function PartnerJobDetails() {
               <span>Applications</span>
 
               <strong>
-                {job.applicationCount ??
-                  job.applicationsCount ??
-                  0}
+                {appCount(id)}
               </strong>
             </div>
 

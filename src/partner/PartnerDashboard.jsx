@@ -8,7 +8,7 @@ const DASHBOARD_API = `${API_BASE_URL}/api/partners/dashboard`;
 
 function PartnerDashboard() {
   const navigate = useNavigate();
-  const [dashboard, setDashboard] = useState({
+  const [data, setDashboard] = useState({
     stats: {
       totalJobs: 0,
       activeJobs: 0,
@@ -30,6 +30,30 @@ function PartnerDashboard() {
   const [error, setError] = useState("");
 
   const token = localStorage.getItem("ragasPartnerToken");
+
+  const [month, setMonth] = useState("all");
+  const monthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
+  const now = new Date();
+  const months = Array.from({ length: 12 }, (_, i) => new Date(now.getFullYear(), now.getMonth() - i, 1));
+  const inMonth = (x) => month === "all" || (x.createdAt && monthKey(new Date(x.createdAt)) === month);
+  const jobs = data.jobs.filter(inMonth);
+  const applications = data.applications.filter(inMonth);
+  const count = (list, status) => list.filter((x) => x.status === status).length;
+  const dashboard = month === "all" ? data : {
+    ...data,
+    jobs,
+    applications,
+    stats: {
+      totalJobs: jobs.length,
+      activeJobs: count(jobs, "Approved"),
+      closedJobs: count(jobs, "Closed"),
+      pendingReview: count(jobs, "Pending"),
+      totalApplications: applications.length,
+      shortlisted: count(applications, "Shortlisted"),
+      interviews: count(applications, "Interview"),
+      selectedCandidates: count(applications, "Selected"),
+    },
+  };
 
   useEffect(() => {
     const loadPartnerDashboard = async () => {
@@ -86,7 +110,7 @@ function PartnerDashboard() {
         </div>
 
         <div className="partner-dashboard-top-right">
-          <span className="partner-dashboard-date">September 2026</span>
+          <select className="partner-dashboard-date" aria-label="Select month" value={month} onChange={(e) => setMonth(e.target.value)}><option value="all">All time</option>{months.map((m) => <option key={monthKey(m)} value={monthKey(m)}>{m.toLocaleString("en", { month: "long", year: "numeric" })}</option>)}</select>
         </div>
       </section>
 
@@ -299,10 +323,7 @@ function PartnerDashboard() {
                     <div className="partner-dashboard-list-date">
                       <span>{new Date(job.createdAt).toLocaleDateString()}</span>
                     </div>
-                    <div className="partner-dashboard-list-actions">
-                      <button className="small-view-btn">View</button>
-                      <button className="small-edit-btn">Edit</button>
-                    </div>
+{/* row actions removed */}
                   </div>
                 ))}
               </div>
@@ -340,9 +361,7 @@ function PartnerDashboard() {
                     <div className="partner-dashboard-list-status">
                       <span className={`partner-dashboard-status ${app.status?.toLowerCase().replace(/\s/g, "-")}`}>{app.status}</span>
                     </div>
-                    <div className="partner-dashboard-list-actions">
-                      <button className="small-view-btn">View Candidate</button>
-                    </div>
+{/* row actions removed */}
                   </div>
                 ))}
               </div>

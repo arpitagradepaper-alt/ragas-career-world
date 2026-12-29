@@ -1,3 +1,4 @@
+import useAppCounts from "./useAppCounts";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -27,6 +28,7 @@ function PartnerJobs() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const appCount = useAppCounts();
 
   useEffect(() => {
     fetchJobs();
@@ -455,16 +457,7 @@ function PartnerJobs() {
             const company =
               getCompanyName(job);
 
-            const applications =
-              job.applicationCount ??
-              job.applicationsCount ??
-              (
-                Array.isArray(
-                  job.applications
-                )
-                  ? job.applications.length
-                  : 0
-              );
+            const applications = appCount(job._id || job.id);
 
             const status =
               getJobStatus(job);

@@ -481,7 +481,7 @@ function AdminPostJobModal({
               disabled={loading}
               style={{
                 padding: "8px 22px",
-                background: "#08332d",
+                background: "#0B1F44",
                 color: "#fff",
                 borderRadius: "6px",
                 border: "none",

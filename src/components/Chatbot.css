@@ -18,7 +18,7 @@
   align-items: center;
   gap: 8px;
 
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 23px;
 
   background: #0b2340;
@@ -55,7 +55,7 @@
 
   border-radius: 50%;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #0b2340;
 
   font-size: 13px;
@@ -152,7 +152,7 @@
 
   border-radius: 50%;
 
-  background: #72b58a;
+  background: #09767B;
 }
 
 .chatbot-close {
@@ -290,7 +290,7 @@
 }
 
 .chatbot-input-area input:focus {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 .chatbot-input-area button {
@@ -302,7 +302,7 @@
   border: none;
   border-radius: 50%;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 
   font-size: 15px;
@@ -349,10 +349,10 @@
 .chatbot-quick-action {
   width: 100%;
   padding: 11px 13px;
-  border: 1px solid #d8e1dd;
+  border: 1px solid #D8E1E1;
   border-radius: 8px;
   background: #ffffff;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 13px;
   font-weight: 600;
   text-align: left;
@@ -361,9 +361,9 @@
 }
 
 .chatbot-quick-action:hover {
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
-  border-color: #0d3029;
+  border-color: #0B2046;
 }
 
 
@@ -374,13 +374,13 @@
 .chatbot-candidate-form {
   margin-top: 12px;
   padding: 14px;
-  border: 1px solid #e0e7e3;
+  border: 1px solid #E0E7E7;
   border-radius: 10px;
   background: #ffffff;
 }
 
 .chatbot-form-title {
-  color: #0d3029;
+  color: #0B2046;
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 4px;
@@ -403,18 +403,18 @@
 .chatbot-candidate-form textarea {
   width: 100%;
   padding: 9px 10px;
-  border: 1px solid #dce4e0;
+  border: 1px solid #DCE4E4;
   border-radius: 7px;
   outline: none;
-  background: #fafcfb;
-  color: #17201d;
+  background: #FAFCFC;
+  color: #0B1E41;
   font-family: inherit;
   font-size: 12px;
 }
 
 .chatbot-candidate-form input:focus,
 .chatbot-candidate-form textarea:focus {
-  border-color: #0d3029;
+  border-color: #0B2046;
   background: #ffffff;
 }
 
@@ -428,7 +428,7 @@
   border: none;
   border-radius: 7px;
   padding: 10px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -437,7 +437,7 @@
 }
 
 .chatbot-form-submit:hover {
-  background: #17483d;
+  background: #102D63;
 }
 
 .chatbot-form-submit:disabled {
@@ -463,9 +463,9 @@
 .chatbot-form-success {
   padding: 8px 10px;
   border-radius: 6px;
-  background: #edf8f1;
-  border: 1px solid #cde8d5;
-  color: #187044;
+  background: #EDF8F8;
+  border: 1px solid #CDE7E8;
+  color: #113069;
   font-size: 11px;
   line-height: 1.4;
 }

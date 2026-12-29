@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
 
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
 
   padding: 24px 16px;
@@ -45,7 +45,7 @@
   justify-content: center;
 
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 
   border-radius: 10px;
 
@@ -185,13 +185,13 @@
 
 .employee-sidebar-link.active {
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   font-weight: 700;
 }
 
 .employee-sidebar-link.active:hover {
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 }
 
 /* =========================================

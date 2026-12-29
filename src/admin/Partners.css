@@ -63,7 +63,7 @@
   padding: 0 20px;
   border: none;
   border-radius: 9px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -73,7 +73,7 @@
 }
 
 .partners-add-btn:hover {
-  background: #12483d;
+  background: #0F2B5F;
   transform: translateY(-1px);
 }
 
@@ -212,7 +212,7 @@
 }
 
 .partners-toolbar select:focus {
-  border-color: #0d3029;
+  border-color: #0B2046;
 }
 
 /* =========================================================
@@ -267,8 +267,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: #edf5f2;
-  color: #0d3029;
+  background: #EDF5F5;
+  color: #0B2046;
   font-size: 15px;
   font-weight: 700;
 }
@@ -361,13 +361,13 @@
 }
 
 .partner-status.verified {
-  background: #e8f6ef;
-  color: #147a4a;
+  background: #E8F6F6;
+  color: #113069;
 }
 
 .partner-status.pending {
-  background: #fff5df;
-  color: #9a6500;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .partner-status.rejected {
@@ -399,8 +399,8 @@
 }
 
 .partner-row-action button:hover {
-  background: #0d3029;
-  border-color: #0d3029;
+  background: #0B2046;
+  border-color: #0B2046;
   color: #ffffff;
 }
 
@@ -423,7 +423,7 @@
 }
 
 .partner-detail-back:hover {
-  color: #0d3029;
+  color: #0B2046;
 }
 
 /* =========================================================
@@ -459,8 +459,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #edf5f2;
-  color: #0d3029;
+  background: #EDF5F5;
+  color: #0B2046;
   font-size: 19px;
   font-weight: 700;
 }
@@ -522,8 +522,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #edf5f2;
-  color: #0d3029;
+  background: #EDF5F5;
+  color: #0B2046;
   font-size: 11px;
   font-weight: 700;
 }

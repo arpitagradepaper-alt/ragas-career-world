@@ -1,0 +1,122 @@
+/* Partner panel - admin jaisa look */
+body .partner-layout, body .partner-layout .partner-content { background:#fff; }
+body .partner-layout .partner-sidebar, body .partner-layout .partner-mobile-header { background:#0E2755; color:#fff; }
+body .partner-layout .partner-nav-link, body .partner-layout .partner-logout-btn { color:#D7E9EA; border-radius:10px; }
+body .partner-layout .partner-nav-link:hover { background:rgba(255,255,255,.1); color:#fff; }
+body .partner-layout .partner-nav-link.partner-nav-active { background:#EAF5F5; color:#0E2755; }
+body .partner-layout .partner-avatar { background:#EAF5F5; color:#0E2755; }
+body .partner-layout .partner-profile-text strong { color:#fff; }
+body .partner-layout .partner-profile-text span { color:#B9D8D9; }
+body .partner-layout .partner-top-header { background:#fff; border-bottom:1px solid #DCEBEC; }
+body .partner-layout .partner-top-header h1 { color:#0E2755; }
+body .partner-layout .partner-top-eyebrow { color:#113069; }
+
+/* Dashboard banner */
+body .partner-layout .partner-dashboard-head-row { position:relative; overflow:hidden; border:0; border-radius:22px; color:#fff;
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg,#0C224B,#0E2755,#113069);
+  box-shadow:0 20px 45px rgba(14,39,85,.25); }
+body .partner-layout .partner-dashboard-head-row :is(h1,p,.partner-dashboard-eyebrow,.partner-dashboard-live) { color:#fff; }
+body .partner-layout .partner-dashboard-date { background:#EAF5F5; color:#0E2755; }
+
+/* Cards */
+body .partner-layout :is(.partner-dashboard-stat-card,.partner-dashboard-panel,.partner-job-card,.partner-application-card,.partner-application-summary-card,.partner-job-form,.partner-profile-form,.partner-job-detail-card,.partner-job-overview-card,.partner-application-info-card) {
+  background:linear-gradient(145deg,#F3FBFB,#E2F1F2); border:1px solid #CFE5E6; border-radius:18px; box-shadow:0 8px 24px rgba(14,39,85,.07); }
+body .partner-layout .partner-dashboard-stat-card { transition:transform .25s, box-shadow .25s; }
+body .partner-layout .partner-dashboard-stat-card:hover { transform:translateY(-6px); box-shadow:0 16px 32px rgba(14,39,85,.16); }
+body .partner-layout .partner-dashboard-stat-card strong { color:#0E2755; }
+body .partner-layout .partner-dashboard-stat-icon { border-radius:14px; background:linear-gradient(135deg,#113069,#0C224B); color:#fff; }
+body .partner-layout .partner-dashboard-list-row { background:#fff; border-color:#DCEBEC; border-radius:12px; }
+body .partner-layout .partner-dashboard-chart-bg { background:#fff; border-color:#CFE5E6; border-radius:8px; }
+body .partner-layout .partner-dashboard-chart-bar { background:linear-gradient(#09767B,#0E2755); }
+body .partner-layout :is(.partner-dashboard-panel-kicker,.partner-jobs-eyebrow,.partner-applications-eyebrow,.partner-post-job-eyebrow,.partner-profile-eyebrow,.partner-job-details-eyebrow,.partner-application-eyebrow) { color:#113069; }
+body .partner-layout .partner-page-content h1:not(.partner-dashboard-head-row h1), body .partner-layout .partner-page-content :is(h2,h3) { color:#0E2755; }
+
+/* Buttons */
+body .partner-layout :is(.partner-dashboard-action-button,.partner-post-job-button,.partner-submit-job-btn,.partner-profile-save,.partner-view-application-btn,.partner-save-job-btn,.partner-view-applications-btn):not(.secondary) {
+  background:#0E2755; border-color:#0E2755; color:#fff; border-radius:10px; }
+body .partner-layout .partner-dashboard-action-button.secondary { background:#EAF5F5; border:1px solid #CFE5E6; color:#0E2755; border-radius:10px; }
+
+@media (prefers-reduced-motion:reduce) { body .partner-layout * { transition:none; } }
+
+/* Post New Job page */
+body .partner-layout .partner-job-form { background:none; border:0; box-shadow:none; }
+body .partner-layout .partner-post-job-heading { padding:22px; border-radius:22px;
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg,#0C224B,#0E2755,#113069);
+  box-shadow:0 20px 45px rgba(14,39,85,.25); }
+body .partner-layout .partner-post-job-heading :is(h2,p,.partner-back-btn) { color:#fff; }
+body .partner-layout .partner-form-section { background:linear-gradient(145deg,#F3FBFB,#E2F1F2); border:1px solid #CFE5E6; border-radius:18px; box-shadow:0 8px 24px rgba(14,39,85,.07); }
+body .partner-layout .partner-form-section-title { color:#113069; border-bottom-color:#CFE5E6; }
+body .partner-layout .partner-form-group label { color:#0E2755; font-size:12px; }
+body .partner-layout .partner-form-group :is(input,select,textarea) { background:#fff; border-color:#CFE5E6; border-radius:10px; font-size:13px; }
+body .partner-layout .partner-form-group :is(input,select,textarea):focus { border-color:#0E2755; box-shadow:0 0 0 3px rgba(14,39,85,.15); }
+body .partner-layout .partner-input-icon svg { color:#113069; }
+body .partner-layout :is(.partner-submit-job-btn,.partner-cancel-btn) { border-radius:10px; font-size:13px; }
+body .partner-layout .partner-submit-job-btn:hover { background:#0C224B; border-color:#0C224B; color:#fff; }
+body .partner-layout .partner-cancel-btn { background:#EAF5F5; border-color:#CFE5E6; color:#0E2755; }
+
+/* Mobile - admin jaisa */
+@media (max-width:900px) {
+  body .partner-layout :is(.partner-sidebar,.partner-mobile-header,.partner-sidebar-overlay) { display:none; }
+  body .partner-layout .partner-content { margin-left:0; width:100%; min-width:0; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  body .partner-layout .partner-page-content { padding:14px; }
+  body .partner-layout .partner-stat-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  body .partner-layout .partner-dashboard-head-row { flex-wrap:wrap; padding:20px; }
+}
+
+/* My Jobs, Applications, Profile */
+body .partner-layout :is(.partner-jobs-heading,.partner-applications-header,.partner-profile-header) { padding:22px; border-radius:22px; color:#fff;
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg,#0C224B,#0E2755,#113069);
+  box-shadow:0 20px 45px rgba(14,39,85,.25); }
+body .partner-layout :is(.partner-jobs-heading,.partner-applications-header,.partner-profile-header) :is(h1,h2,p,.partner-jobs-eyebrow,.partner-applications-eyebrow,.partner-profile-eyebrow) { color:#fff; }
+body .partner-layout .partner-jobs-heading .partner-post-job-button { background:#EAF5F5; border-color:#EAF5F5; color:#0E2755; }
+
+body .partner-layout :is(.partner-jobs-toolbar,.partner-applications-filters) { background:#EAF5F5; border:1px solid #CFE5E6; border-radius:16px; padding:12px; }
+body .partner-layout :is(.partner-job-search,.partner-job-filter,.partner-application-search,.partner-application-filter) { background:#fff; border-color:#CFE5E6; border-radius:10px; }
+body .partner-layout :is(.partner-job-icon,.partner-application-avatar,.partner-empty-icon) { background:linear-gradient(135deg,#113069,#0C224B); color:#fff; border-radius:14px; }
+body .partner-layout :is(.partner-job-card,.partner-application-card,.partner-application-summary-card) { transition:transform .25s, box-shadow .25s; }
+body .partner-layout :is(.partner-job-card,.partner-application-card,.partner-application-summary-card):hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(14,39,85,.16); }
+body .partner-layout :is(.partner-jobs-empty,.partner-applications-empty,.partner-applications-state) { background:#F3FBFB; border:1px solid #CFE5E6; border-radius:18px; }
+
+body .partner-layout .partner-profile-item { background:#fff; border:1px solid #CFE5E6; border-radius:12px; padding:14px; }
+body .partner-layout .partner-profile-field :is(input,select,textarea) { background:#fff; border:1px solid #CFE5E6; border-radius:10px; }
+body .partner-layout .partner-profile-save { background:#0E2755; border-color:#0E2755; color:#fff; border-radius:10px; }
+
+@media (max-width:700px) {
+  body .partner-layout :is(.partner-jobs-heading,.partner-applications-header,.partner-profile-header,.partner-jobs-toolbar,.partner-applications-filters,.partner-job-card-main) { flex-direction:column; align-items:stretch; }
+  body .partner-layout :is(.partner-profile-grid) { grid-template-columns:minmax(0,1fr); }
+  body .partner-layout .partner-application-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body .partner-layout .partner-job-actions { flex-wrap:wrap; }
+}
+
+/* Profile: full width layout */
+body .partner-layout .partner-profile-page { max-width:none; width:100%; margin:0; padding:0; }
+body .partner-layout.partner-layout .partner-page-content :is(.partner-jobs-heading,.partner-applications-header,.partner-profile-header) h1 { color:#fff; }
+body .partner-layout .partner-profile-header { align-items:center; margin-bottom:18px; }
+body .partner-layout .partner-profile-status { background:#fff; }
+body .partner-layout .partner-profile-form { padding:24px; }
+body .partner-layout .partner-profile-form h2 { margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid #CFE5E6; }
+body .partner-layout .partner-profile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:28px; }
+body .partner-layout .partner-profile-field span { color:#0E2755; }
+body .partner-layout .partner-profile-field input { width:100%; box-sizing:border-box; min-height:42px; }
+body .partner-layout .partner-profile-field input:focus { border-color:#0E2755; box-shadow:0 0 0 3px rgba(14,39,85,.15); }
+body .partner-layout .partner-profile-save { margin-top:0; min-height:42px; }
+
+@media (max-width:1100px) { body .partner-layout .partner-profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) {
+  body .partner-layout .partner-profile-grid { grid-template-columns:minmax(0,1fr); }
+  body .partner-layout .partner-profile-header { align-items:flex-start; }
+  body .partner-layout .partner-profile-form { padding:16px; }
+  body .partner-layout .partner-profile-save { width:100%; }
+}
+
+/* Mobile top gap fix + month select */
+@media (max-width:900px) { body .partner-layout .partner-content { padding-top:env(safe-area-inset-top,0px); } }
+body .partner-layout select.partner-dashboard-date { border:0; cursor:pointer; font-size:13px; min-height:38px; }
+
+/* FONT-MATCH */
+body .partner-layout .partner-content h1 { font-size:20px !important; line-height:1.3 !important; }
+body .partner-layout .partner-content h2 { font-size:15px !important; }
+body .partner-layout .partner-content h3 { font-size:14px !important; }
+body .partner-layout .partner-content :is(.partner-dashboard-head-row,.partner-jobs-heading,.partner-applications-header,.partner-profile-header,.partner-post-job-heading) :is(h1,h2) { font-size:20px !important; }
+body .partner-layout .partner-content :is(p,label,input,select,textarea,button,td,th) { font-size:13px !important; }
+body .partner-layout .partner-content :is(.partner-dashboard-stat-card,.partner-application-summary-card) strong { font-size:22px !important; }

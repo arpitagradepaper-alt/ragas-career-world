@@ -14,7 +14,7 @@
 
 .add-candidate-header p {
   margin: 0 0 8px;
-  color: #b6811f;
+  color: #09767B;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -45,8 +45,8 @@
 }
 
 .back-candidates-btn:hover {
-  border-color: #0d3029;
-  color: #0d3029;
+  border-color: #0B2046;
+  color: #0B2046;
 }
 
 .candidate-form-error,
@@ -65,9 +65,9 @@
 }
 
 .candidate-form-success {
-  background: #edf9f1;
-  color: #147a3d;
-  border: 1px solid #c5e8d0;
+  background: #EDF9F9;
+  color: #113069;
+  border: 1px solid #C5E7E8;
 }
 
 .add-candidate-card {
@@ -152,8 +152,8 @@
 .candidate-form-field input:focus,
 .candidate-form-field select:focus,
 .candidate-form-field textarea:focus {
-  border-color: #b9923d;
-  box-shadow: 0 0 0 3px rgba(185, 146, 61, 0.08);
+  border-color: #0FA1A3;
+  box-shadow: 0 0 0 3px rgba(15, 161, 163, 0.08);
 }
 
 .candidate-form-field input::placeholder,
@@ -193,14 +193,14 @@
 }
 
 .candidate-save-btn {
-  border: 1px solid #0d3029;
-  background: #0d3029;
+  border: 1px solid #0B2046;
+  background: #0B2046;
   color: #fff;
 }
 
 .candidate-save-btn:hover:not(:disabled) {
-  background: #17483e;
-  border-color: #17483e;
+  background: #102D63;
+  border-color: #102D63;
 }
 
 .candidate-save-btn:disabled,

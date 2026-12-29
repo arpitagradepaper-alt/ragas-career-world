@@ -41,8 +41,8 @@ const EmployeeSidebar = () => {
     console.error("Unable to read employee data:", error);
   }
 
-  const employeeName = employee?.name || "Employee";
-  const employeeRole = employee?.role || "Employee";
+  const employeeName = employee?.name || "Agent";
+  const employeeRole = "Agent";
 
   const handleLogout = () => {
     localStorage.removeItem("ragasEmployee");

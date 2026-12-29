@@ -3,7 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import ragasLogo from "../assets/ragas-logo.png";
 import "./AdminLayout.css";
 import "./admin-theme.css";
-import { LayoutDashboard, MessageSquare, FileText, Users, Briefcase, Building2, Mail, Handshake } from "lucide-react";
+import { LayoutDashboard, MessageSquare, FileText, Users, Briefcase, Building2, Mail, Handshake, FileUser } from "lucide-react";
 import AdminApp from "./AdminApp";
 
 function AdminLayout() {
@@ -188,6 +188,11 @@ function AdminLayout() {
             Contact Messages
           </NavLink>
 
+
+          <NavLink to="/admin/resumes" onClick={closeSidebar}>
+            <span><FileUser size={18} /></span>
+            Resumes
+          </NavLink>
 
           {/* PARTNERS */}
 

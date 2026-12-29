@@ -427,7 +427,7 @@ const EmployeeProfile = () => {
 
             <div>
               <strong>
-                {profile.name || "Employee"}
+                {profile.name || "Agent"}
               </strong>
 
               <span>
@@ -450,12 +450,12 @@ const EmployeeProfile = () => {
           <div className="employee-profile-overview-text">
 
             <h2>
-              {profile.name || "Employee"}
+              {profile.name || "Agent"}
             </h2>
 
             <p>
               {profile.designation ||
-                "Employee"}
+                "Agent"}
 
               {profile.department
                 ? ` • ${profile.department}`

@@ -4,11 +4,11 @@
 ========================================================= */
 
 .job-seekers-page {
-  --js-green: #174d3f;
+  --js-green: #112F68;
   --js-green-soft: #53645f;
-  --js-gold: #c9a254;
-  --js-gold-dark: #8c753d;
-  --js-cream: #fbfaf5;
+  --js-gold: #0FA1A3;
+  --js-gold-dark: #09767B;
+  --js-cream: #F5FBFB;
   --js-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   width: 100%;
@@ -17,8 +17,8 @@
   isolation: isolate;
 
   background:
-    radial-gradient(circle at 8% 20%, rgba(201, 162, 84, 0.1), transparent 27%),
-    radial-gradient(circle at 91% 34%, rgba(23, 77, 63, 0.09), transparent 31%),
+    radial-gradient(circle at 8% 20%, rgba(15, 161, 163, 0.1), transparent 27%),
+    radial-gradient(circle at 91% 34%, rgba(17, 47, 104, 0.09), transparent 31%),
     var(--js-cream);
 
   color: var(--js-green);
@@ -47,7 +47,7 @@
   height: 420px;
   top: -140px;
   left: -120px;
-  background: radial-gradient(circle, rgba(201, 162, 84, 0.16), transparent 70%);
+  background: radial-gradient(circle, rgba(15, 161, 163, 0.16), transparent 70%);
 }
 
 .job-seekers-bg-orb.orb-two {
@@ -55,7 +55,7 @@
   height: 520px;
   right: -180px;
   bottom: -160px;
-  background: radial-gradient(circle, rgba(23, 77, 63, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(17, 47, 104, 0.12), transparent 70%);
 }
 
 .job-seekers-grid {
@@ -65,8 +65,8 @@
   pointer-events: none;
 
   background-image:
-    linear-gradient(rgba(23, 77, 63, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 77, 63, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(17, 47, 104, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 47, 104, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 
   /* fades the grid out toward the edges */
@@ -118,7 +118,7 @@
 .topbar-line {
   flex: 1;
   height: 1px;
-  background: rgba(23, 77, 63, 0.18);
+  background: rgba(17, 47, 104, 0.18);
 }
 
 .topbar-number {
@@ -194,7 +194,7 @@
 }
 
 .job-seekers-hero h1 .h1-accent {
-  color: #b98f3e;
+  color: #0FA1A3;
 }
 
 
@@ -265,7 +265,7 @@
 }
 
 .job-seekers-btn:focus-visible {
-  outline: 3px solid rgba(23, 77, 63, 0.35);
+  outline: 3px solid rgba(17, 47, 104, 0.35);
   outline-offset: 3px;
 }
 
@@ -273,13 +273,13 @@
   background: var(--js-gold);
   color: #111;
   border: 1px solid var(--js-gold);
-  box-shadow: 0 12px 28px rgba(201, 162, 84, 0.22);
+  box-shadow: 0 12px 28px rgba(15, 161, 163, 0.22);
 }
 
 .job-seekers-btn.primary:hover {
-  background: #b99143;
-  border-color: #b99143;
-  box-shadow: 0 16px 34px rgba(201, 162, 84, 0.32);
+  background: #0FA1A3;
+  border-color: #0FA1A3;
+  box-shadow: 0 16px 34px rgba(15, 161, 163, 0.32);
 }
 
 .job-seekers-btn.secondary {
@@ -310,7 +310,7 @@
 
 .job-seekers-mini-item {
   padding-top: 16px;
-  border-top: 1px solid rgba(23, 77, 63, 0.22);
+  border-top: 1px solid rgba(17, 47, 104, 0.22);
 
   display: flex;
   align-items: flex-start;
@@ -371,8 +371,8 @@
 
   background: radial-gradient(
     circle,
-    rgba(201, 162, 84, 0.26),
-    rgba(201, 162, 84, 0.08) 45%,
+    rgba(15, 161, 163, 0.26),
+    rgba(15, 161, 163, 0.08) 45%,
     transparent 72%
   );
 }
@@ -392,7 +392,7 @@
 
 .job-seekers-image-ring.ring-one {
   width: 76%;
-  border: 1px solid rgba(201, 162, 84, 0.45);
+  border: 1px solid rgba(15, 161, 163, 0.45);
 }
 
 .job-seekers-image-ring.ring-one::after {
@@ -404,12 +404,12 @@
   height: 11px;
   border-radius: 50%;
   background: var(--js-gold);
-  box-shadow: 0 0 0 5px rgba(201, 162, 84, 0.18);
+  box-shadow: 0 0 0 5px rgba(15, 161, 163, 0.18);
 }
 
 .job-seekers-image-ring.ring-two {
   width: 96%;
-  border: 1px dashed rgba(23, 77, 63, 0.22);
+  border: 1px dashed rgba(17, 47, 104, 0.22);
 }
 
 /* image — always contained inside its column */
@@ -429,7 +429,7 @@
   max-height: 500px;
   object-fit: contain;
 
-  filter: drop-shadow(0 24px 34px rgba(23, 77, 63, 0.14));
+  filter: drop-shadow(0 24px 34px rgba(17, 47, 104, 0.14));
 }
 
 
@@ -449,9 +449,9 @@
   background: rgba(255, 255, 255, 0.86);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(23, 77, 63, 0.12);
+  border: 1px solid rgba(17, 47, 104, 0.12);
   border-radius: 14px;
-  box-shadow: 0 14px 34px rgba(23, 77, 63, 0.12);
+  box-shadow: 0 14px 34px rgba(17, 47, 104, 0.12);
 }
 
 .job-seekers-floating-card.card-top {
@@ -501,7 +501,7 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: rgba(23, 77, 63, 0.1);
+  background: rgba(17, 47, 104, 0.1);
 }
 
 .floating-dot::after {
@@ -521,7 +521,7 @@
   width: 100%;
   margin-top: 36px;
   padding-top: 18px;
-  border-top: 1px solid rgba(23, 77, 63, 0.16);
+  border-top: 1px solid rgba(17, 47, 104, 0.16);
 
   display: flex;
   align-items: center;

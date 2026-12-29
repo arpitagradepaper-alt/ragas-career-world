@@ -1,0 +1,51 @@
+body .employee-layout, body .employee-layout .employee-layout-content, body .employee-layout [class$="-page"], body .employee-layout [class$="-main"]:not([class*="-profile-main"]) { background:#fff; }
+body .employee-layout .employee-sidebar { background:#0E2755; }
+body .employee-layout .employee-sidebar-link { color:#D7E9EA; border-radius:10px; }
+body .employee-layout .employee-sidebar-link:hover { background:rgba(255,255,255,.1); color:#fff; }
+body .employee-layout .employee-sidebar-link.active { background:#EAF5F5; color:#0E2755; }
+body .employee-layout .employee-sidebar-avatar { background:#EAF5F5; color:#0E2755; }
+
+/* Green banners */
+body .employee-layout :is(.employee-page-heading,.employee-jobs-header,.employee-candidates-header,.employee-candidate-details-header,.employee-job-details-header,.employee-profile-header,:has(> * > .employee-header-text)) {
+  padding:22px; border-radius:22px; color:#fff; box-shadow:0 20px 45px rgba(14,39,85,.25);
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg,#0C224B,#0E2755,#113069); }
+body .employee-layout.employee-layout :is(.employee-page-heading,.employee-jobs-header,.employee-candidates-header,.employee-candidate-details-header,.employee-job-details-header,.employee-profile-header,:has(> * > .employee-header-text)) > * :is(h1,h2,p),
+body .employee-layout.employee-layout :is(.employee-page-heading,.employee-jobs-header,.employee-candidates-header,.employee-candidate-details-header,.employee-job-details-header,.employee-profile-header) > :is(h1,h2,p) { color:#fff; }
+
+/* Cards */
+body .employee-layout :is(.employee-stat-card,.employee-action-card,.employee-section,.employee-job-card,.employee-candidate-card,.employee-summary-card,.employee-jobs-summary-card,.employee-candidates-summary-card,.employee-form-card,.employee-profile-card,.employee-profile-overview,.employee-detail-card,.employee-candidate-details-card,.employee-job-details-card,.employee-job-details-side-card) {
+  background:linear-gradient(145deg,#F3FBFB,#E2F1F2); border:1px solid #CFE5E6; border-radius:18px; box-shadow:0 8px 24px rgba(14,39,85,.07); }
+body .employee-layout .employee-stat-card { transition:transform .25s, box-shadow .25s; }
+body .employee-layout .employee-stat-card:hover { transform:translateY(-6px); box-shadow:0 16px 32px rgba(14,39,85,.16); }
+body .employee-layout .employee-stat-value { color:#0E2755; }
+body .employee-layout .employee-stat-icon { background:linear-gradient(135deg,#113069,#0C224B); color:#fff; border-radius:14px; }
+body .employee-layout :is(input,select,textarea) { border-color:#CFE5E6; border-radius:10px; }
+body .employee-layout :is(.employee-submit-button,.employee-dashboard-create-button,.employee-jobs-post-button,.employee-candidate-view-btn) { background:#0E2755; border-color:#0E2755; color:#fff; border-radius:10px; }
+
+@media (max-width:900px) {
+  body .employee-layout :is(.employee-mobile-topbar,.employee-sidebar,.employee-sidebar-overlay) { display:none !important; }
+  body .employee-layout .employee-layout-content { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  body .employee-layout .employee-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+}
+
+/* Fix: naam wale white card par dark text */
+body .employee-layout.employee-layout.employee-layout :is(.employee-top-profile,.employee-profile-header-card) { background:#fff; color:#0E2755; }
+body .employee-layout.employee-layout.employee-layout :is(.employee-top-profile,.employee-profile-header-card) :not([class*="avatar"]) { color:#0E2755; }
+
+/* PARTNER-MATCH */
+body .employee-layout .employee-post-job-header { padding:22px; border-radius:22px; color:#fff; box-shadow:0 20px 45px rgba(14,39,85,.25);
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(120deg,#0C224B,#0E2755,#113069); }
+body .employee-layout .employee-post-job-header :is(h1,h2,p,span) { color:#fff; }
+body .employee-layout :is(.employee-jobs-toolbar,.employee-candidates-toolbar) { background:#EAF5F5; border:1px solid #CFE5E6; border-radius:16px; padding:12px; box-sizing:border-box; }
+body .employee-layout :is(.employee-jobs-search,.employee-candidates-search,.employee-search-box) { background:#fff; border-color:#CFE5E6; border-radius:10px; }
+body .employee-layout :is(.employee-jobs-empty,.employee-candidates-empty,.employee-empty-state) { background:#F3FBFB; border:1px solid #CFE5E6; border-radius:18px; }
+body .employee-layout :is(.employee-job-card,.employee-candidate-card,.employee-summary-card,.employee-jobs-summary-card,.employee-candidates-summary-card) { transition:transform .25s, box-shadow .25s; }
+body .employee-layout :is(.employee-job-card,.employee-candidate-card,.employee-summary-card,.employee-jobs-summary-card,.employee-candidates-summary-card):hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(14,39,85,.16); }
+
+/* FONT-MATCH */
+body .employee-layout .employee-layout-content h1 { font-size:20px !important; line-height:1.3 !important; }
+body .employee-layout .employee-layout-content h2 { font-size:15px !important; }
+body .employee-layout .employee-layout-content h3 { font-size:14px !important; }
+body .employee-layout .employee-layout-content :is(.employee-page-heading,.employee-jobs-header,.employee-candidates-header,.employee-candidate-details-header,.employee-job-details-header,.employee-profile-header,.employee-post-job-header) :is(h1,h2) { font-size:20px !important; }
+body .employee-layout .employee-layout-content :is(p,label,input,select,textarea,button,td,th) { font-size:13px !important; }
+body .employee-layout .employee-layout-content :is(.employee-stat-value,.employee-jobs-summary-card strong,.employee-candidates-summary-card strong,.employee-summary-card strong) { font-size:22px !important; }

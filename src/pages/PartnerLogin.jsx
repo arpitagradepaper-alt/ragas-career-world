@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./PartnerLogin.css";
+import "./EmployeeLogin.css";
+import { Mail, Lock, ArrowRight, UserRound } from "lucide-react";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -90,83 +91,62 @@ function PartnerLogin() {
   };
 
   return (
-    <div className="partner-login-page">
-      <div className="partner-login-card">
-
-        <div className="partner-login-header">
-          <h1>Partner Login</h1>
-
-          <p>
-            Login to access your RAGAS Career World
-            Partner Dashboard.
-          </p>
-        </div>
-
-        {error && (
-          <div className="partner-login-error">
-            {error}
+    <main className="employee-login-page">
+      <div className="employee-login-container">
+        <section className="employee-login-info">
+          <div className="employee-login-brand">
+            <div><strong>RAGAS</strong><span>CAREER WORLD</span></div>
           </div>
-        )}
+          <div className="employee-login-info-content">
+            <p className="employee-login-eyebrow">PARTNER PORTAL</p>
+            <h1>Welcome to your<span> Partner Workspace</span></h1>
+            <p>Login to access your RAGAS Career World Partner Dashboard.</p>
+          </div>
+          <div className="employee-login-footer-note">
+            <UserRound size={16} />
+            <span>Partner access is for registered partners.</span>
+          </div>
+        </section>
 
-        <form onSubmit={handleSubmit}>
-
-          <div className="partner-login-field">
-            <label htmlFor="email">
-              Email Address
-            </label>
-
-            <input
-              id="email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter your registered email"
-              autoComplete="email"
-            />
+        <section className="employee-login-card">
+          <div className="employee-login-card-heading">
+            <div className="employee-login-icon"><UserRound size={20} /></div>
+            <p>PARTNER LOGIN</p>
+            <h2>Sign in to your account</h2>
+            <span>Use your registered email and password.</span>
           </div>
 
-          <div className="partner-login-field">
-            <label htmlFor="password">
-              Password
-            </label>
+          {error && <div className="employee-login-error">{error}</div>}
 
-            <input
-              id="password"
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              autoComplete="current-password"
-            />
-          </div>
+          <form onSubmit={handleSubmit}>
+            <div className="employee-login-form-group">
+              <label htmlFor="email">Email Address</label>
+              <div className="employee-login-input">
+                <Mail size={17} />
+                <input id="email" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter your registered email" autoComplete="email" />
+              </div>
+            </div>
+            <div className="employee-login-form-group">
+              <label htmlFor="password">Password</label>
+              <div className="employee-login-input">
+                <Lock size={17} />
+                <input id="password" type="password" name="password" value={formData.password} onChange={handleChange} placeholder="Enter your password" autoComplete="current-password" />
+              </div>
+            </div>
+            <button type="submit" className="employee-login-button" disabled={loading}>
+              {loading ? "Signing in..." : <>Sign In <ArrowRight size={17} /></>}
+            </button>
+          </form>
 
-          <button
-            type="submit"
-            className="partner-login-button"
-            disabled={loading}
-          >
-            {loading ? "Logging in..." : "Login"}
+          <button type="button" className="employee-login-back" onClick={() => navigate("/partner-with-us")}>
+            Not a partner yet? Partner With Us
           </button>
-
-        </form>
-
-        <div className="partner-login-footer">
-          <p>
-            Not a partner yet?
-          </p>
-
-          <button
-            type="button"
-            onClick={() => navigate("/partner-with-us")}
-          >
-            Partner With Us
+          <button type="button" className="employee-login-back" onClick={() => navigate("/")}>
+            Back to website
           </button>
-        </div>
-
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
 

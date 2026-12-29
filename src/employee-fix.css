@@ -1,0 +1,25 @@
+﻿.employee-post-job-header{position:relative}
+.employee-post-job-header .employee-back-button{position:absolute;z-index:2;top:18px;right:20px;margin:0;padding:9px 14px;border-radius:9px;background:#fff;color:#0C224B}
+.employee-post-job-main .employee-form-card:first-of-type .employee-form-grid>:last-child{grid-column:1/-1}
+body .employee-jobs-header p,body .employee-profile-header p{color:#D7E9EA!important}
+body .employee-jobs-header-actions{display:flex!important;align-items:center;gap:10px}
+body .employee-jobs-header-actions button{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:44px!important;margin:0!important;border-radius:10px!important}
+body .employee-jobs-refresh{width:44px!important;flex:0 0 44px;padding:0!important;background:#fff!important;border:0!important;color:#0C224B!important}
+body .employee-jobs-post-button{background:#fff!important;color:#0C224B!important;border:0!important;padding:0 18px!important}
+body .employee-jobs-empty button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#0C224B;color:#fff;font-weight:700;cursor:pointer}
+@media (min-width:1100px){body .employee-jobs-summary{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:700px){
+.employee-post-job-header .employee-back-button{position:static;margin:0 0 12px}
+body .employee-jobs-header-actions{width:100%}
+body .employee-jobs-post-button{flex:1}
+body .employee-jobs-summary,body .employee-candidates-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+body .employee-jobs-summary-card:last-child:nth-child(odd){grid-column:1/-1}
+body .employee-jobs-search{flex:0 0 auto!important;min-height:46px!important}
+}
+
+body .employee-layout .employee-section{padding:22px!important;box-sizing:border-box}
+@media (max-width:700px){body .employee-layout .employee-section{padding:14px!important}}
+
+body .employee-sidebar .employee-sidebar-brand{display:block;height:74px;padding:0;margin:0 0 6px;border:0;border-radius:12px;background:#fff url("./assets/ragas-logo-new.png") center/80% 46px no-repeat;flex-shrink:0}
+body .employee-sidebar .employee-sidebar-brand>*{display:none}
+@media (max-width:900px){body .employee-layout-content::before{content:"";display:block;height:60px;background:#fff url("./assets/ragas-logo-new.png") 14px center/auto 36px no-repeat;border-bottom:3px solid #0E2755}}

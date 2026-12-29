@@ -1,624 +1,122 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./Resumes.css";
+import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
+import { Search, RefreshCw, Eye, Download, FileText } from "lucide-react";
+import "./Applications.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const PER_PAGE = 10;
+const DAY = 86400000;
+const date = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-";
+const match = (r, v) => {
+  const now = new Date();
+  const d = new Date(r.createdAt || 0);
+  if (v === "Month") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  if (v === "Week") return now - d <= 7 * DAY;
+  if (v === "Updated") return now - new Date(r.updatedAt || 0) <= 30 * DAY;
+  return true;
+};
 
-const API_URL = API_BASE_URL;
-
-function Resumes() {
-  const navigate = useNavigate();
-
-  const [resumes, setResumes] = useState([]);
-  const [search, setSearch] = useState("");
-  const [industryFilter, setIndustryFilter] = useState("All");
+export default function Resumes() {
+  const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [q, setQ] = useState("");
+  const [view, setView] = useState("All");
+  const [industry, setIndustry] = useState("All");
+  const [page, setPage] = useState(1);
 
-  /* ==========================================
-     FETCH RESUMES
-  ========================================== */
-
-  useEffect(() => {
-    const fetchResumes = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(`${API_URL}/api/resume`, {
-          headers: {
-            Authorization: `Bearer ${
-              localStorage.getItem("ragasAdminToken") || ""
-            }`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Unable to fetch resumes.");
-        }
-
-        const data = await response.json();
-
-        setResumes(data.data || []);
-      } catch (err) {
-        console.error("Resume error:", err);
-        setError("Unable to load resumes.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchResumes();
-  }, []);
-
-  /* ==========================================
-     INDUSTRIES
-  ========================================== */
-
-  const industries = useMemo(() => {
-    const values = resumes
-      .map((resume) => resume.preferredIndustry)
-      .filter(Boolean);
-
-    return [...new Set(values)];
-  }, [resumes]);
-
-  /* ==========================================
-     FILTER
-  ========================================== */
-
-  const filteredResumes = useMemo(() => {
-    return resumes.filter((resume) => {
-      const searchValue = search.toLowerCase().trim();
-
-      const matchesSearch =
-        resume.name
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        resume.email
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        resume.skills
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        resume.originalFileName
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        resume._id
-          ?.toLowerCase()
-          .includes(searchValue);
-
-      const matchesIndustry =
-        industryFilter === "All" ||
-        resume.preferredIndustry === industryFilter;
-
-      return matchesSearch && matchesIndustry;
-    });
-  }, [resumes, search, industryFilter]);
-
-  /* ==========================================
-     UPLOADED THIS MONTH
-  ========================================== */
-
-  const uploadedThisMonth = resumes.filter((resume) => {
-    if (!resume.createdAt) return false;
-
-    const created = new Date(resume.createdAt);
-    const now = new Date();
-
-    return (
-      created.getMonth() === now.getMonth() &&
-      created.getFullYear() === now.getFullYear()
-    );
-  }).length;
-
-  /* ==========================================
-     RECENTLY UPDATED
-  ========================================== */
-
-  const recentlyUpdated = resumes.filter((resume) => {
-    if (!resume.updatedAt) return false;
-
-    const updated = new Date(resume.updatedAt);
-    const now = new Date();
-
-    const difference =
-      now.getTime() - updated.getTime();
-
-    return (
-      difference >= 0 &&
-      difference <= 30 * 24 * 60 * 60 * 1000
-    );
-  }).length;
-
-  /* ==========================================
-     RESUME ID
-  ========================================== */
-
-  const getResumeId = (resume, index) => {
-    if (resume._id) {
-      return `RES-${resume._id
-        .slice(-4)
-        .toUpperCase()}`;
+  const load = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(`${BASE}/api/resume`, { headers: { Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` } });
+      if (!res.ok) throw new Error();
+      const json = await res.json();
+      setRows(json.data || []);
+    } catch {
+      setError("Unable to load resumes.");
+    } finally {
+      setLoading(false);
     }
-
-    return `RES-${String(index + 1).padStart(4, "0")}`;
   };
+  useEffect(() => { load(); }, []);
 
-  /* ==========================================
-     INITIALS
-  ========================================== */
+  const set = (fn) => (value) => { fn(value); setPage(1); };
+  const text = q.toLowerCase().trim();
+  const base = rows.filter((r) => (industry === "All" || r.preferredIndustry === industry) && (!text || [r.name, r.email, r.phone, r.skills, r.originalFileName, r._id].some((v) => String(v || "").toLowerCase().includes(text))));
+  const list = base.filter((r) => match(r, view)).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const current = Math.min(page, pages);
+  const industries = [...new Set(rows.map((r) => r.preferredIndustry).filter(Boolean))];
 
-  const getInitials = (name = "Candidate") => {
-    return name
-      .split(" ")
-      .filter(Boolean)
-      .map((word) => word[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
-  };
-
-  /* ==========================================
-     DATE
-  ========================================== */
-
-  const formatDate = (date) => {
-    if (!date) return "—";
-
-    const updated = new Date(date);
-    const now = new Date();
-
-    const difference =
-      now.getTime() - updated.getTime();
-
-    const days = Math.floor(
-      difference / (1000 * 60 * 60 * 24)
-    );
-
-    if (days <= 0) return "Today";
-    if (days === 1) return "Yesterday";
-    if (days < 30) return `${days} days ago`;
-
-    return updated.toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-  };
-
-  /* ==========================================
-     VIEW RESUME DETAILS
-  ========================================== */
-
-  const handleView = (resume) => {
-    if (!resume?._id) {
-      console.error("Resume ID missing:", resume);
-      return;
-    }
-
-    navigate(`/admin/resumes/${resume._id}`);
-  };
-
-  /* ==========================================
-     OPEN RESUME FILE
-  ========================================== */
-
-  const handleOpenResume = (resume) => {
-    if (!resume?.resumeFile) {
-      alert("Resume file is not available.");
-      return;
-    }
-
-    const fileUrl =
-      `${API_URL}/api/resume/file/${encodeURIComponent(
-        resume.resumeFile
-      )}`;
-
-    window.open(
-      fileUrl,
-      "_blank",
-      "noopener,noreferrer"
-    );
+  const exportCsv = () => {
+    const cell = (v) => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const lines = [["Name", "Email", "Phone", "Industry", "Skills", "Experience", "Location", "Uploaded"], ...list.map((r) => [r.name, r.email, r.phone, r.preferredIndustry, r.skills, r.experience, r.currentLocation, date(r.createdAt)])];
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.map((l) => l.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    link.download = "resumes.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
   };
 
   return (
-    <div className="resumes-page">
-
-      {/* ==========================================
-          HEADING
-      ========================================== */}
-
-      <div className="resumes-heading">
-
-        <div>
-          <p>RESUME MANAGEMENT</p>
-
-          <h2>Resume Database</h2>
-
-          <span>
-            Search, review and manage candidate resumes
-            submitted through the RAGAS platform.
-          </span>
+    <div className="ax">
+      <header className="ax-hero">
+        <div><h2>Resumes</h2><p>Search and review candidate resumes.</p></div>
+        <div className="ax-actions">
+          <button type="button" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "ax-spin" : ""} /> Refresh</button>
+          <button type="button" onClick={exportCsv} disabled={!list.length}><Download size={16} /> Export CSV</button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          className="resume-export-btn"
-        >
-          ↓ Export Database
-        </button>
-
+      <div className="ax-stats">
+        {[["Total", "All"], ["This Month", "Month"], ["Last 7 Days", "Week"], ["Updated in 30 Days", "Updated"]].map(([label, v], i) => (
+          <button type="button" key={v} className="ax-stat" style={{ "--i": i, outline: view === v ? "2px solid #113069" : "none" }} onClick={() => set(setView)(v)}>
+            <strong>{base.filter((r) => match(r, v)).length}</strong><span>{label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* ==========================================
-          ERROR
-      ========================================== */}
+      <div className="ax-bar">
+        <label><Search size={17} /><input value={q} onChange={(e) => set(setQ)(e.target.value)} placeholder="Search name, email, phone, skill or resume ID" /></label>
+        <select value={industry} onChange={(e) => set(setIndustry)(e.target.value)} aria-label="Industry">
+          <option value="All">All industries</option>
+          {industries.map((i) => <option key={i} value={i}>{i}</option>)}
+        </select>
+      </div>
 
-      {error && (
-        <div
-          style={{
-            padding: "12px 16px",
-            marginBottom: "20px",
-            background: "#fff4f4",
-            color: "#b42318",
-            borderRadius: "8px",
-          }}
-        >
-          {error}
-        </div>
+      {error && <div className="ax-error" style={{ marginTop: 12 }}>{error}</div>}
+
+      {loading ? [1, 2, 3, 4].map((i) => <div key={i} className="ax-skeleton" />) : !list.length ? <div className="ax-empty">No resumes found.</div> : (
+        <table className="ax-table">
+          <thead><tr>{["Candidate", "Contact", "Skills", "Experience", "Uploaded", ""].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody>
+            {list.slice((current - 1) * PER_PAGE, current * PER_PAGE).map((r, i) => (
+              <tr key={r._id} style={{ "--i": i }}>
+                <td data-label="Candidate"><div className="ax-person"><i>{(r.name || "C")[0].toUpperCase()}</i><div><b>{r.name || "Candidate"}</b><small>{r.currentLocation || "-"}</small></div></div></td>
+                <td data-label="Contact"><div>{r.email || "-"}<small>{r.phone || "-"}</small></div></td>
+                <td data-label="Skills">{r.skills || "-"}</td>
+                <td data-label="Experience">{r.experience || r.experience === 0 ? `${r.experience} Years` : "-"}</td>
+                <td data-label="Uploaded">{date(r.createdAt)}</td>
+                <td>
+                  <div style={{ display: "inline-flex", gap: 6 }}>
+                    {r.resumeFile && <a href={`${BASE}/api/resume/file/${encodeURIComponent(r.resumeFile)}`} target="_blank" rel="noreferrer"><FileText size={15} /> File</a>}
+                    <NavLink to={`/admin/resumes/${r._id}`}><Eye size={15} /> View</NavLink>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
-      {/* ==========================================
-          STATS
-      ========================================== */}
-
-      <div className="resume-stats">
-
-        <div className="resume-stat">
-          <span>Total Resumes</span>
-
-          <strong>
-            {loading ? "..." : resumes.length}
-          </strong>
-
-          <small>
-            All uploaded resumes
-          </small>
+      {!loading && list.length > 0 && (
+        <div className="ax-pages">
+          <button type="button" disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</button>
+          <span>Page {current} of {pages}</span>
+          <button type="button" disabled={current === pages} onClick={() => setPage(current + 1)}>Next</button>
         </div>
-
-        <div className="resume-stat">
-          <span>Uploaded This Month</span>
-
-          <strong>
-            {loading ? "..." : uploadedThisMonth}
-          </strong>
-
-          <small>
-            Uploaded this month
-          </small>
-        </div>
-
-        <div className="resume-stat">
-          <span>Recently Updated</span>
-
-          <strong>
-            {loading ? "..." : recentlyUpdated}
-          </strong>
-
-          <small>
-            Updated in last 30 days
-          </small>
-        </div>
-
-        <div className="resume-stat">
-          <span>Available</span>
-
-          <strong>
-            {loading ? "..." : resumes.length}
-          </strong>
-
-          <small>
-            Resumes available for matching
-          </small>
-        </div>
-
-      </div>
-
-      {/* ==========================================
-          MAIN CARD
-      ========================================== */}
-
-      <section className="resumes-card">
-
-        {/* ========================================
-            TOOLBAR
-        ======================================== */}
-
-        <div className="resume-toolbar">
-
-          <div className="resume-search">
-
-            <span>⌕</span>
-
-            <input
-              type="text"
-              placeholder="Search candidate, skill, email or resume ID..."
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-            />
-
-          </div>
-
-          <select
-            value={industryFilter}
-            onChange={(e) =>
-              setIndustryFilter(e.target.value)
-            }
-          >
-            <option value="All">
-              All Industries
-            </option>
-
-            {industries.map((industry) => (
-              <option
-                key={industry}
-                value={industry}
-              >
-                {industry}
-              </option>
-            ))}
-          </select>
-
-          <button
-            className="resume-filter-btn"
-            type="button"
-            onClick={() => {
-              setSearch("");
-              setIndustryFilter("All");
-            }}
-          >
-            Reset
-          </button>
-
-        </div>
-
-        {/* ========================================
-            TABLE
-        ======================================== */}
-
-        <div className="resumes-table-wrapper">
-
-          <table className="resumes-table">
-
-            <thead>
-              <tr>
-                <th>Candidate</th>
-                <th>Skills</th>
-                <th>Experience</th>
-                <th>Location</th>
-                <th>Updated</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              {loading ? (
-                <tr>
-                  <td
-                    colSpan="7"
-                    style={{
-                      textAlign: "center",
-                      padding: "40px",
-                    }}
-                  >
-                    Loading resumes...
-                  </td>
-                </tr>
-              ) : filteredResumes.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan="7"
-                    style={{
-                      textAlign: "center",
-                      padding: "40px",
-                    }}
-                  >
-                    No resumes found.
-                  </td>
-                </tr>
-              ) : (
-                filteredResumes.map(
-                  (resume, index) => {
-
-                    const resumeId =
-                      getResumeId(
-                        resume,
-                        index
-                      );
-
-                    return (
-                      <tr
-                        key={
-                          resume._id ||
-                          resumeId
-                        }
-                      >
-
-                        {/* CANDIDATE */}
-
-                        <td>
-
-                          <div className="resume-candidate">
-
-                            <div className="resume-avatar">
-                              {getInitials(
-                                resume.name
-                              )}
-                            </div>
-
-                            <div>
-
-                              <strong>
-                                {resume.name ||
-                                  "Candidate"}
-                              </strong>
-
-                              <small>
-                                {resumeId}
-                              </small>
-
-                              <em>
-                                {resume.email ||
-                                  "—"}
-                              </em>
-
-                            </div>
-
-                          </div>
-
-                        </td>
-
-                        {/* SKILLS */}
-
-                        <td>
-                          <div className="resume-skills">
-                            {resume.skills || "—"}
-                          </div>
-                        </td>
-
-                        {/* EXPERIENCE */}
-
-                        <td>
-                          {resume.experience !==
-                            undefined &&
-                          resume.experience !==
-                            null &&
-                          resume.experience !== ""
-                            ? `${resume.experience} Years`
-                            : "—"}
-                        </td>
-
-                        {/* LOCATION */}
-
-                        <td>
-                          {resume.currentLocation ||
-                            "—"}
-                        </td>
-
-                        {/* UPDATED */}
-
-                        <td>
-                          {formatDate(
-                            resume.updatedAt ||
-                              resume.createdAt
-                          )}
-                        </td>
-
-                        {/* STATUS */}
-
-                        <td>
-                          <span className="resume-status active">
-                            Active
-                          </span>
-                        </td>
-
-                        {/* ACTIONS */}
-
-                        <td>
-
-                          <div className="resume-actions">
-
-                            {/* VIEW DETAILS */}
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleView(resume)
-                              }
-                            >
-                              View 
-                            </button>
-
-                            {/* OPEN FILE */}
-
-                            <button
-                              type="button"
-                              title={
-                                resume.originalFileName ||
-                                "Open Resume"
-                              }
-                              onClick={() =>
-                                handleOpenResume(
-                                  resume
-                                )
-                              }
-                            >
-                              ↗
-                            </button>
-
-                          </div>
-
-                        </td>
-
-                      </tr>
-                    );
-                  }
-                )
-              )}
-
-            </tbody>
-
-          </table>
-
-        </div>
-
-        {/* ========================================
-            PAGINATION
-        ======================================== */}
-
-        <div className="resume-pagination">
-
-          <span>
-            Showing {filteredResumes.length} of{" "}
-            {resumes.length} resumes
-          </span>
-
-          <div>
-
-            <button
-              type="button"
-              disabled
-            >
-              ‹
-            </button>
-
-            <button
-              type="button"
-              className="resume-page-active"
-            >
-              1
-            </button>
-
-            <button
-              type="button"
-              disabled
-            >
-              ›
-            </button>
-
-          </div>
-
-        </div>
-
-      </section>
-
+      )}
     </div>
   );
 }
-
-export default Resumes;

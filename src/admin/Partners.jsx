@@ -10,9 +10,9 @@ const statusOf = (p) => p.status || "Pending";
 const badge = (p) => ({ Verified: "selected", Rejected: "rejected" })[statusOf(p)] || "under-review";
 const date = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-";
 const auth = () => ({ Authorization: `Bearer ${localStorage.getItem("ragasAdminToken") || ""}` });
-const card = { marginTop: 16, padding: 20, border: "1px solid #cfe6da", borderRadius: 16, background: "#fff" };
+const card = { marginTop: 16, padding: 20, border: "1px solid #CFE5E6", borderRadius: 16, background: "#fff" };
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginTop: 10 };
-const box = { padding: "12px 14px", borderRadius: 12, background: "#eaf5ef", overflowWrap: "anywhere" };
+const box = { padding: "12px 14px", borderRadius: 12, background: "#EAF5F5", overflowWrap: "anywhere" };
 
 export default function Partners() {
   const [rows, setRows] = useState([]);
@@ -126,7 +126,7 @@ export default function Partners() {
 
       <div className="ax-stats">
         {[["Total", "All"], ["Verified", "Verified"], ["Pending", "Pending"], ["Rejected", "Rejected"]].map(([label, s], i) => (
-          <button type="button" key={s} className="ax-stat" style={{ "--i": i, outline: status === s ? "2px solid #17805a" : "none" }} onClick={() => set(setStatus)(s)}>
+          <button type="button" key={s} className="ax-stat" style={{ "--i": i, outline: status === s ? "2px solid #113069" : "none" }} onClick={() => set(setStatus)(s)}>
             <strong>{count(s)}</strong><span>{label}</span>
           </button>
         ))}

@@ -25,12 +25,12 @@
 }
 
 .partner-back-btn:hover {
-  color: #a77a2c;
+  color: #09767B;
 }
 
 .partner-post-job-eyebrow {
   margin: 0 0 6px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -73,7 +73,7 @@
   padding-bottom: 17px;
   margin-bottom: 20px;
   border-bottom: 1px solid #edf0ee;
-  color: #a77a2c;
+  color: #09767B;
 }
 
 .partner-form-section-title svg {
@@ -154,8 +154,8 @@
 .partner-form-group input:focus,
 .partner-form-group select:focus,
 .partner-form-group textarea:focus {
-  border-color: #c9a254;
-  box-shadow: 0 0 0 3px rgba(201, 162, 84, 0.1);
+  border-color: #0FA1A3;
+  box-shadow: 0 0 0 3px rgba(15, 161, 163, 0.1);
 }
 
 /* INPUT WITH ICON */
@@ -169,7 +169,7 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #a77a2c;
+  color: #09767B;
   pointer-events: none;
 }
 
@@ -182,10 +182,10 @@
 
 .partner-form-success {
   padding: 13px 15px;
-  border: 1px solid #cfe4d5;
+  border: 1px solid #CFE3E4;
   border-radius: 6px;
-  background: #f2faf4;
-  color: #347044;
+  background: #F2FAFA;
+  color: #09767B;
   font-size: 10px;
   font-weight: 600;
 }
@@ -207,10 +207,10 @@
   align-items: flex-start;
   gap: 9px;
   padding: 13px 15px;
-  border: 1px solid #efdcb6;
+  border: 1px solid #BAE9EB;
   border-radius: 6px;
-  background: #fffaf0;
-  color: #8a6218;
+  background: #F3FBFC;
+  color: #09767B;
   font-size: 10px;
   font-weight: 600;
   line-height: 1.6;
@@ -251,7 +251,7 @@
 }
 
 .partner-cancel-btn:hover {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
   color: #10243f;
 }
 
@@ -265,8 +265,8 @@
 }
 
 .partner-submit-job-btn:hover {
-  border-color: #c9a254;
-  background: #c9a254;
+  border-color: #0FA1A3;
+  background: #0FA1A3;
   color: #10243f;
 }
 

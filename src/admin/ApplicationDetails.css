@@ -6,8 +6,8 @@
   width: 100%;
   min-height: 100vh;
   padding: 28px 32px 40px;
-  background: #f5f8f7;
-  color: #263a33;
+  background: #F5F8F8;
+  color: #102E64;
   box-sizing: border-box;
 }
 
@@ -21,7 +21,7 @@
   gap: 8px;
   border: none;
   background: transparent;
-  color: #063d32;
+  color: #0C224B;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -31,7 +31,7 @@
 }
 
 .application-back-btn:hover {
-  color: #0b6654;
+  color: #113069;
   transform: translateX(-2px);
 }
 
@@ -42,7 +42,7 @@
 .application-details-header {
   width: 100%;
   background: #ffffff;
-  border: 1px solid #e5ece9;
+  border: 1px solid #E5ECEC;
   border-radius: 16px;
   padding: 24px 26px;
   display: flex;
@@ -50,7 +50,7 @@
   justify-content: space-between;
   gap: 24px;
   box-sizing: border-box;
-  box-shadow: 0 4px 18px rgba(6, 61, 50, 0.04);
+  box-shadow: 0 4px 18px rgba(12, 34, 75, 0.04);
 }
 
 .candidate-main-info {
@@ -65,7 +65,7 @@
   height: 72px;
   min-width: 72px;
   border-radius: 16px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -89,7 +89,7 @@
 
 .candidate-header-text h1 {
   margin: 0;
-  color: #18352d;
+  color: #0E2654;
   font-size: 25px;
   line-height: 1.25;
   font-weight: 700;
@@ -102,7 +102,7 @@
 }
 
 .candidate-applied-job strong {
-  color: #063d32;
+  color: #0C224B;
   font-weight: 650;
 }
 
@@ -117,12 +117,12 @@
 }
 
 .candidate-applied-company svg {
-  color: #063d32;
+  color: #0C224B;
   flex-shrink: 0;
 }
 
 .candidate-applied-company strong {
-  color: #263a33;
+  color: #102E64;
   font-weight: 650;
 }
 
@@ -149,10 +149,10 @@
   align-items: center;
   gap: 8px;
   padding: 0 11px;
-  border: 1px solid #dce7e3;
+  border: 1px solid #DCE7E7;
   border-radius: 9px;
-  background: #f8fbfa;
-  color: #063d32;
+  background: #F8FBFB;
+  color: #0C224B;
   box-sizing: border-box;
 }
 
@@ -165,7 +165,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #263a33;
+  color: #102E64;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -195,10 +195,10 @@
   min-width: 0;
   min-height: 70px;
   padding: 13px 14px;
-  border: 1px solid #e3ebe8;
+  border: 1px solid #E3EBEB;
   border-radius: 12px;
   background: #ffffff;
-  color: #263a33;
+  color: #102E64;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -213,8 +213,8 @@
 
 .contact-action:hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(6, 61, 50, 0.08);
-  border-color: #cbdcd6;
+  box-shadow: 0 7px 18px rgba(12, 34, 75, 0.08);
+  border-color: #CBDBDC;
 }
 
 .contact-action > svg:first-child {
@@ -231,7 +231,7 @@
 }
 
 .contact-action strong {
-  color: #263a33;
+  color: #102E64;
   font-size: 12px;
   font-weight: 700;
 }
@@ -245,19 +245,19 @@
 }
 
 .email-action > svg:first-child {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .call-action > svg:first-child {
-  color: #315f55;
+  color: #113069;
 }
 
 .whatsapp-action > svg:first-child {
-  color: #198754;
+  color: #113069;
 }
 
 .resume-action > svg:first-child {
-  color: #8b6a25;
+  color: #09767B;
 }
 
 .contact-action-external {
@@ -295,11 +295,11 @@
 .details-card {
   min-width: 0;
   background: #ffffff;
-  border: 1px solid #e4ece9;
+  border: 1px solid #E4ECEC;
   border-radius: 14px;
   padding: 21px;
   box-sizing: border-box;
-  box-shadow: 0 3px 15px rgba(6, 61, 50, 0.035);
+  box-shadow: 0 3px 15px rgba(12, 34, 75, 0.035);
 }
 
 .details-card-full {
@@ -312,7 +312,7 @@
   gap: 10px;
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #edf2f0;
+  border-bottom: 1px solid #EDF2F2;
 }
 
 .details-section-icon {
@@ -320,8 +320,8 @@
   height: 34px;
   min-width: 34px;
   border-radius: 9px;
-  background: #eaf3f0;
-  color: #063d32;
+  background: #EAF3F3;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,7 +329,7 @@
 
 .details-card-header h2 {
   margin: 0;
-  color: #263a33;
+  color: #102E64;
   font-size: 15px;
   font-weight: 700;
 }
@@ -365,7 +365,7 @@
 }
 
 .details-field > strong {
-  color: #263a33;
+  color: #102E64;
   font-size: 12px;
   line-height: 1.5;
   font-weight: 600;
@@ -380,7 +380,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #063d32 !important;
+  color: #0C224B !important;
 }
 
 .company-value svg {
@@ -394,9 +394,9 @@
 .resume-details-box {
   min-height: 76px;
   padding: 12px;
-  border: 1px solid #e4ece9;
+  border: 1px solid #E4ECEC;
   border-radius: 11px;
-  background: #f8fbfa;
+  background: #F8FBFB;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -408,8 +408,8 @@
   height: 48px;
   min-width: 43px;
   border-radius: 7px;
-  background: #eaf3f0;
-  color: #063d32;
+  background: #EAF3F3;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -426,7 +426,7 @@
 }
 
 .resume-file-info strong {
-  color: #263a33;
+  color: #102E64;
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
@@ -448,7 +448,7 @@
   min-height: 35px;
   padding: 0 11px;
   border-radius: 8px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   text-decoration: none;
   font-size: 11px;
@@ -457,15 +457,15 @@
 }
 
 .resume-open-btn:hover {
-  background: #095545;
+  background: #102D62;
 }
 
 .no-resume {
   min-height: 70px;
   padding: 14px;
-  border: 1px dashed #d8e4df;
+  border: 1px dashed #D8E4E4;
   border-radius: 10px;
-  background: #fafcfb;
+  background: #FAFCFC;
   color: #8a9893;
   display: flex;
   align-items: center;
@@ -486,14 +486,14 @@
   min-height: 100px;
   padding: 16px;
   border-radius: 10px;
-  background: #f8fbfa;
-  border: 1px solid #e6eeeb;
+  background: #F8FBFB;
+  border: 1px solid #E6EEEE;
   box-sizing: border-box;
 }
 
 .cover-letter-content p {
   margin: 0;
-  color: #4c5e57;
+  color: #09767B;
   font-size: 13px;
   line-height: 1.75;
   white-space: pre-wrap;
@@ -513,9 +513,9 @@
   width: 100%;
   margin-top: 18px;
   padding: 18px 20px;
-  border: 1px solid #dfeae6;
+  border: 1px solid #DFEAEA;
   border-radius: 13px;
-  background: #edf5f2;
+  background: #EDF5F5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -531,7 +531,7 @@
 }
 
 .application-footer-text strong {
-  color: #263a33;
+  color: #102E64;
   font-size: 13px;
   font-weight: 700;
 }
@@ -564,30 +564,30 @@
 
 .footer-email-btn {
   background: #ffffff;
-  color: #063d32;
-  border: 1px solid #d5e3de;
+  color: #0C224B;
+  border: 1px solid #D5E3E3;
 }
 
 .footer-email-btn:hover {
-  background: #f6faf8;
+  background: #F6FAFA;
 }
 
 .footer-call-btn {
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
 }
 
 .footer-call-btn:hover {
-  background: #095545;
+  background: #102D62;
 }
 
 .footer-whatsapp-btn {
-  background: #198754;
+  background: #113069;
   color: #ffffff;
 }
 
 .footer-whatsapp-btn:hover {
-  background: #157347;
+  background: #113069;
 }
 
 /* =========================================================
@@ -608,7 +608,7 @@
 
 .application-details-loading h3 {
   margin: 14px 0 5px;
-  color: #263a33;
+  color: #102E64;
   font-size: 17px;
 }
 
@@ -619,7 +619,7 @@
 }
 
 .application-details-loader-icon {
-  color: #063d32;
+  color: #0C224B;
   animation: applicationSpin 1s linear infinite;
 }
 
@@ -643,8 +643,8 @@
   width: 66px;
   height: 66px;
   border-radius: 16px;
-  background: #edf4f1;
-  color: #063d32;
+  background: #EDF4F4;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -653,7 +653,7 @@
 
 .application-details-error h2 {
   margin: 0 0 7px;
-  color: #263a33;
+  color: #102E64;
   font-size: 19px;
 }
 
@@ -691,22 +691,22 @@
 
 .application-retry-btn {
   border: none;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
 }
 
 .application-retry-btn:hover {
-  background: #095545;
+  background: #102D62;
 }
 
 .application-back-error-btn {
-  border: 1px solid #d7e3df;
+  border: 1px solid #D7E3E3;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 }
 
 .application-back-error-btn:hover {
-  background: #f6faf8;
+  background: #F6FAFA;
 }
 
 /* =========================================================
@@ -890,24 +890,24 @@
 }
 /* new look: application details */
 .admin-layout .application-details-page { font-size: 13px; color: #10243f; background: #ffffff; }
-.admin-layout .application-back-btn { padding: 10px 14px; border: 1px solid #cfe6da; border-radius: 10px; background: #fff; color: #09452e; }
-.admin-layout .application-details-header { padding: 22px; border: 0; border-radius: 20px; background: linear-gradient(120deg, #063d32, #17805a); box-shadow: 0 16px 36px rgba(9,69,46,.22); }
+.admin-layout .application-back-btn { padding: 10px 14px; border: 1px solid #CFE5E6; border-radius: 10px; background: #fff; color: #0E2755; }
+.admin-layout .application-details-header { padding: 22px; border: 0; border-radius: 20px; background: linear-gradient(120deg, #0C224B, #113069); box-shadow: 0 16px 36px rgba(14,39,85,.22); }
 .admin-layout .candidate-header-text h1, .admin-layout .candidate-header-text h1 ~ *, .admin-layout .candidate-header-text strong, .admin-layout .candidate-header-text svg, .admin-layout .details-eyebrow, .admin-layout .application-status-control label { color: #fff; }
 .admin-layout .candidate-header-text h1 { font-size: 20px; }
-.admin-layout .candidate-large-avatar { background: #eaf5ef; color: #09452e; border-radius: 50%; }
-.admin-layout .application-status-select-wrapper select { border: 0; border-radius: 10px; background: #fff; color: #09452e; font-size: 13px; }
-.admin-layout .contact-action { border: 1px solid #cfe6da; border-radius: 14px; background: #eaf5ef; transition: transform .25s, box-shadow .25s; }
-.admin-layout .contact-action:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(9,69,46,.14); }
-.admin-layout .details-card { border: 1px solid #cfe6da; border-radius: 18px; background: linear-gradient(145deg, #f3fbf7, #e2f2ea); box-shadow: 0 8px 24px rgba(9,69,46,.07); animation: ad-rise .5s ease backwards; }
+.admin-layout .candidate-large-avatar { background: #EAF5F5; color: #0E2755; border-radius: 50%; }
+.admin-layout .application-status-select-wrapper select { border: 0; border-radius: 10px; background: #fff; color: #0E2755; font-size: 13px; }
+.admin-layout .contact-action { border: 1px solid #CFE5E6; border-radius: 14px; background: #EAF5F5; transition: transform .25s, box-shadow .25s; }
+.admin-layout .contact-action:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(14,39,85,.14); }
+.admin-layout .details-card { border: 1px solid #CFE5E6; border-radius: 18px; background: linear-gradient(145deg, #F3FBFB, #E2F1F2); box-shadow: 0 8px 24px rgba(14,39,85,.07); animation: ad-rise .5s ease backwards; }
 .admin-layout .details-card:nth-child(2) { animation-delay: .08s; }
 .admin-layout .details-card:nth-child(3) { animation-delay: .16s; }
 .admin-layout .details-card:nth-child(n+4) { animation-delay: .24s; }
-.admin-layout .details-card-header h2 { font-size: 15px; color: #09452e; }
-.admin-layout .details-section-icon { border-radius: 12px; background: #09452e; color: #fff; }
+.admin-layout .details-card-header h2 { font-size: 15px; color: #0E2755; }
+.admin-layout .details-section-icon { border-radius: 12px; background: #0E2755; color: #fff; }
 .admin-layout .details-field { padding: 10px 12px; border: 0; border-radius: 10px; background: #fff; min-width: 0; overflow-wrap: anywhere; }
 .admin-layout .details-field > strong { font-size: 13px; }
-.admin-layout .resume-details-box, .admin-layout .cover-letter-content, .admin-layout .application-details-footer { border: 1px solid #cfe6da; border-radius: 14px; background: #fff; }
-.admin-layout .resume-open-btn { border-radius: 10px; background: #09452e; color: #fff; }
+.admin-layout .resume-details-box, .admin-layout .cover-letter-content, .admin-layout .application-details-footer { border: 1px solid #CFE5E6; border-radius: 14px; background: #fff; }
+.admin-layout .resume-open-btn { border-radius: 10px; background: #0E2755; color: #fff; }
 @keyframes ad-rise { from { opacity: 0; transform: translateY(16px); } }
 @media (max-width: 700px) {
   .admin-layout .application-details-header { flex-direction: column; align-items: stretch; padding: 16px; }

@@ -64,7 +64,7 @@ const EmployeeJobDetails = () => {
   }, []);
 
   const employeeName =
-    employee?.name || "Employee";
+    employee?.name || "Agent";
 
   // =========================================
   // FETCH JOB DETAILS

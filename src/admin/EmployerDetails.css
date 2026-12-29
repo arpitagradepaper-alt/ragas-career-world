@@ -5,7 +5,7 @@
 .employee-details-page {
   min-height: 100vh;
   padding: 32px;
-  background: #f5f8f7;
+  background: #F5F8F8;
   box-sizing: border-box;
   color: #1f2937;
 }
@@ -25,7 +25,7 @@
   gap: 8px;
   border: none;
   background: transparent;
-  color: #063d32;
+  color: #0C224B;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -35,7 +35,7 @@
 }
 
 .back-btn:hover {
-  color: #0b6b59;
+  color: #113069;
   transform: translateX(-2px);
 }
 
@@ -44,10 +44,10 @@
   align-items: center;
   gap: 18px;
   background: #ffffff;
-  border: 1px solid #e5ebe8;
+  border: 1px solid #E5EBEB;
   border-radius: 16px;
   padding: 24px 28px;
-  box-shadow: 0 4px 18px rgba(6, 61, 50, 0.06);
+  box-shadow: 0 4px 18px rgba(12, 34, 75, 0.06);
 }
 
 .employee-avatar-large {
@@ -55,7 +55,7 @@
   height: 68px;
   min-width: 68px;
   border-radius: 16px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -66,7 +66,7 @@
   margin: 0 0 5px;
   font-size: 25px;
   font-weight: 700;
-  color: #16342e;
+  color: #0D2551;
 }
 
 .employee-header-content p {
@@ -85,8 +85,8 @@
 }
 
 .employee-status.active {
-  background: #e8f7ef;
-  color: #16804a;
+  background: #E8F7F7;
+  color: #113069;
 }
 
 .employee-status.inactive {
@@ -112,10 +112,10 @@
 
 .employee-details-card {
   background: #ffffff;
-  border: 1px solid #e5ebe8;
+  border: 1px solid #E5EBEB;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 18px rgba(6, 61, 50, 0.05);
+  box-shadow: 0 4px 18px rgba(12, 34, 75, 0.05);
 }
 
 .card-title {
@@ -124,18 +124,18 @@
   gap: 10px;
   padding-bottom: 18px;
   margin-bottom: 4px;
-  border-bottom: 1px solid #edf1ef;
+  border-bottom: 1px solid #EDF1F1;
 }
 
 .card-title svg {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .card-title h2 {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  color: #16342e;
+  color: #0D2551;
 }
 
 /* =========================================================
@@ -160,8 +160,8 @@
   height: 40px;
   min-width: 40px;
   border-radius: 10px;
-  background: #edf6f3;
-  color: #063d32;
+  background: #EDF6F6;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -183,7 +183,7 @@
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #25332f;
+  color: #0F2A5D;
   word-break: break-word;
 }
 
@@ -197,7 +197,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-details-loading p {
@@ -229,15 +229,15 @@
   margin: 100px auto;
   padding: 40px;
   background: #ffffff;
-  border: 1px solid #e5ebe8;
+  border: 1px solid #E5EBEB;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 18px rgba(6, 61, 50, 0.06);
+  box-shadow: 0 4px 18px rgba(12, 34, 75, 0.06);
 }
 
 .employee-details-error h2 {
   margin: 0 0 10px;
-  color: #16342e;
+  color: #0D2551;
   font-size: 22px;
 }
 
@@ -255,7 +255,7 @@
   padding: 11px 18px;
   border: none;
   border-radius: 8px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -264,7 +264,7 @@
 }
 
 .back-employees-btn:hover {
-  background: #0b6b59;
+  background: #113069;
 }
 
 /* =========================================================
@@ -374,7 +374,7 @@
   align-items: center;
   gap: 10px;
   padding: 0 13px;
-  border: 1px solid #dce5e1;
+  border: 1px solid #DCE5E5;
   border-radius: 9px;
   background: #ffffff;
   transition: border-color 0.2s ease,
@@ -382,8 +382,8 @@
 }
 
 .password-input-wrapper:focus-within {
-  border-color: #063d32;
-  box-shadow: 0 0 0 3px rgba(6, 61, 50, 0.08);
+  border-color: #0C224B;
+  box-shadow: 0 0 0 3px rgba(12, 34, 75, 0.08);
 }
 
 .password-input-wrapper > svg {
@@ -418,7 +418,7 @@
 }
 
 .password-toggle:hover {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .save-password-btn {
@@ -431,7 +431,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 8px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -440,7 +440,7 @@
 }
 
 .save-password-btn:hover {
-  background: #0b6b59;
+  background: #113069;
 }
 
 .save-password-btn:disabled {
@@ -456,7 +456,7 @@
 
 .password-success {
   margin: 10px 0 0;
-  color: #16804a;
+  color: #113069;
   font-size: 13px;
   font-weight: 500;
 }

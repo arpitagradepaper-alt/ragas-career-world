@@ -11,7 +11,7 @@
 
 .logs-heading p {
   margin: 0 0 7px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -43,7 +43,7 @@
 }
 
 .export-btn:hover {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 /* STATS */
@@ -147,7 +147,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 5px;
-  background: #0d3029;
+  background: #0B2046;
   color: white;
   font-size: 11px;
   font-weight: 600;
@@ -208,19 +208,19 @@
 }
 
 .log-status.resolved {
-  background: #edf6f1;
-  color: #287052;
+  background: #EDF6F6;
+  color: #113069;
 }
 
 .log-status.live {
-  background: #fff6df;
-  color: #9b741f;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .view-log-btn {
   border: none;
   background: transparent;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -261,9 +261,9 @@
 }
 
 .logs-pagination button.active-page {
-  background: #0d3029;
+  background: #0B2046;
   color: white;
-  border-color: #0d3029;
+  border-color: #0B2046;
 }
 
 /* RESPONSIVE */

@@ -2,7 +2,7 @@
 .user-login-page {
   min-height: 100vh;
   display: flex;
-  background: #f5f7f6;
+  background: #F5F7F7;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -13,7 +13,7 @@
 .user-login-left {
   width: 48%;
   min-height: 100vh;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   padding: 48px 60px;
   display: flex;
@@ -130,7 +130,7 @@
   background: #ffffff;
   padding: 42px;
   border-radius: 18px;
-  box-shadow: 0 20px 60px rgba(13, 48, 41, 0.1);
+  box-shadow: 0 20px 60px rgba(11, 32, 70, 0.1);
   box-sizing: border-box;
 }
 
@@ -138,7 +138,7 @@
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -149,7 +149,7 @@
 
 .user-login-card-eyebrow {
   margin: 0 0 8px;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -158,7 +158,7 @@
 .user-login-card h2 {
   margin: 0;
   font-size: 34px;
-  color: #17211f;
+  color: #0B1E42;
   font-weight: 700;
 }
 
@@ -194,7 +194,7 @@
 .user-login-field label {
   display: block;
   margin-bottom: 8px;
-  color: #26322f;
+  color: #0F2A5D;
   font-size: 13px;
   font-weight: 600;
 }
@@ -207,15 +207,15 @@
   border-radius: 8px;
   outline: none;
   font-size: 14px;
-  color: #1d2926;
+  color: #0D234E;
   background: #ffffff;
   box-sizing: border-box;
   transition: 0.2s ease;
 }
 
 .user-login-field input:focus {
-  border-color: #0d3029;
-  box-shadow: 0 0 0 3px rgba(13, 48, 41, 0.08);
+  border-color: #0B2046;
+  box-shadow: 0 0 0 3px rgba(11, 32, 70, 0.08);
 }
 
 .user-login-field input::placeholder {
@@ -242,7 +242,7 @@
   transform: translateY(-50%);
   border: none;
   background: transparent;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -272,7 +272,7 @@
 .user-login-remember input {
   width: auto;
   height: auto;
-  accent-color: #0d3029;
+  accent-color: #0B2046;
   cursor: pointer;
 }
 
@@ -280,7 +280,7 @@
   border: none;
   background: none;
   padding: 0;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -295,7 +295,7 @@
   height: 50px;
   border: none;
   border-radius: 8px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -308,7 +308,7 @@
 }
 
 .user-login-btn:hover {
-  background: #16453b;
+  background: #102C60;
   transform: translateY(-1px);
 }
 
@@ -342,7 +342,7 @@
   border: none;
   background: none;
   padding: 0;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -362,7 +362,7 @@
 .user-login-admin button {
   border: none;
   background: none;
-  color: #0d3029;
+  color: #0B2046;
   font-weight: 700;
   cursor: pointer;
   margin-left: 5px;

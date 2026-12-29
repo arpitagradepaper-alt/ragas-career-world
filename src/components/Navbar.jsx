@@ -714,6 +714,13 @@ function Navbar() {
         }`}
       >
 
+        {isUserLoggedIn && (
+          <div className="mobile-profile">
+            <b>{userName.charAt(0).toUpperCase()}</b>
+            <div><strong>{userName}</strong><small>Job Seeker</small></div>
+          </div>
+        )}
+
         {/* HOME */}
 
         <a

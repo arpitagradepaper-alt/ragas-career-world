@@ -59,7 +59,7 @@ function PartnerLayout() {
     partner?.companyName || "Partner";
 
   return (
-    <div className="partner-layout">
+    <div className="partner-layout"><PartnerApp onLogout={handleLogout} />
 
       {/* =====================================================
           MOBILE TOP BAR
@@ -283,8 +283,7 @@ function PartnerLayout() {
             </p>
 
             <h1>
-              Welcome,{" "}
-              {partnerEmail}
+              Welcome, {String(partnerEmail).split("@")[0]}
             </h1>
 
           </div>
@@ -320,3 +319,6 @@ function PartnerLayout() {
 }
 
 export default PartnerLayout;
+import "./partner-theme.css";
+
+import PartnerApp from "./PartnerApp";

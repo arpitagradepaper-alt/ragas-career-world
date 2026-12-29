@@ -25,7 +25,7 @@
 .contact-eyebrow {
   margin: 0 0 10px;
 
-  color: #a77a2c;
+  color: #09767B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -100,7 +100,7 @@
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 .contact-submit {
@@ -110,10 +110,10 @@
 
   padding: 0 19px;
 
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 4px;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 
   font-size: 10px;
@@ -125,7 +125,7 @@
 }
 
 .contact-submit:hover {
-  background: #b99143;
+  background: #0FA1A3;
   transform: translateY(-1px);
 }
 
@@ -220,7 +220,7 @@
 }
 
 .phone-email-btn:hover {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
   color: #10243f;
 }
 
@@ -264,7 +264,7 @@
 }
 
 .contact-bottom-strip strong {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 11px;
 }
 

@@ -4,9 +4,9 @@ import { ArrowLeft, Mail, Phone, MessageCircle, Copy } from "lucide-react";
 import "./Applications.css";
 
 const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/contact`;
-const card = { marginTop: 16, padding: 20, border: "1px solid #cfe6da", borderRadius: 16, background: "#fff" };
+const card = { marginTop: 16, padding: 20, border: "1px solid #CFE5E6", borderRadius: 16, background: "#fff" };
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 };
-const box = { padding: "12px 14px", borderRadius: 12, background: "#eaf5ef", overflowWrap: "anywhere" };
+const box = { padding: "12px 14px", borderRadius: 12, background: "#EAF5F5", overflowWrap: "anywhere" };
 
 export default function ContactMessageDetails() {
   const { id } = useParams();
@@ -70,7 +70,7 @@ export default function ContactMessageDetails() {
         {data.email && <button type="button" onClick={copy}><Copy size={16} /> {copied ? "Copied" : "Copy Email"}</button>}
         {digits && <button type="button" onClick={() => { window.location.href = `tel:${data.phone}`; }}><Phone size={16} /> Call</button>}
         {digits && <button type="button" onClick={() => window.open(`https://wa.me/${whatsapp}`, "_blank", "noopener")}><MessageCircle size={16} /> WhatsApp</button>}
-        {data.email && <button type="button" style={{ background: "#09452e", color: "#fff" }} onClick={() => { window.location.href = `mailto:${data.email}`; }}><Mail size={16} /> Reply by Email</button>}
+        {data.email && <button type="button" style={{ background: "#0E2755", color: "#fff" }} onClick={() => { window.location.href = `mailto:${data.email}`; }}><Mail size={16} /> Reply by Email</button>}
       </div>
     </div>
   );

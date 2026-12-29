@@ -38,7 +38,7 @@
 
 .employee-candidate-details-eyebrow {
   margin: 18px 0 0 !important;
-  color: #063d32 !important;
+  color: #0C224B !important;
   font-size: 11px !important;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -48,8 +48,8 @@
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,9 +63,9 @@
 ========================================= */
 
 .employee-candidate-back-btn {
-  border: 1px solid #d9e2df;
+  border: 1px solid #D9E2E2;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   border-radius: 8px;
   padding: 9px 13px;
   display: inline-flex;
@@ -78,8 +78,8 @@
 }
 
 .employee-candidate-back-btn:hover {
-  background: #f2f7f5;
-  border-color: #c8d7d2;
+  background: #F2F7F7;
+  border-color: #C8D7D7;
 }
 
 /* =========================================
@@ -127,8 +127,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,7 +167,7 @@
 .employee-candidate-status-control select {
   width: 100%;
   height: 44px;
-  border: 1px solid #dfe5e3;
+  border: 1px solid #DFE5E5;
   border-radius: 9px;
   background: #ffffff;
   padding: 0 12px;
@@ -178,8 +178,8 @@
 }
 
 .employee-candidate-status-control select:focus {
-  border-color: #063d32;
-  box-shadow: 0 0 0 3px rgba(6, 61, 50, 0.08);
+  border-color: #0C224B;
+  box-shadow: 0 0 0 3px rgba(12, 34, 75, 0.08);
 }
 
 .employee-candidate-status-control select:disabled {
@@ -200,9 +200,9 @@
 }
 
 .employee-candidate-details-message.success {
-  background: #e8f6ed;
-  color: #2b7047;
-  border: 1px solid #cce8d5;
+  background: #E8F6F6;
+  color: #113069;
+  border: 1px solid #CCE7E8;
 }
 
 .employee-candidate-details-message.error {
@@ -254,7 +254,7 @@
 }
 
 .employee-candidate-info-item > svg {
-  color: #063d32;
+  color: #0C224B;
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -293,8 +293,8 @@
   align-items: center;
   padding: 7px 11px;
   border-radius: 20px;
-  background: #e8f2ef;
-  color: #063d32;
+  background: #E8F2F2;
+  color: #0C224B;
   font-size: 11px;
   font-weight: 600;
 }
@@ -316,7 +316,7 @@
 .employee-candidate-cover-letter {
   padding: 15px;
   border-radius: 10px;
-  background: #f8faf9;
+  background: #F8FAFA;
   border: 1px solid #edf0ef;
 }
 
@@ -369,7 +369,7 @@
   gap: 7px;
   padding: 10px 14px;
   border-radius: 8px;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   text-decoration: none;
   font-size: 12px;
@@ -378,7 +378,7 @@
 }
 
 .employee-candidate-resume-btn:hover {
-  background: #0a5949;
+  background: #112F67;
 }
 
 /* =========================================
@@ -395,8 +395,8 @@
 }
 
 .employee-candidate-action-btn {
-  border: 1px solid #d9e2df;
-  background: #063d32;
+  border: 1px solid #D9E2E2;
+  background: #0C224B;
   color: #ffffff;
   border-radius: 8px;
   padding: 10px 15px;
@@ -412,16 +412,16 @@
 }
 
 .employee-candidate-action-btn:hover {
-  background: #0a5949;
+  background: #112F67;
 }
 
 .employee-candidate-action-btn.secondary {
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-candidate-action-btn.secondary:hover {
-  background: #f2f7f5;
+  background: #F2F7F7;
 }
 
 /* =========================================
@@ -435,7 +435,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-candidate-details-loading h2 {
@@ -469,7 +469,7 @@
 }
 
 .employee-candidate-details-error > svg {
-  color: #063d32;
+  color: #0C224B;
   margin-bottom: 10px;
 }
 
@@ -487,7 +487,7 @@
 
 .employee-candidate-details-error button {
   border: none;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   border-radius: 8px;
   padding: 10px 16px;
@@ -497,7 +497,7 @@
 }
 
 .employee-candidate-details-error button:hover {
-  background: #0a5949;
+  background: #112F67;
 }
 
 /* =========================================

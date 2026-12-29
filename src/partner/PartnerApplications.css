@@ -17,7 +17,7 @@
 
 .partner-applications-eyebrow {
   margin: 0 0 7px;
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -25,7 +25,7 @@
 
 .partner-applications-header h2 {
   margin: 0;
-  color: #17201d;
+  color: #0B1E41;
   font-size: 32px;
   font-weight: 700;
 }
@@ -69,18 +69,18 @@
   background: #ffffff;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(13, 48, 41, 0.04);
+  box-shadow: 0 2px 10px rgba(11, 32, 70, 0.04);
   transition: 0.2s ease;
 }
 
 .partner-application-summary-card:hover {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
   transform: translateY(-1px);
 }
 
 .partner-application-summary-card.active {
-  border-color: #0d3029;
-  box-shadow: 0 0 0 1px #0d3029;
+  border-color: #0B2046;
+  box-shadow: 0 0 0 1px #0B2046;
 }
 
 .partner-application-summary-card span {
@@ -91,7 +91,7 @@
 }
 
 .partner-application-summary-card strong {
-  color: #17201d;
+  color: #0B1E41;
   font-size: 25px;
   font-weight: 700;
 }
@@ -109,7 +109,7 @@
   border: 1px solid #e6e9e7;
   border-radius: 11px;
   background: #ffffff;
-  box-shadow: 0 2px 10px rgba(13, 48, 41, 0.03);
+  box-shadow: 0 2px 10px rgba(11, 32, 70, 0.03);
 }
 
 .partner-application-search {
@@ -126,8 +126,8 @@
 }
 
 .partner-application-search:focus-within {
-  border-color: #0d3029;
-  box-shadow: 0 0 0 3px rgba(13, 48, 41, 0.07);
+  border-color: #0B2046;
+  box-shadow: 0 0 0 3px rgba(11, 32, 70, 0.07);
 }
 
 .partner-application-search input {
@@ -135,7 +135,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #29332f;
+  color: #102C61;
   font-family: inherit;
   font-size: 13px;
 }
@@ -157,7 +157,7 @@
 }
 
 .partner-application-filter:focus-within {
-  border-color: #0d3029;
+  border-color: #0B2046;
 }
 
 .partner-application-filter select {
@@ -185,8 +185,8 @@
 }
 
 .partner-clear-filters:hover {
-  background: #f5f7f6;
-  color: #0d3029;
+  background: #F5F7F7;
+  color: #0B2046;
 }
 
 /* =========================
@@ -206,7 +206,7 @@
 
 .partner-results-heading h3 {
   margin: 0;
-  color: #17201d;
+  color: #0B1E41;
   font-size: 17px;
 }
 
@@ -234,13 +234,13 @@
   border: 1px solid #e5e9e7;
   border-radius: 11px;
   background: #ffffff;
-  box-shadow: 0 2px 9px rgba(13, 48, 41, 0.035);
+  box-shadow: 0 2px 9px rgba(11, 32, 70, 0.035);
   transition: 0.2s ease;
 }
 
 .partner-application-card:hover {
   border-color: #d6ddd9;
-  box-shadow: 0 5px 16px rgba(13, 48, 41, 0.07);
+  box-shadow: 0 5px 16px rgba(11, 32, 70, 0.07);
 }
 
 .partner-application-avatar {
@@ -248,8 +248,8 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #edf4f1;
-  color: #0d3029;
+  background: #EDF4F4;
+  color: #0B2046;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,7 +271,7 @@
 
 .partner-application-top h4 {
   margin: 0;
-  color: #202a26;
+  color: #0D2551;
   font-size: 14px;
   font-weight: 700;
 }
@@ -294,8 +294,8 @@
 }
 
 .partner-status-pending {
-  background: #fff5df;
-  color: #956e25;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .partner-status-shortlisted {
@@ -309,18 +309,18 @@
 }
 
 .partner-status-hired {
-  background: #e9f6ee;
-  color: #277044;
+  background: #E9F6F6;
+  color: #113069;
 }
 
 .partner-status-selected {
-  background: #e9f6ee;
-  color: #277044;
+  background: #E9F6F6;
+  color: #113069;
 }
 
 .partner-status-approved {
-  background: #e9f6ee;
-  color: #277044;
+  background: #E9F6F6;
+  color: #113069;
 }
 
 /* =========================
@@ -344,7 +344,7 @@
 }
 
 .partner-application-meta svg {
-  color: #9a6f25;
+  color: #09767B;
 }
 
 /* =========================
@@ -358,7 +358,7 @@
   border: 1px solid #d8dfdc;
   border-radius: 7px;
   background: #ffffff;
-  color: #0d3029;
+  color: #0B2046;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -370,8 +370,8 @@
 }
 
 .partner-view-application-btn:hover {
-  border-color: #0d3029;
-  background: #0d3029;
+  border-color: #0B2046;
+  background: #0B2046;
   color: #ffffff;
 }
 
@@ -397,8 +397,8 @@
   height: 58px;
   margin-bottom: 15px;
   border-radius: 50%;
-  background: #edf4f1;
-  color: #0d3029;
+  background: #EDF4F4;
+  color: #0B2046;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -406,7 +406,7 @@
 
 .partner-applications-empty h3 {
   margin: 0 0 6px;
-  color: #27312d;
+  color: #0F2A5D;
   font-size: 17px;
 }
 
@@ -421,7 +421,7 @@
   padding: 0 15px;
   border: none;
   border-radius: 7px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -429,7 +429,7 @@
 }
 
 .partner-applications-empty button:hover {
-  background: #16483e;
+  background: #102D62;
 }
 
 /* =========================
@@ -443,13 +443,13 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #0d3029;
+  color: #0B2046;
   padding: 30px;
 }
 
 .partner-applications-state h3 {
   margin: 15px 0 6px;
-  color: #17201d;
+  color: #0B1E41;
   font-size: 20px;
 }
 

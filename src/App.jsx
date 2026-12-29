@@ -372,7 +372,7 @@ function PublicWebsite() {
   const location = useLocation();
 
   const hidePublicShell =
-    location.pathname === "/user-login" ||
+    location.pathname === "/user-login" || location.pathname === "/partner-login" ||
     location.pathname === "/user-registration";
 
   return (

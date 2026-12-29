@@ -45,12 +45,12 @@ const EmployeeDashboard = () => {
   const employeeName =
     dashboardData?.employee?.name ||
     employee?.name ||
-    "Employee";
+    "Agent";
 
   const employeeDesignation =
     dashboardData?.employee?.designation ||
     employee?.designation ||
-    "Recruitment Employee";
+    "Recruitment Agent";
 
   /* =====================================================
      FETCH DASHBOARD DATA

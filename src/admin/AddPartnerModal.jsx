@@ -704,7 +704,7 @@ function AddPartnerModal({
                 border: "none",
                 borderRadius: "8px",
                 background:
-                  "#0d3029",
+                  "#0B2046",
                 color: "#ffffff",
                 cursor: loading
                   ? "not-allowed"

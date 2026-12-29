@@ -32,7 +32,7 @@
 .upload-eyebrow {
   margin: 0 0 11px;
 
-  color: #a77a2c;
+  color: #09767B;
 
   font-size: 12px;
   font-weight: 700;
@@ -91,10 +91,10 @@
   justify-content: center;
   gap: 7px;
 
-  border: 1px dashed #c8b98d;
+  border: 1px dashed #0FA1A3;
   border-radius: 5px;
 
-  background: #fcfbf7;
+  background: #F7FCFC;
 
   color: #263b4d;
 
@@ -162,7 +162,7 @@
 }
 
 .form-field input:focus {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 
@@ -181,10 +181,10 @@
 
   padding: 0 22px;
 
-  border: 1px solid #c9a254;
+  border: 1px solid #0FA1A3;
   border-radius: 5px;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 
   font-size: 12px;
@@ -196,7 +196,7 @@
 }
 
 .submit-resume-btn:hover {
-  background: #b99143;
+  background: #0FA1A3;
   transform: translateY(-1px);
 }
 
@@ -228,7 +228,7 @@
 }
 
 .upload-resume-strip strong {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 11px;
 }
 

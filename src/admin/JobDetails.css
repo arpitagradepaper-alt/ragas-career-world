@@ -24,7 +24,7 @@
   gap: 8px;
   border: none;
   background: transparent;
-  color: #244b45;
+  color: #113069;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -46,8 +46,8 @@
   width: 60px;
   height: 60px;
   border-radius: 14px;
-  background: #e7f0ee;
-  color: #244b45;
+  background: #E7F0F0;
+  color: #113069;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +64,7 @@
 .job-details-title-area h1 {
   margin: 0;
   font-size: 30px;
-  color: #172b27;
+  color: #0C224A;
 }
 
 .job-details-company {
@@ -116,7 +116,7 @@
   gap: 9px;
   margin: 0 0 16px;
   font-size: 19px;
-  color: #172b27;
+  color: #0C224A;
 }
 
 .job-description-text {
@@ -147,18 +147,18 @@
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
-  background: #fff4df;
-  color: #9a6700;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .job-status.approved {
-  background: #e9f8ef;
-  color: #16704a;
+  background: #E9F8F8;
+  color: #113069;
 }
 
 .job-status.pending {
-  background: #fff4df;
-  color: #9a6700;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .job-status.rejected {
@@ -172,7 +172,7 @@
   gap: 13px;
   padding: 15px 0;
   border-bottom: 1px solid #f0f1f2;
-  color: #244b45;
+  color: #113069;
 }
 
 .job-info-item:last-child {
@@ -192,7 +192,7 @@
 
 .job-info-item strong {
   font-size: 14px;
-  color: #263b37;
+  color: #102E65;
   font-weight: 600;
 }
 

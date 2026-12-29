@@ -5,7 +5,7 @@ import logo from "../assets/ragas-logo-new.png";
 import "./AdminApp.css";
 
 const tabs = [["/admin", <LayoutDashboard size={20} />, "Home"], ["/admin/applications", <FileText size={20} />, "Apps"], ["/admin/jobs", <Briefcase size={20} />, "Jobs"], ["/admin/candidates", <Users size={20} />, "People"]];
-const more = [["/admin/employers", "Agents"], ["/admin/partners", "Partners"], ["/admin/contact-messages", "Contact Messages"], ["/", "View Website"]];
+const more = [["/admin/resumes", "Resumes"], ["/admin/employers", "Agents"], ["/admin/partners", "Partners"], ["/admin/contact-messages", "Contact Messages"], ["/", "View Website"]];
 
 export default function AdminApp({ onLogout }) {
   const [splash, setSplash] = useState(() => sessionStorage.getItem("ragasSplash") !== localStorage.getItem("ragasAdminToken"));

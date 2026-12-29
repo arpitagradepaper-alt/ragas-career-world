@@ -1,7 +1,7 @@
 .contact-details-page {
   padding: 32px;
   min-height: 100vh;
-  background: #f6f8f7;
+  background: #F6F8F8;
 }
 
 .contact-details-header {
@@ -14,7 +14,7 @@
   gap: 8px;
   border: none;
   background: transparent;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -28,7 +28,7 @@
 
 .contact-details-header h1 {
   margin: 0;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 30px;
 }
 
@@ -59,7 +59,7 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -68,7 +68,7 @@
 
 .contact-profile h2 {
   margin: 0;
-  color: #17211e;
+  color: #0B1E42;
   font-size: 22px;
 }
 
@@ -96,8 +96,8 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #eef5f2;
-  color: #0d3029;
+  background: #EEF5F5;
+  color: #0B2046;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,7 +113,7 @@
 
 .contact-info-item p {
   margin: 0;
-  color: #202825;
+  color: #0D244F;
   font-size: 14px;
   font-weight: 600;
   word-break: break-word;
@@ -128,7 +128,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #0d3029;
+  color: #0B2046;
   margin-bottom: 14px;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .message-box {
-  background: #f8faf9;
+  background: #F8FAFA;
   border: 1px solid #e5e9e7;
   border-radius: 12px;
   padding: 20px;
@@ -164,7 +164,7 @@
 }
 
 .details-error h2 {
-  color: #0d3029;
+  color: #0B2046;
 }
 
 .details-error p {
@@ -179,7 +179,7 @@
   padding: 11px 18px;
   border: none;
   border-radius: 8px;
-  background: #0d3029;
+  background: #0B2046;
   color: white;
   cursor: pointer;
 }

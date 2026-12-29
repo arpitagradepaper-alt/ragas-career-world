@@ -1,3 +1,4 @@
+import footerLogo from "../assets/ragas-logo.png";
 import {
   MapPin,
   Mail,
@@ -73,12 +74,7 @@ function Footer() {
         <div className="footer-brand">
 
           <div className="footer-logo">
-            <span className="footer-logo-mark">R</span>
-
-            <div>
-              <strong>RAGAS</strong>
-              <span>CAREER WORLD</span>
-            </div>
+            <img src={footerLogo} alt="RAGAS Career World" />
           </div>
 
           <p className="footer-description">
@@ -164,9 +160,6 @@ function Footer() {
 
          
 
-          <button onClick={() => scrollToSection("post-a-job")}>
-            Post a Job
-          </button>
 
           <button onClick={() => scrollToSection("partner-with-us")}>
             Partner With Us

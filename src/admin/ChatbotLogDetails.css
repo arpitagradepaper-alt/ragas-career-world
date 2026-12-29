@@ -24,7 +24,7 @@
   gap: 8px;
   border: none;
   background: transparent;
-  color: #244b45;
+  color: #113069;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -46,8 +46,8 @@
   width: 60px;
   height: 60px;
   border-radius: 15px;
-  background: #e7f0ee;
-  color: #244b45;
+  background: #E7F0F0;
+  color: #113069;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +64,7 @@
 .chat-log-title-area h1 {
   margin: 0;
   font-size: 30px;
-  color: #172b27;
+  color: #0C224A;
 }
 
 .chat-log-subtitle {
@@ -108,7 +108,7 @@
   padding-bottom: 18px;
   margin-bottom: 20px;
   border-bottom: 1px solid #eceeef;
-  color: #172b27;
+  color: #0C224A;
   font-size: 18px;
   font-weight: 700;
 }
@@ -145,8 +145,8 @@
 }
 
 .ai-avatar {
-  background: #e7f0ee;
-  color: #244b45;
+  background: #E7F0F0;
+  color: #113069;
 }
 
 .chat-log-message-content {
@@ -168,12 +168,12 @@
   border-radius: 12px;
   font-size: 14px;
   line-height: 1.65;
-  color: #394744;
+  color: #113069;
   white-space: pre-line;
 }
 
 .ai-bubble {
-  background: #f1f5f4;
+  background: #F1F5F5;
   border-top-left-radius: 4px;
 }
 
@@ -196,7 +196,7 @@
   padding-bottom: 16px;
   margin-bottom: 16px;
   border-bottom: 1px solid #eceeef;
-  color: #172b27;
+  color: #0C224A;
   font-size: 16px;
   font-weight: 700;
 }
@@ -216,13 +216,13 @@
 }
 
 .chat-log-status.resolved {
-  background: #e9f8ef;
-  color: #16704a;
+  background: #E9F8F8;
+  color: #113069;
 }
 
 .chat-log-status.live {
-  background: #fff4df;
-  color: #9a6700;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .chat-log-info-list {
@@ -254,7 +254,7 @@
 
 .chat-log-info-item strong {
   font-size: 14px;
-  color: #263b37;
+  color: #102E65;
   font-weight: 600;
   word-break: break-word;
 }

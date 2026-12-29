@@ -14,7 +14,7 @@
 
 .partner-jobs-eyebrow {
   margin: 0 0 7px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -54,8 +54,8 @@
 }
 
 .partner-post-job-button:hover {
-  background: #c9a254;
-  border-color: #c9a254;
+  background: #0FA1A3;
+  border-color: #0FA1A3;
   color: #10243f;
 }
 
@@ -89,13 +89,13 @@
 }
 
 .partner-job-search:focus-within {
-  border-color: #c9a254;
-  box-shadow: 0 0 0 3px rgba(201, 162, 84, 0.1);
+  border-color: #0FA1A3;
+  box-shadow: 0 0 0 3px rgba(15, 161, 163, 0.1);
 }
 
 .partner-job-search svg {
   flex-shrink: 0;
-  color: #a77a2c;
+  color: #09767B;
 }
 
 .partner-job-search input {
@@ -129,7 +129,7 @@
 }
 
 .partner-job-filter select:focus {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
 }
 
 /* COUNT */
@@ -145,7 +145,7 @@
 }
 
 .partner-jobs-count svg {
-  color: #a77a2c;
+  color: #09767B;
 }
 
 /* JOB LIST */
@@ -192,8 +192,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 7px;
-  background: #f4ead6;
-  color: #a77a2c;
+  background: #D7F2F3;
+  color: #09767B;
 }
 
 .partner-job-info {
@@ -237,7 +237,7 @@
 }
 
 .partner-job-meta svg {
-  color: #a77a2c;
+  color: #09767B;
 }
 
 /* STATUS */
@@ -252,13 +252,13 @@
 }
 
 .partner-status-active {
-  background: #e9f5ed;
-  color: #39734b;
+  background: #E9F5F5;
+  color: #09767B;
 }
 
 .partner-status-pending {
-  background: #fff6df;
-  color: #9a7324;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .partner-status-closed {
@@ -299,12 +299,12 @@
 }
 
 .partner-job-actions button:hover {
-  border-color: #c9a254;
+  border-color: #0FA1A3;
   color: #10243f;
 }
 
 .partner-job-actions button svg {
-  color: #a77a2c;
+  color: #09767B;
 }
 
 .partner-job-actions .partner-close-job-btn:hover {
@@ -339,8 +339,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #f4ead6;
-  color: #a77a2c;
+  background: #D7F2F3;
+  color: #09767B;
 }
 
 .partner-jobs-empty h3 {
@@ -376,8 +376,8 @@
 }
 
 .partner-jobs-empty button:hover {
-  background: #c9a254;
-  border-color: #c9a254;
+  background: #0FA1A3;
+  border-color: #0FA1A3;
   color: #10243f;
 }
 

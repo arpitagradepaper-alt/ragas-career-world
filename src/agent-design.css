@@ -1,0 +1,7 @@
+﻿body .employee-layout :is(.employee-jobs-empty,.employee-candidates-empty,.employee-empty-state){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:240px;padding:28px 18px;text-align:center}
+body .employee-layout :is(.employee-jobs-empty,.employee-candidates-empty,.employee-empty-state) :is(h3,p){margin:0}
+body .employee-layout .employee-jobs-empty button{margin-top:8px;padding:0 22px}
+body .employee-layout .employee-jobs-empty button svg{color:#fff!important;stroke:#fff!important;width:18px;height:18px;flex-shrink:0}
+body .employee-sidebar .employee-sidebar-profile{padding:12px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.08);border:0}
+body .employee-login-brand{height:64px;width:210px;border-radius:12px;background:#fff url("./assets/ragas-logo-new.png") center/82% auto no-repeat}
+body .employee-login-brand>*{display:none}

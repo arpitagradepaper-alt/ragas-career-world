@@ -13,7 +13,7 @@
 
 .resumes-heading p {
   margin: 0 0 7px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -144,7 +144,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 5px;
-  background: #0d3029;
+  background: #0B2046;
   color: #fff;
   font-size: 11px;
   font-weight: 600;
@@ -200,8 +200,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #edf2f0;
-  color: #0d3029;
+  background: #EDF2F2;
+  color: #0B2046;
   font-size: 10px;
   font-weight: 700;
 }
@@ -246,13 +246,13 @@
 }
 
 .resume-status.active {
-  background: #edf6f1;
-  color: #287052;
+  background: #EDF6F6;
+  color: #113069;
 }
 
 .resume-status.shortlisted {
-  background: #fff6df;
-  color: #9b741f;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .resume-status.placed {
@@ -270,7 +270,7 @@
 .resume-actions button {
   border: none;
   background: transparent;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -311,8 +311,8 @@
 }
 
 .resume-pagination .resume-page-active {
-  background: #0d3029;
-  border-color: #0d3029;
+  background: #0B2046;
+  border-color: #0B2046;
   color: #fff;
 }
 

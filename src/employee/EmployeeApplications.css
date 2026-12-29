@@ -5,7 +5,7 @@
 .employee-applications-page {
   width: 100%;
   min-height: 100vh;
-  background: #f5f8f7;
+  background: #F5F8F8;
   box-sizing: border-box;
 }
 
@@ -31,7 +31,7 @@
 
 .employee-jobs-header h1 {
   margin: 0 0 7px;
-  color: #12352f;
+  color: #0D244F;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
@@ -60,11 +60,11 @@
   height: 42px;
   padding: 0 16px;
 
-  border: 1px solid #d7e2df;
+  border: 1px solid #D7E2E2;
   border-radius: 9px;
 
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 
   font-size: 14px;
   font-weight: 600;
@@ -78,9 +78,9 @@
 }
 
 .employee-refresh-btn:hover:not(:disabled) {
-  background: #f1f7f5;
-  border-color: #b8cec8;
-  box-shadow: 0 4px 12px rgba(6, 61, 50, 0.08);
+  background: #F1F7F7;
+  border-color: #B8CDCE;
+  box-shadow: 0 4px 12px rgba(12, 34, 75, 0.08);
 }
 
 .employee-refresh-btn:active:not(:disabled) {
@@ -113,12 +113,12 @@
   padding: 18px;
 
   background: #ffffff;
-  border: 1px solid #e2ebe8;
+  border: 1px solid #E2EBEB;
   border-radius: 12px;
 
   box-sizing: border-box;
 
-  box-shadow: 0 3px 12px rgba(6, 61, 50, 0.04);
+  box-shadow: 0 3px 12px rgba(12, 34, 75, 0.04);
 }
 
 .employee-summary-icon {
@@ -131,8 +131,8 @@
   justify-content: center;
 
   border-radius: 10px;
-  background: #e9f4f1;
-  color: #063d32;
+  background: #E9F4F4;
+  color: #0C224B;
 }
 
 .employee-summary-card span {
@@ -147,7 +147,7 @@
 .employee-summary-card strong {
   display: block;
 
-  color: #12352f;
+  color: #0D244F;
   font-size: 23px;
   font-weight: 700;
   line-height: 1.1;
@@ -179,7 +179,7 @@
   padding: 0 14px;
 
   background: #ffffff;
-  border: 1px solid #dbe6e3;
+  border: 1px solid #DBE6E6;
   border-radius: 9px;
 
   box-sizing: border-box;
@@ -192,8 +192,8 @@
 }
 
 .employee-search-box:focus-within {
-  border-color: #78a79d;
-  box-shadow: 0 0 0 3px rgba(6, 61, 50, 0.08);
+  border-color: #09767B;
+  box-shadow: 0 0 0 3px rgba(12, 34, 75, 0.08);
 }
 
 .employee-search-box svg {
@@ -209,7 +209,7 @@
 
   background: transparent;
 
-  color: #183b34;
+  color: #0E2959;
   font-size: 14px;
 }
 
@@ -223,13 +223,13 @@
 
   padding: 0 12px;
 
-  border: 1px solid #dbe6e3;
+  border: 1px solid #DBE6E6;
   border-radius: 9px;
 
   outline: none;
 
   background: #ffffff;
-  color: #36534d;
+  color: #113069;
 
   font-size: 14px;
   font-weight: 500;
@@ -238,8 +238,8 @@
 }
 
 .employee-jobs-toolbar select:focus {
-  border-color: #78a79d;
-  box-shadow: 0 0 0 3px rgba(6, 61, 50, 0.08);
+  border-color: #09767B;
+  box-shadow: 0 0 0 3px rgba(12, 34, 75, 0.08);
 }
 
 
@@ -263,12 +263,12 @@
   padding: 22px 24px;
 
   background: #ffffff;
-  border: 1px solid #e1ebe8;
+  border: 1px solid #E1EBEB;
   border-radius: 13px;
 
   box-sizing: border-box;
 
-  box-shadow: 0 3px 14px rgba(6, 61, 50, 0.04);
+  box-shadow: 0 3px 14px rgba(12, 34, 75, 0.04);
 
   transition:
     box-shadow 0.2s ease,
@@ -277,8 +277,8 @@
 }
 
 .employee-job-card:hover {
-  border-color: #cbdcd7;
-  box-shadow: 0 7px 22px rgba(6, 61, 50, 0.08);
+  border-color: #CBDBDC;
+  box-shadow: 0 7px 22px rgba(12, 34, 75, 0.08);
   transform: translateY(-1px);
 }
 
@@ -294,13 +294,13 @@
   gap: 20px;
 
   padding-bottom: 18px;
-  border-bottom: 1px solid #edf2f0;
+  border-bottom: 1px solid #EDF2F2;
 }
 
 .employee-job-card-top h3 {
   margin: 0 0 5px;
 
-  color: #173c34;
+  color: #0E2959;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
@@ -343,13 +343,13 @@
 }
 
 .status-review {
-  background: #fff7e8;
-  color: #9a6a12;
+  background: #EDF9FA;
+  color: #09767B;
 }
 
 .status-shortlisted {
-  background: #edf8f1;
-  color: #2c7651;
+  background: #EDF8F8;
+  color: #113069;
 }
 
 .status-interview {
@@ -358,8 +358,8 @@
 }
 
 .status-selected {
-  background: #e5f7ef;
-  color: #16724d;
+  background: #E5F6F7;
+  color: #113069;
 }
 
 .status-rejected {
@@ -379,7 +379,7 @@
 
   padding: 20px 0;
 
-  border-bottom: 1px solid #edf2f0;
+  border-bottom: 1px solid #EDF2F2;
 }
 
 .employee-job-card-details > div {
@@ -400,7 +400,7 @@
 .employee-job-card-details strong {
   display: block;
 
-  color: #314e47;
+  color: #113069;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
@@ -444,7 +444,7 @@
 .employee-application-skills strong {
   min-width: 0;
 
-  color: #425c55;
+  color: #113069;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -478,11 +478,11 @@
   min-height: 36px;
   padding: 0 13px;
 
-  border: 1px solid #cfe0db;
+  border: 1px solid #CFDFE0;
   border-radius: 8px;
 
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
 
   font-size: 12px;
   font-weight: 600;
@@ -496,8 +496,8 @@
 }
 
 .employee-application-actions button:hover {
-  background: #063d32;
-  border-color: #063d32;
+  background: #0C224B;
+  border-color: #0C224B;
   color: #ffffff;
 }
 
@@ -525,7 +525,7 @@
   padding: 35px 20px;
 
   background: #ffffff;
-  border: 1px solid #e1ebe8;
+  border: 1px solid #E1EBEB;
   border-radius: 13px;
 
   box-sizing: border-box;
@@ -535,7 +535,7 @@
 }
 
 .employee-applications-state svg {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-applications-state p {
@@ -549,7 +549,7 @@
 .employee-applications-state h3 {
   margin: 15px 0 0;
 
-  color: #294840;
+  color: #113069;
   font-size: 17px;
   font-weight: 700;
 }
@@ -580,7 +580,7 @@
   border: none;
   border-radius: 8px;
 
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
 
   font-size: 13px;
@@ -594,7 +594,7 @@
 }
 
 .employee-retry-btn:hover {
-  background: #075444;
+  background: #102C60;
 }
 
 .employee-retry-btn:active {

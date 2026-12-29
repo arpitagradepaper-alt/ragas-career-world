@@ -14,7 +14,7 @@
 
 .contact-messages-heading p {
   margin: 0 0 8px;
-  color: #b18432;
+  color: #0FA1A3;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -135,7 +135,7 @@
   padding: 0 20px;
   border: none;
   border-radius: 7px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
@@ -182,7 +182,7 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #edf3f1;
+  background: #EDF3F3;
   color: #12365a;
   display: flex;
   align-items: center;
@@ -218,7 +218,7 @@
 .contact-view-btn {
   border: none;
   background: transparent;
-  color: #b18432;
+  color: #0FA1A3;
   font-weight: 700;
   cursor: pointer;
   padding: 5px 0;
@@ -265,8 +265,8 @@
 }
 
 .contact-pagination .contact-page-active {
-  background: #0d3029;
-  border-color: #0d3029;
+  background: #0B2046;
+  border-color: #0B2046;
   color: #ffffff;
 }
 

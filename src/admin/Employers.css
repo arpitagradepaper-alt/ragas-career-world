@@ -20,7 +20,7 @@
 
 .employers-heading p {
   margin: 0 0 7px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -53,7 +53,7 @@
   padding: 0 18px;
   border: none;
   border-radius: 5px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
@@ -63,7 +63,7 @@
 }
 
 .add-employer-btn:hover {
-  background: #17473e;
+  background: #102D62;
 }
 
 .add-employer-btn:active {
@@ -164,8 +164,8 @@
 }
 
 .employer-search:focus-within {
-  border-color: #0d3029;
-  box-shadow: 0 0 0 3px rgba(13, 48, 41, 0.06);
+  border-color: #0B2046;
+  box-shadow: 0 0 0 3px rgba(11, 32, 70, 0.06);
 }
 
 .employer-search span {
@@ -194,7 +194,7 @@
   padding: 0 17px;
   border: none;
   border-radius: 5px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
@@ -204,7 +204,7 @@
 }
 
 .employer-filter-btn:hover {
-  background: #17473e;
+  background: #102D62;
 }
 
 /* =========================================================
@@ -274,8 +274,8 @@
   min-width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #edf2f0;
-  color: #0d3029;
+  background: #EDF2F2;
+  color: #0B2046;
   font-size: 10px;
   font-weight: 700;
 }
@@ -334,13 +334,13 @@
 }
 
 .employer-status.verified {
-  background: #edf6f1;
-  color: #287052;
+  background: #EDF6F6;
+  color: #113069;
 }
 
 .employer-status.pending {
-  background: #fff6df;
-  color: #9b741f;
+  background: #E6F7F8;
+  color: #09767B;
 }
 
 .employer-status.inactive {
@@ -358,7 +358,7 @@
   border: none;
   border-radius: 4px;
   background: transparent;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -366,8 +366,8 @@
 }
 
 .employer-view-btn:hover {
-  background: #f8f2e8;
-  color: #8c641f;
+  background: #E8F7F8;
+  color: #09767B;
 }
 
 /* =========================================================
@@ -418,7 +418,7 @@
 }
 
 .employer-pagination button:hover:not(:disabled) {
-  border-color: #0d3029;
+  border-color: #0B2046;
 }
 
 .employer-pagination button:disabled {
@@ -427,8 +427,8 @@
 }
 
 .employer-pagination .employer-page-active {
-  border-color: #0d3029;
-  background: #0d3029;
+  border-color: #0B2046;
+  background: #0B2046;
   color: #ffffff;
 }
 

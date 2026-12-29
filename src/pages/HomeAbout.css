@@ -19,7 +19,7 @@
 
 .home-services-eyebrow {
   margin: 0 0 10px;
-  color: #8c753d;
+  color: #09767B;
   font-size: 11px;
   line-height: 1;
   font-weight: 700;
@@ -70,7 +70,7 @@
 
 .home-service-card:hover {
   transform: translateY(-3px);
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
   box-shadow: 0 10px 25px rgba(16, 36, 63, 0.07);
 }
 
@@ -123,7 +123,7 @@
 
 .home-about-eyebrow {
   margin: 0 0 12px;
-  color: #8c753d;
+  color: #09767B;
   font-size: 12px;
   line-height: 1.2;
   font-weight: 700;
@@ -185,7 +185,7 @@
 }
 
 .home-about-stat strong {
-  color: #927943;
+  color: #09767B;
   font-size: 29px;
   line-height: 1;
   font-weight: 800;

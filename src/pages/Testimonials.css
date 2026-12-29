@@ -15,7 +15,7 @@
 
 .testimonials-eyebrow {
   margin: 0 0 10px;
-  color: #a77a2c;
+  color: #09767B;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -71,7 +71,7 @@
 /* RATING */
 
 .testimonial-rating {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 11px;
   letter-spacing: 1px;
 }
@@ -110,7 +110,7 @@
 
   background: #f0f1f2;
 
-  border: 2px solid #c9a24d;
+  border: 2px solid #0FA1A3;
 
   display: flex;
   align-items: center;
@@ -180,7 +180,7 @@
 
   border-radius: 5px;
 
-  color: #c9a254;
+  color: #0FA1A3;
 
   font-size: 18px;
 }
@@ -229,7 +229,7 @@
 }
 
 .testimonials-bottom-strip strong {
-  color: #c9a254;
+  color: #0FA1A3;
   font-size: 11px;
 }
 

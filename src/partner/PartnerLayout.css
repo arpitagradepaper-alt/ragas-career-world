@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: column;
 
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
 
   z-index: 1000;
@@ -61,7 +61,7 @@
 .partner-panel-brand-subtitle {
   margin-top: 4px;
 
-  color: #c9a254;
+  color: #0FA1A3;
 
   font-size: 9px;
   font-weight: 700;
@@ -106,7 +106,7 @@
   align-items: center;
   justify-content: center;
 
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 
   border-radius: 50%;
@@ -188,12 +188,12 @@
 }
 
 .partner-nav-active {
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 }
 
 .partner-nav-active:hover {
-  background: #c9a254;
+  background: #0FA1A3;
   color: #10243f;
 }
 
@@ -269,7 +269,7 @@
 .partner-top-eyebrow {
   margin: 0 0 5px;
 
-  color: #a77a2c;
+  color: #09767B;
 
   font-size: 9px;
   font-weight: 700;
@@ -298,7 +298,7 @@
 }
 
 .partner-top-account svg {
-  color: #a77a2c;
+  color: #09767B;
 }
 
 /* =========================
@@ -378,7 +378,7 @@
     align-items: center;
     gap: 14px;
 
-    background: #0d3029;
+    background: #0B2046;
 
     color: #ffffff;
 

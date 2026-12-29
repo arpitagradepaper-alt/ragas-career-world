@@ -54,11 +54,11 @@
   align-items: center;
   justify-content: center;
 
-  background: #c9a24d;
+  background: #0FA1A3;
 
   border-radius: 5px;
 
-  color: #102b25;
+  color: #0B1F44;
 
   font-size: 19px;
   font-weight: 800;
@@ -83,7 +83,7 @@
 
   margin-top: 4px;
 
-  color: #c9a24d;
+  color: #0FA1A3;
 
   font-size: 8px;
   font-weight: 700;
@@ -138,11 +138,11 @@
 }
 
 .footer-social a:hover {
-  background: #c9a24d;
+  background: #0FA1A3;
 
-  border-color: #c9a24d;
+  border-color: #0FA1A3;
 
-  color: #102b25;
+  color: #0B1F44;
 
   transform: translateY(-2px);
 }
@@ -164,7 +164,7 @@
 .footer-contact h3 {
   margin: 2px 0 18px;
 
-  color: #c9a24d;
+  color: #0FA1A3;
 
   font-size: 11px;
 
@@ -236,7 +236,7 @@
 
   margin-top: 1px;
 
-  color: #c9a24d;
+  color: #0FA1A3;
 }
 
 .footer-contact-item div {
@@ -264,7 +264,7 @@
 }
 
 .footer-contact-item:hover span {
-  color: #c9a24d;
+  color: #0FA1A3;
 }
 
 /* =========================================
@@ -285,13 +285,13 @@
 
   margin-top: 3px;
 
-  border: 1px solid #c9a24d;
+  border: 1px solid #0FA1A3;
 
   border-radius: 5px;
 
   background: transparent;
 
-  color: #c9a24d;
+  color: #0FA1A3;
 
   font-family: inherit;
 
@@ -310,9 +310,9 @@
 }
 
 .footer-whatsapp:hover {
-  background: #c9a24d;
+  background: #0FA1A3;
 
-  color: #102b25;
+  color: #0B1F44;
 
   transform: translateY(-2px);
 }
@@ -388,7 +388,7 @@
 }
 
 .footer-legal button:hover {
-  color: #c9a24d;
+  color: #0FA1A3;
 }
 
 /* =========================================

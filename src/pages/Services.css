@@ -30,7 +30,7 @@
 .services-eyebrow {
   margin: 0 0 10px;
 
-  color: #8c753d;
+  color: #09767B;
 
   font-size: 11px;
   line-height: 1;
@@ -112,7 +112,7 @@
 .service-card:hover {
   transform: translateY(-3px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 10px 25px rgba(16, 36, 63, 0.07);
@@ -147,8 +147,8 @@
 }
 
 .service-card:hover .service-icon {
-  background: #f5f1e7;
-  color: #8c753d;
+  background: #E7F5F5;
+  color: #09767B;
 }
 
 
@@ -268,7 +268,7 @@
 .services-audience-card:hover {
   transform: translateY(-3px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 12px 28px rgba(16, 36, 63, 0.07);
@@ -332,7 +332,7 @@
 
   border-radius: 50%;
 
-  background: #c5a65e;
+  background: #0FA1A3;
 }
 
 
@@ -393,7 +393,7 @@
 .services-process-item:hover {
   transform: translateY(-3px);
 
-  border-color: #d7bd7c;
+  border-color: #0FA1A3;
 
   box-shadow:
     0 10px 25px rgba(16, 36, 63, 0.07);
@@ -404,7 +404,7 @@
 
   margin-bottom: 13px;
 
-  color: #c09f58;
+  color: #0FA1A3;
 
   font-size: 20px;
   line-height: 1;
@@ -450,7 +450,7 @@
 }
 
 .services-cta .services-eyebrow {
-  color: #d7b56d;
+  color: #0FA1A3;
 }
 
 .services-cta h2 {
@@ -519,7 +519,7 @@
 }
 
 .services-cta-primary {
-  background: #d7b56d;
+  background: #0FA1A3;
 
   color: #10243f;
 }

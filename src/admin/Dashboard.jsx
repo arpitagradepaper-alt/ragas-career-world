@@ -119,7 +119,7 @@ export default function Dashboard() {
             </section>
             <section className="dx-card" style={{ "--i": 6 }}>
               <h3>Job status</h3>
-              <div className="dx-donut" style={{ "--p": `${(cards[2][1] / Math.max(1, cards[2][1] + waiting)) * 100}%`, "--rest": cards[2][1] + waiting ? "#d9b56a" : "#dcece3" }}>
+              <div className="dx-donut" style={{ "--p": `${(cards[2][1] / Math.max(1, cards[2][1] + waiting)) * 100}%`, "--rest": cards[2][1] + waiting ? "#0FA1A3" : "#DCEBEC" }}>
                 <div><strong><Count value={cards[2][1]} /></strong><small>Approved</small></div>
               </div>
               <p className="dx-legend"><i /> Approved {cards[2][1]} <i className="gold" /> Pending {waiting}</p>

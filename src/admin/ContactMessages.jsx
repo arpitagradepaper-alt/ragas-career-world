@@ -71,7 +71,7 @@ export default function ContactMessages() {
 
       <div className="ax-stats">
         {[["Total", "All"], ["Today", "Today"], ["Last 7 Days", "Week"], ["This Month", "Month"]].map(([label, v], i) => (
-          <button type="button" key={v} className="ax-stat" style={{ "--i": i, outline: view === v ? "2px solid #17805a" : "none" }} onClick={() => set(setView)(v)}>
+          <button type="button" key={v} className="ax-stat" style={{ "--i": i, outline: view === v ? "2px solid #113069" : "none" }} onClick={() => set(setView)(v)}>
             <strong>{base.filter((m) => match(m, v)).length}</strong><span>{label}</span>
           </button>
         ))}

@@ -5,8 +5,8 @@
 .employee-layout {
   min-height: 100vh;
   display: flex;
-  background: #f5f8f7;
-  color: #17201d;
+  background: #F5F8F8;
+  color: #0B1E41;
 }
 
 /* =========================================================
@@ -16,7 +16,7 @@
 .employee-sidebar {
   width: 260px;
   min-height: 100vh;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   padding: 24px 18px;
   display: flex;
@@ -40,7 +40,7 @@
   height: 42px;
   border-radius: 11px;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -200,7 +200,7 @@
 }
 
 .employee-back-button:hover {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-page-heading span {
@@ -216,7 +216,7 @@
 .employee-page-heading h1 {
   margin: 7px 0 7px;
 
-  color: #14211d;
+  color: #0A1D3F;
 
   font-size: 32px;
   line-height: 1.2;
@@ -243,11 +243,11 @@
   margin-bottom: 20px;
   padding: 13px 16px;
 
-  border: 1px solid #c8e6d7;
+  border: 1px solid #C8E5E6;
   border-radius: 10px;
 
-  background: #eaf7f0;
-  color: #176744;
+  background: #EAF7F7;
+  color: #113069;
 
   font-size: 12px;
   line-height: 1.5;
@@ -275,14 +275,14 @@
 
   background: #ffffff;
 
-  border: 1px solid #e0e9e5;
+  border: 1px solid #E0E9E9;
   border-radius: 16px;
 
   padding: 26px;
 
   box-shadow:
-    0 2px 6px rgba(6, 61, 50, 0.025),
-    0 10px 30px rgba(6, 61, 50, 0.035);
+    0 2px 6px rgba(12, 34, 75, 0.025),
+    0 10px 30px rgba(12, 34, 75, 0.035);
 }
 
 .employee-form-card-header {
@@ -293,7 +293,7 @@
   margin-bottom: 24px;
   padding-bottom: 18px;
 
-  border-bottom: 1px solid #edf2ef;
+  border-bottom: 1px solid #EDF2F2;
 }
 
 .employee-form-section-icon {
@@ -304,8 +304,8 @@
 
   border-radius: 11px;
 
-  background: #eaf3f0;
-  color: #063d32;
+  background: #EAF3F3;
+  color: #0C224B;
 
   display: flex;
   align-items: center;
@@ -326,7 +326,7 @@
 .employee-form-card-header h2 {
   margin: 4px 0 5px;
 
-  color: #17231f;
+  color: #0B1F43;
 
   font-size: 17px;
   line-height: 1.3;
@@ -368,7 +368,7 @@
 }
 
 .employee-form-group label {
-  color: #40534c;
+  color: #113069;
 
   font-size: 11px;
   font-weight: 650;
@@ -390,11 +390,11 @@
   width: 100%;
   box-sizing: border-box;
 
-  border: 1px solid #dbe5e1;
+  border: 1px solid #DBE5E5;
   border-radius: 9px;
 
   background: #ffffff;
-  color: #263630;
+  color: #102C61;
 
   font-family: inherit;
   font-size: 12px;
@@ -425,16 +425,16 @@
 .employee-form-group input:hover,
 .employee-form-group select:hover,
 .employee-form-group textarea:hover {
-  border-color: #c6d5d0;
+  border-color: #C6D5D5;
 }
 
 .employee-form-group input:focus,
 .employee-form-group select:focus,
 .employee-form-group textarea:focus {
-  border-color: #6e9d91;
+  border-color: #09767B;
 
   box-shadow:
-    0 0 0 3px rgba(6, 61, 50, 0.07);
+    0 0 0 3px rgba(12, 34, 75, 0.07);
 
   background: #ffffff;
 }
@@ -465,7 +465,7 @@
 
   transform: translateY(-50%);
 
-  color: #78918a;
+  color: #09767B;
 
   pointer-events: none;
 }
@@ -544,46 +544,46 @@
 /* Cancel */
 
 .employee-cancel-button {
-  border: 1px solid #d9e3df;
+  border: 1px solid #D9E3E3;
   background: #ffffff;
-  color: #566a63;
+  color: #09767B;
 }
 
 .employee-cancel-button:hover {
-  background: #f7faf9;
-  border-color: #c5d3ce;
+  background: #F7FAFA;
+  border-color: #C5D3D3;
 }
 
 /* Draft */
 
 .employee-draft-button {
-  border: 1px solid #cbdad5;
+  border: 1px solid #CBDADA;
   background: #ffffff;
-  color: #31584e;
+  color: #113069;
 }
 
 .employee-draft-button:hover {
-  background: #eef5f2;
-  border-color: #b8cdc6;
+  background: #EEF5F5;
+  border-color: #B8CCCD;
 }
 
 /* Submit */
 
 .employee-submit-button {
-  border: 1px solid #063d32;
-  background: #063d32;
+  border: 1px solid #0C224B;
+  background: #0C224B;
   color: #ffffff;
 
   box-shadow:
-    0 4px 12px rgba(6, 61, 50, 0.12);
+    0 4px 12px rgba(12, 34, 75, 0.12);
 }
 
 .employee-submit-button:hover {
-  background: #0a5143;
-  border-color: #0a5143;
+  background: #102C60;
+  border-color: #102C60;
 
   box-shadow:
-    0 6px 16px rgba(6, 61, 50, 0.17);
+    0 6px 16px rgba(12, 34, 75, 0.17);
 }
 
 .employee-submit-button:disabled,

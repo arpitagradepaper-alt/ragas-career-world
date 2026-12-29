@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background: #f5f8f7;
+  background: #F5F8F8;
 }
 
 .partner-login-card {
@@ -13,7 +13,7 @@
   background: #ffffff;
   padding: 42px;
   border-radius: 16px;
-  box-shadow: 0 15px 45px rgba(13, 48, 41, 0.12);
+  box-shadow: 0 15px 45px rgba(11, 32, 70, 0.12);
 }
 
 .partner-login-header {
@@ -23,7 +23,7 @@
 
 .partner-login-header h1 {
   margin: 0 0 10px;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 32px;
   font-weight: 700;
 }
@@ -52,7 +52,7 @@
 .partner-login-field label {
   display: block;
   margin-bottom: 8px;
-  color: #26332f;
+  color: #0F2B5E;
   font-size: 14px;
   font-weight: 600;
 }
@@ -61,7 +61,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 13px 14px;
-  border: 1px solid #d6dfdc;
+  border: 1px solid #D6DFDF;
   border-radius: 8px;
   outline: none;
   font-size: 15px;
@@ -70,8 +70,8 @@
 }
 
 .partner-login-field input:focus {
-  border-color: #0d3029;
-  box-shadow: 0 0 0 3px rgba(13, 48, 41, 0.08);
+  border-color: #0B2046;
+  box-shadow: 0 0 0 3px rgba(11, 32, 70, 0.08);
 }
 
 .partner-login-button {
@@ -79,7 +79,7 @@
   border: none;
   border-radius: 8px;
   padding: 14px;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -88,7 +88,7 @@
 }
 
 .partner-login-button:hover {
-  background: #17483e;
+  background: #102D63;
 }
 
 .partner-login-button:disabled {
@@ -100,7 +100,7 @@
   text-align: center;
   margin-top: 25px;
   padding-top: 22px;
-  border-top: 1px solid #e5ebe9;
+  border-top: 1px solid #E5EBEB;
 }
 
 .partner-login-footer p {
@@ -113,7 +113,7 @@
 .partner-login-footer button {
   border: none;
   background: transparent;
-  color: #0d3029;
+  color: #0B2046;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -136,4 +136,30 @@
   .partner-login-header h1 {
     font-size: 27px;
   }
+}
+/* Naya look */
+.partner-login-page { background:linear-gradient(160deg,#F3FBFB,#DCEEEF); }
+.partner-login-card { display:grid; grid-template-columns:1fr 1.15fr; max-width:860px; padding:0; overflow:hidden; border-radius:24px; box-shadow:0 30px 70px rgba(14,39,85,.22); }
+.partner-login-header { grid-column:1; grid-row:1 / span 3; display:flex; flex-direction:column; justify-content:center; margin:0; padding:44px 34px; text-align:left;
+  background:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0/18px 18px, linear-gradient(150deg,#0C224B,#0E2755,#113069); }
+.partner-login-header::before { content:"RAGAS Career World"; margin-bottom:28px; color:#B9D8D9; font-size:15px; font-weight:700; }
+.partner-login-header h1 { color:#fff; }
+.partner-login-header p { color:#D7E9EA; }
+.partner-login-card > :not(.partner-login-header) { grid-column:2; margin-left:36px; margin-right:36px; }
+.partner-login-card form { margin-top:44px; }
+.partner-login-card > .partner-login-error { margin-top:36px; margin-bottom:0; }
+.partner-login-card > .partner-login-error + form { margin-top:20px; }
+.partner-login-footer { margin-bottom:32px; }
+.partner-login-field label { color:#0E2755; }
+.partner-login-field input { background:#F7FAFA; border-color:#CFE5E6; border-radius:12px; min-height:48px; }
+.partner-login-field input:focus { background:#fff; border-color:#0E2755; box-shadow:0 0 0 4px rgba(14,39,85,.14); }
+.partner-login-button { min-height:48px; border-radius:12px; background:#0E2755; }
+.partner-login-button:hover { background:#0C224B; }
+.partner-login-footer button { color:#113069; }
+
+@media (max-width:700px) {
+  .partner-login-card { grid-template-columns:minmax(0,1fr); max-width:460px; }
+  .partner-login-header { grid-row:auto; padding:30px 24px; }
+  .partner-login-card > :not(.partner-login-header) { grid-column:1; margin-left:22px; margin-right:22px; }
+  .partner-login-card form { margin-top:26px; }
 }

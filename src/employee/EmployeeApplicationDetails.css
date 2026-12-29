@@ -1,8 +1,8 @@
 .employee-layout {
   min-height: 100vh;
   display: flex;
-  background: #f5f8f7;
-  color: #17201d;
+  background: #F5F8F8;
+  color: #0B1E41;
 }
 
 /* =========================
@@ -12,7 +12,7 @@
 .employee-sidebar {
   width: 260px;
   min-height: 100vh;
-  background: #063d32;
+  background: #0C224B;
   color: #ffffff;
   padding: 24px 18px;
   display: flex;
@@ -35,7 +35,7 @@
   height: 42px;
   border-radius: 11px;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +163,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: #557069;
+  color: #09767B;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -173,7 +173,7 @@
 }
 
 .employee-back-button:hover {
-  color: #063d32;
+  color: #0C224B;
 }
 
 .employee-page-heading span {
@@ -187,7 +187,7 @@
   margin: 7px 0 5px;
   font-size: 28px;
   line-height: 1.2;
-  color: #14211d;
+  color: #0A1D3F;
 }
 
 .employee-page-heading p {
@@ -206,8 +206,8 @@
 }
 
 .employee-detail-status.pending {
-  color: #946200;
-  background: #fff3cf;
+  color: #09767B;
+  background: #DAF3F4;
 }
 
 .employee-detail-status.shortlisted {
@@ -221,8 +221,8 @@
 }
 
 .employee-detail-status.selected {
-  color: #19704d;
-  background: #dcf5e8;
+  color: #113069;
+  background: #DCF4F5;
 }
 
 .employee-detail-status.rejected {
@@ -235,9 +235,9 @@
 ========================= */
 
 .employee-detail-message {
-  background: #e8f6ef;
-  color: #176744;
-  border: 1px solid #c7e8d7;
+  background: #E8F6F6;
+  color: #113069;
+  border: 1px solid #C7E7E8;
   padding: 12px 15px;
   border-radius: 10px;
   font-size: 13px;
@@ -250,7 +250,7 @@
 
 .employee-detail-profile-card {
   background: #ffffff;
-  border: 1px solid #e3eae7;
+  border: 1px solid #E3EAEA;
   border-radius: 16px;
   padding: 22px 24px;
   display: flex;
@@ -272,8 +272,8 @@
   height: 68px;
   flex-shrink: 0;
   border-radius: 18px;
-  background: #e9f2ef;
-  color: #063d32;
+  background: #E9F2F2;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,8 +317,8 @@
 
 .employee-resume-button {
   flex-shrink: 0;
-  border: 1px solid #063d32;
-  background: #063d32;
+  border: 1px solid #0C224B;
+  background: #0C224B;
   color: #ffffff;
   border-radius: 9px;
   padding: 11px 15px;
@@ -331,7 +331,7 @@
 }
 
 .employee-resume-button:hover {
-  background: #0a5143;
+  background: #102C60;
 }
 
 /* =========================
@@ -358,7 +358,7 @@
 
 .employee-detail-card {
   background: #ffffff;
-  border: 1px solid #e3eae7;
+  border: 1px solid #E3EAEA;
   border-radius: 14px;
   padding: 21px;
 }
@@ -380,7 +380,7 @@
 
 .employee-card-title h3 {
   margin: 4px 0 0;
-  color: #17231f;
+  color: #0B1F43;
   font-size: 16px;
 }
 
@@ -410,7 +410,7 @@
 .employee-info-grid strong,
 .employee-job-info-grid strong {
   font-size: 12px;
-  color: #27342f;
+  color: #102C60;
   font-weight: 600;
 }
 
@@ -423,8 +423,8 @@
   gap: 13px;
   padding: 15px;
   border-radius: 11px;
-  background: #f7faf9;
-  border: 1px solid #e5ece9;
+  background: #F7FAFA;
+  border: 1px solid #E5ECEC;
 }
 
 .employee-job-icon {
@@ -432,8 +432,8 @@
   height: 42px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #e5f0ec;
-  color: #063d32;
+  background: #E5F0F0;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -442,7 +442,7 @@
 .employee-job-detail-box h4 {
   margin: 0;
   font-size: 14px;
-  color: #1b2a25;
+  color: #0D234D;
 }
 
 .employee-job-detail-box p {
@@ -478,8 +478,8 @@
 ========================= */
 
 .employee-cover-letter {
-  background: #f8faf9;
-  border-left: 3px solid #063d32;
+  background: #F8FAFA;
+  border-left: 3px solid #0C224B;
   padding: 14px 16px;
   border-radius: 8px;
 }
@@ -506,7 +506,7 @@
   top: 15px;
   bottom: 15px;
   width: 1px;
-  background: #dbe5e1;
+  background: #DBE5E5;
 }
 
 .employee-timeline-item {
@@ -526,7 +526,7 @@
   height: 36px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #eef3f1;
+  background: #EEF3F3;
   color: #9aa9a4;
   display: flex;
   align-items: center;
@@ -535,8 +535,8 @@
 }
 
 .employee-timeline-item.completed .employee-timeline-icon {
-  background: #dff2e8;
-  color: #176947;
+  background: #DFF1F2;
+  color: #113069;
 }
 
 .employee-timeline-content {
@@ -546,7 +546,7 @@
 .employee-timeline-content strong {
   display: block;
   font-size: 12px;
-  color: #283630;
+  color: #102D62;
 }
 
 .employee-timeline-content p {
@@ -589,7 +589,7 @@
 }
 
 .employee-status-action {
-  border: 1px solid #e1e8e5;
+  border: 1px solid #E1E8E8;
   background: #ffffff;
   color: #60716b;
   border-radius: 8px;
@@ -605,19 +605,19 @@
 }
 
 .employee-status-action:hover {
-  border-color: #b8c8c2;
-  background: #f8faf9;
+  border-color: #B8C7C8;
+  background: #F8FAFA;
 }
 
 .employee-status-action.selected {
-  border-color: #063d32;
-  background: #063d32;
+  border-color: #0C224B;
+  background: #0C224B;
   color: #ffffff;
 }
 
 .employee-status-action.pending.selected {
-  background: #b68109;
-  border-color: #b68109;
+  background: #09767B;
+  border-color: #09767B;
 }
 
 .employee-status-action.shortlisted.selected {
@@ -631,8 +631,8 @@
 }
 
 .employee-status-action.selected.selected {
-  background: #267655;
-  border-color: #267655;
+  background: #113069;
+  border-color: #113069;
 }
 
 .employee-status-action.rejected.selected {
@@ -649,8 +649,8 @@
   align-items: center;
   gap: 10px;
   padding: 12px;
-  background: #f8faf9;
-  border: 1px solid #e4ebe8;
+  background: #F8FAFA;
+  border: 1px solid #E4EBEB;
   border-radius: 10px;
 }
 
@@ -659,8 +659,8 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 8px;
-  background: #e8f0ed;
-  color: #063d32;
+  background: #E8F0F0;
+  color: #0C224B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -674,7 +674,7 @@
 .employee-resume-box strong {
   display: block;
   font-size: 11px;
-  color: #283630;
+  color: #102D62;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -691,9 +691,9 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  border: 1px solid #d6e1dd;
+  border: 1px solid #D6E1E1;
   background: #ffffff;
-  color: #063d32;
+  color: #0C224B;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -702,7 +702,7 @@
 }
 
 .employee-resume-box button:hover {
-  background: #eef5f2;
+  background: #EEF5F5;
 }
 
 /* =========================

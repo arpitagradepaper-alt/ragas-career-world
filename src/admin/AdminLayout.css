@@ -25,7 +25,7 @@
   flex-direction: column;
 
   /* SAME COLOR AS MAIN NAVBAR */
- background: #09452E;
+ background: #0E2755;
   color: #ffffff;
 
   z-index: 1000;
@@ -67,7 +67,7 @@
 
   margin-top: 6px;
 
-  color: #c9a24d;
+  color: #0FA1A3;
 
   font-size: 9px;
   font-weight: 600;
@@ -102,7 +102,7 @@
 
   border-radius: 50%;
 
-  background: #d2a84c;
+  background: #0FA1A3;
 
   color: #10243f;
 
@@ -186,11 +186,11 @@
 
   color: #ffffff;
 
-  border-left: 2px solid #c9a24d;
+  border-left: 2px solid #0FA1A3;
 }
 
 .admin-nav a.active span {
-  color: #c9a24d;
+  color: #0FA1A3;
 }
 
 /* =================================
@@ -288,7 +288,7 @@
 .admin-topbar p {
   margin: 0 0 7px;
 
-  color: #a77a2c;
+  color: #09767B;
 
   font-size: 9px;
 
@@ -328,7 +328,7 @@
 
   border-radius: 50%;
 
-  background: #6ba77a;
+  background: #09767B;
 }
 
 /* =================================

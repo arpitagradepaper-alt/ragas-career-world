@@ -15,7 +15,7 @@
 .resume-details-eyebrow {
   display: block;
   margin-bottom: 8px;
-  color: #b18432;
+  color: #0FA1A3;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -69,7 +69,7 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #edf3f1;
+  background: #EDF3F3;
   color: #12365a;
   display: flex;
   align-items: center;
@@ -94,8 +94,8 @@
   display: inline-block;
   padding: 5px 11px;
   border-radius: 20px;
-  background: #eaf6f0;
-  color: #18794e;
+  background: #EAF6F6;
+  color: #113069;
   font-size: 11px;
   font-weight: 700;
 }
@@ -151,7 +151,7 @@
   width: 48px;
   height: 48px;
   border-radius: 8px;
-  background: #edf3f1;
+  background: #EDF3F3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -192,7 +192,7 @@
 }
 
 .resume-open-btn {
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
 }
 
@@ -203,7 +203,7 @@
 }
 
 .resume-open-btn:hover {
-  background: #16463d;
+  background: #102C61;
 }
 
 .resume-download-btn:hover {
@@ -251,7 +251,7 @@
 
 .resume-details-error button {
   border: none;
-  background: #0d3029;
+  background: #0B2046;
   color: #ffffff;
   padding: 11px 18px;
   border-radius: 6px;

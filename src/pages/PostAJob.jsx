@@ -274,8 +274,8 @@ function PostAJob() {
                   padding: "12px 14px",
                   marginBottom: "15px",
                   borderRadius: "8px",
-                  background: "#edf8f2",
-                  color: "#16704a",
+                  background: "#EDF8F8",
+                  color: "#113069",
                   fontSize: "14px",
                 }}
               >
