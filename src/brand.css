@@ -122,3 +122,5 @@ html body #root#root :is(.partner-info, .upload-resume-info, .careers-heading, .
   -webkit-text-fill-color:#09767B !important;
   margin-bottom:10px !important;
 }
+
+html body #root#root .road .dr-tag { text-transform:uppercase !important; }
