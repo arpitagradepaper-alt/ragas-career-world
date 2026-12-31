@@ -1,4 +1,4 @@
-import OpportunityHub from "./OpportunityHub";
+﻿import OpportunityHub from "./OpportunityHub";
 
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -140,36 +140,25 @@ export function Home() {
         className="page-slide home-home-slide"
       >
         <div className="home-hero">
-
           <div className="hero-background-glow"></div>
-
           <div className="hero-layout">
-
-            {/* HERO CONTENT */}
-
             <div className="home-hero-content">
-
               <div className="hero-eyebrow-wrap">
                 <span className="hero-eyebrow-line"></span>
-
                 <p className="hero-eyebrow">
                   GLOBAL & PAN-INDIA RECRUITMENT
                 </p>
               </div>
-
               <h1>
                 Your next big move{" "}
                 <span>starts here.</span>
               </h1>
-
               <p className="hero-text">
                 International and domestic recruitment across
-                40+ industries — for job seekers building careers
+                40+ industries, for job seekers building careers
                 and employers hiring verified talent.
               </p>
-
               <div className="hero-actions">
-
                 <button
                   type="button"
                   className="hero-primary-action"
@@ -178,7 +167,6 @@ export function Home() {
                   Explore open roles
                   <ArrowRight size={16} />
                 </button>
-
                 <button
                   type="button"
                   className="hero-secondary-action"
@@ -186,40 +174,29 @@ export function Home() {
                 >
                   Hire with RAGAS
                 </button>
-
               </div>
-
-              {/* SEARCH */}
-
               <div className="job-search">
-
                 <div className="search-field">
                   <BriefcaseBusiness size={17} />
-
                   <input
                     type="text"
                     placeholder="Job title or keyword"
                   />
                 </div>
-
                 <div className="search-field">
                   <MapPin size={17} />
-
                   <input
                     type="text"
                     placeholder="Country or Location"
                   />
                 </div>
-
                 <div className="search-field">
                   <Building2 size={17} />
-
                   <input
                     type="text"
                     placeholder="Industry"
                   />
                 </div>
-
                 <button
                   type="button"
                   className="search-button"
@@ -228,91 +205,54 @@ export function Home() {
                   <Search size={16} />
                   <span>Search Jobs</span>
                 </button>
-
               </div>
-
-              {/* TRUST STATS */}
-
               <div className="hero-stats">
-
                 <div className="hero-stat">
                   <strong>40+</strong>
                   <span>Industries</span>
                 </div>
-
                 <div className="hero-stat-divider"></div>
-
                 <div className="hero-stat">
                   <strong>18</strong>
                   <span>Countries Served</span>
                 </div>
-
                 <div className="hero-stat-divider"></div>
-
                 <div className="hero-stat">
                   <strong>1000+</strong>
                   <span>Successful Placements</span>
                 </div>
-
               </div>
-
             </div>
-
-            {/* HERO VISUAL */}
-
             <div className="hero-visual">
-
               <div className="hero-decoration"></div>
-
               <div className="hero-image-frame">
-
                 <div className="hero-image-inner">
-
                   <img
                     src={homeRecruitment}
                     alt="Global and Pan-India Recruitment"
                   />
-
                   <div className="hero-image-overlay"></div>
-
                 </div>
-
-                {/* IMAGE LABEL */}
-
                 <div className="hero-image-label">
-
                   <span className="hero-label-dot"></span>
-
                   <span>
                     Global Recruitment
                   </span>
-
                 </div>
-
               </div>
-
-              {/* PLACEMENT BADGE */}
-
               <div className="hero-image-badge">
-
                 <div className="badge-icon">
                   <ArrowRight size={17} />
                 </div>
-
                 <div>
                   <strong>1000+</strong>
-
                   <span>
                     Successful Placements
                   </span>
                 </div>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
       </section>
 
@@ -391,4 +331,6 @@ export function Home() {
 }
 
 export default Home;
+
+
 

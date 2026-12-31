@@ -53,3 +53,7 @@ html body .home-page .openings-page :is(.co-search button,.apply-filters,.openin
 html body .home-page .openings-page .opening-job-icon { background:#DEF5F6 !important; color:#09767B !important; }
 html body .home-page .openings-page :is(.filter-eyebrow,.opening-company,.opening-type,.clear-filters) { color:#09767B !important; }
 html body .home-page .openings-page .opening-job-card:hover { border-color:#0FA1A3 !important; }
+
+/* smaller filter heading */
+html body #root#root .openings-page .openings-filters h2 { font-size: 18px !important; line-height: 1.3 !important; letter-spacing: 0 !important; margin: 0 0 10px !important; }
+html body #root#root .openings-page .openings-filters :is(label, .filter-eyebrow) { font-size: 13px !important; }
