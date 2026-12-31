@@ -120,3 +120,8 @@ body .partner-layout .partner-content h3 { font-size:14px !important; }
 body .partner-layout .partner-content :is(.partner-dashboard-head-row,.partner-jobs-heading,.partner-applications-header,.partner-profile-header,.partner-post-job-heading) :is(h1,h2) { font-size:20px !important; }
 body .partner-layout .partner-content :is(p,label,input,select,textarea,button,td,th) { font-size:13px !important; }
 body .partner-layout .partner-content :is(.partner-dashboard-stat-card,.partner-application-summary-card) strong { font-size:22px !important; }
+
+@media (max-width:900px) {
+  html body #root#root .partner-layout .partner-dashboard-top-right { display:flex !important; justify-content:flex-start !important; align-self:stretch !important; width:100% !important; margin:14px 0 0 !important; }
+  html body #root#root .partner-layout select.partner-dashboard-date { margin:0 !important; }
+}
