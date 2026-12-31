@@ -105,3 +105,9 @@ html body footer.site-footer {
   background: #DCEEEF !important;
   border-top: 1px solid #BFDEE0 !important;
 }
+
+@media (max-width:900px) {
+  html body .navbar { top:8px; width:calc(100% - 20px); height:64px; margin:8px auto 0; border:1px solid #DCEDEE!important; border-radius:999px; box-shadow:0 10px 26px rgba(11,35,80,.14); }
+  html body .navbar .navbar-container { padding:0 18px; }
+  html body .navbar .mobile-menu { top:calc(100% + 8px); height:calc(100dvh - 100% - 32px); max-height:none; border-radius:22px; }
+}
