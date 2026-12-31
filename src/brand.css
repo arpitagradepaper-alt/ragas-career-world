@@ -100,3 +100,8 @@ html body #root#root .partner-dashboard-list-row .partner-dashboard-list-meta{di
 html body #root#root .partner-dashboard-list-row .partner-dashboard-list-actions{margin-left:auto!important;display:flex;gap:8px;flex-wrap:nowrap}
 html body #root#root .partner-dashboard-list-row .partner-dashboard-list-actions button{width:auto!important;height:36px!important;min-height:36px;padding:0 16px!important;white-space:nowrap;line-height:1!important}
 html body #root#root .partner-dashboard-list-panel{min-width:0}
+
+html body footer.site-footer {
+  background: #DCEEEF !important;
+  border-top: 1px solid #BFDEE0 !important;
+}
