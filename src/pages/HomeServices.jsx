@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Briefcase, Crown, Users, Search, Plane, Shield, ArrowRight, Check, Pause, Play } from "lucide-react";
 import "./HomeServices.css";
@@ -97,7 +97,7 @@ export default function HomeServices() {
   return (
     <section className="orb">
       <header className="orb-head">
-        <h2>Where talent meets opportunity.</h2>
+        <p className="pg-tag">WHAT WE OFFER</p><h2>Where talent meets opportunity.</h2>
         <p>Professional recruitment solutions connecting employers and professionals across domestic and international markets.</p>
       </header>
 

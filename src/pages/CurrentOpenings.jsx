@@ -1,4 +1,4 @@
-﻿import JobExplorer from "./JobExplorer";
+import JobExplorer from "./JobExplorer";
 import { useEffect, useState } from "react";
 import {
   Search,
@@ -524,7 +524,7 @@ function CurrentOpenings() {
   return (
     <main className="openings-page">
       <header className="co-hero">
-        <h1>Current <span>Openings</span></h1>
+        <p className="pg-tag">OPEN ROLES</p><h1>Current <span>Openings</span></h1>
         <p>{loading ? "Loading jobs..." : jobs.length + " roles available"}</p>
         <div className="co-search">
           <input value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleApplyFilters()} placeholder="Job title or keyword" aria-label="Job title or keyword" />

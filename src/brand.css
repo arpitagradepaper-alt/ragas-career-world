@@ -111,3 +111,14 @@ html body footer.site-footer {
   html body .navbar .navbar-container { padding:0 18px; }
   html body .navbar .mobile-menu { top:calc(100% + 8px); height:calc(100dvh - 100% - 32px); max-height:none; border-radius:22px; }
 }
+
+html body #root#root :is(.pg-tag, .sp-tag, .ct-tag, .ab-tag, .hub-tag, .ag-tag, .dr-tag),
+html body #root#root :is(.partner-info, .upload-resume-info, .careers-heading, .testimonials-heading, .ind-hero) > p:first-child {
+  font-size:14px !important;
+  font-weight:700 !important;
+  letter-spacing:3px !important;
+  text-transform:uppercase !important;
+  color:#09767B !important;
+  -webkit-text-fill-color:#09767B !important;
+  margin-bottom:10px !important;
+}

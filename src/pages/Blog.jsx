@@ -46,7 +46,7 @@ function Blog() {
       <section className="blog-main">
 
         <div className="blog-heading">
-          <h1>Blog</h1>
+          <p className="pg-tag">INSIGHTS</p><h1>Blog</h1>
         </div>
 
         <div className="blog-grid">
