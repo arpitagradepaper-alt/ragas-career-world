@@ -3083,3 +3083,8 @@ html body .home-page .hero-decoration { background:#D7F3F4 !important; }
 html body .home-page .hero-decoration::before { border-color:#0FA1A3 !important; }
 html body .home-page .hero-decoration::after { background:#0FA1A3 !important; box-shadow:none !important; }
 html body .home-page .hero-image-overlay { background:linear-gradient(to top,rgba(9,118,123,.35),transparent 55%) !important; }
+
+.home-page .home-existing-section > :is(.hub, .ag) {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
