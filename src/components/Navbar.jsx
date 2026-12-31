@@ -259,7 +259,7 @@ function Navbar() {
         }
       });
 
-      setActiveSection(current);
+      setActiveSection(current === "services" ? "home" : current);
     };
 
     window.addEventListener(
