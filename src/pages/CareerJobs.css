@@ -8,3 +8,6 @@
 .jp-card { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .jp-card strong { color:#111827; margin-bottom:8px; }
 .jp-card button { display:inline-flex; align-items:center; gap:8px; margin-top:auto; border:0; border-radius:999px; padding:12px 24px; font-weight:700; cursor:pointer; }
+
+.sp .jp-wrap { padding-bottom:60px; }
+.sp .jp-count { margin:0 0 14px; color:#09767B; font-weight:700; }
